@@ -228,11 +228,11 @@ both models, cost about $6.50.
 
 ## Two approaches to gated agents
 
-I built [an earlier project](https://github.com/muhibm1/earlier-project) first: a harness plugin
-that gates software delivery at two human approvals. AgentOps gates an incident response the same
+I built [an earlier project](https://github.com/muhibm1/earlier-project) first: a delivery pipeline
+that gates software changes at two human approvals using hooks that run before every tool call. AgentOps gates an incident response the same
 way, with a different mechanism, and the contrast is the useful part.
 
-| Question | an earlier project (the harness hooks) | AgentOps (LangGraph) |
+| Question | an earlier project (tool-call hooks) | AgentOps (LangGraph) |
 |---|---|---|
 | Where is state? | Files and gate documents on disk, control state under `.git/earlier-project/` | Typed state in a SQLite checkpointer |
 | How is a gate enforced? | A hook blocks the tool call | `interrupt()` pauses the graph |
