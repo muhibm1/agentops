@@ -11,7 +11,7 @@ happened along the way.
 
 | Test | What it is | Scored once on | Result | Best published |
 |---|---|---|---|---|
-| RCAEval | 735 recorded faults in three microservice shops; name the faulty service | RE2 + RE3, 360 cases | **94.7%** top-1 | 67 to 80% per shop on RE2 |
+| RCAEval | 735 recorded faults in three microservice shops; name the faulty service | RE2 + RE3: 300 cases never used in development (version 2) | **99.7%** top-1 (299 of 300); version 1 scored 94.7% on all 360 | 67 to 80% per shop on RE2 |
 | Live shop | Faults switched on in the OpenTelemetry demo shop; find, fix after approval, check recovery | 15 blind incidents | **14 of 15** found and fixed, 0 unapproved changes | none (new test) |
 | OpenRCA | 335 faults in banking, telecom and retail systems; name time, component and reason | 259 cases on 3 unseen systems | **40.9%** strict | 11.3% leaderboard; 43.9% newest paper |
 
@@ -76,9 +76,22 @@ drawn from the 300 nobody had looked at, and both sides ran on them, scored once
 | AgentOps' statistics alone | 36 |
 
 Version 2 matches the model alone on every case. That closes the gap; it does not show an edge.
-Both sides saw real service names here, where version 1's headline arm hid them. The 94.7%
-figure above is version 1 on all 360 cases and has not been rerun with version 2
+Both sides saw real service names here, where version 1's headline arm hid them
 (`rcaeval/v2/PROTOCOL.md`).
+
+Version 2 was then run once on every remaining test case, with its files frozen by hash and the
+plan committed first (`rcaeval/v2/FULL.md`).
+
+| Cases | Version 2 | Version 1, anonymised names | Statistics alone |
+|---|---|---|---|
+| Never used in development (300) | **299 (99.7%)** | 285 | 223 |
+| All 360, with the 60 development cases | 359 (99.7%) | 341 (94.7%) | 264 |
+
+No answer failed the code check, and no session was repeated. The one miss is a packet-loss
+fault on the train ticket shop's login service, which version 1 and the statistics also missed.
+The model alone was not run on these 240 extra cases, so this shows how accurate version 2 is,
+not that it beats the model. No RCAEval test case is unseen any more; a later change to the
+diagnosis step needs another dataset.
 
 ## Live shop (`live/`)
 
