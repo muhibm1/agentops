@@ -2,6 +2,9 @@
 
 Three tests of AgentOps' root-cause finding on systems and data it did not build. Each one was
 developed on one part of the data, frozen, and then scored once on a part it had never seen.
+They show the diagnosis step is competent. They do not show an edge over a plain model: on
+RCAEval the plain model did at least as well (below), and the live shop and OpenRCA have no
+plain-model run.
 Every model call was answered by Claude Opus on a subscription, so no API money was spent. The
 protocols were written before scoring and sit next to the code; they also list every slip that
 happened along the way.
@@ -29,6 +32,29 @@ anonymised so the model cannot lean on what a name suggests.
 
 The code's statistics alone reach 0.733; the model step fixed 78 cases and broke 1. Two slices
 are under 93%, and RCAEval has no unused split to re-test them on.
+
+### Against the model left alone (`rcaeval/plain/`)
+
+The published figures above are statistical methods, so they do not say whether the design beats
+the model it is built on. On 2026-11-29 that was tested: Claude Opus, the same model that
+answers AgentOps' model step, was given a shell, Python and the raw telemetry files of 60 test
+cases (10 drawn at random from each slice), with none of AgentOps' code or guidance. The
+protocol was committed before the run.
+
+| On the same 60 cases | Right service first |
+|---|---|
+| Plain Opus with a shell | **60** |
+| AgentOps, anonymised names | 56 |
+| AgentOps, real names | 54 |
+| AgentOps' statistics alone | 41 |
+
+The plain model wins. Four cases is within chance on a sample of 60, and the plain model saw
+real service names, but the honest reading is plain: on RCAEval, AgentOps' diagnosis is
+competent and is not an edge over the model. Naming the faulty service from loud recorded
+faults is something a current model does well with nothing but a shell. What the model alone
+does not give is in the main README: nothing changes without approval, only listed actions
+run, and each runs once. The first pass of this test ran with a broken Python setup and was
+repeated; both passes scored 60 of 60 (`rcaeval/plain/PROTOCOL.md`).
 
 ## Live shop (`live/`)
 
