@@ -58,3 +58,44 @@ names; version 1's 94.7% hid them. One run per case.
 
 **After this run** no RCAEval test case is left unseen. Any later change to the diagnosis step
 needs a different dataset to be tested on.
+
+## Result (scored once, 2026-11-29)
+
+Right service ranked first. The eight frozen files had the hashes above when the scorer ran.
+
+| Cases | Version 2 | Version 1, anonymised names | Statistics alone |
+|---|---|---|---|
+| **Never studied (300)** | **299 (99.7%)** | 285 (95.0%) | 223 (74.3%) |
+| of which unseen until this run (240) | 239 | 228 | 187 |
+| of which the fresh sample of 2026-11-29 (60) | 60 | 57 | 36 |
+| Development (60), studied to write the prompt | 60 | 56 | 41 |
+| **All 360**, development included | **359 (99.7%)** | 341 (94.7%) | 264 (73.3%) |
+
+Per slice, version 2 on the 300 never-studied cases (RE2 OB, SS, TT; RE3 OB, SS, TT): 80 of 80,
+80 of 80, 79 of 80; 20 of 20, 20 of 20, 20 of 20. On all 360: 90, 90, 89 of 90; 30, 30, 30 of 30.
+
+**Fallbacks:** none. Every answer named only services with telemetry in its case, and no answer
+was missing.
+
+**The one miss.** `re2tt_ts-auth-service_loss_1` (packet loss on the login service of the train
+ticket shop). Version 2 named `ts-price-service`; the right service was not in its top five.
+Version 1 and the statistics missed the same case.
+
+**Restarts:** none. All 81 sessions ran once. Four sessions were refused at launch because 20
+were already running, and were launched when a place was free; none of them had started.
+
+**Slips.** In two sessions of the unseen part (`s11` and `s52`) a shell pattern printed the
+fault-time file of every case folder, not only the session's own. Those files hold a timestamp
+and nothing else, and every session is given its own cases' fault times anyway.
+
+**Reading it.** Version 2 names the faulty service first in 299 of 300 cases it was never
+developed on. That replaces 94.7% as the RCAEval figure for the design in the repository. It is
+not a ranking against the model alone: the plain model was compared on 120 cases only, and
+matched version 2 there. Version 2 saw real service names and version 1's column hid them, so
+the two columns differ in that as well as in the design. One run per case. No RCAEval test case
+is unseen any more.
+
+Files, all in `results/`: `full.json` (per case), `full-unseen-answers.jsonl`,
+`full-development-answers.jsonl`, `full-unseen-names.json`, `full-unseen-sessions.json`,
+`full-development-sessions.json`, `full-unseen-check.json`, `full-development-check.json`. The
+development cases' names are in `../plain/results/`.
