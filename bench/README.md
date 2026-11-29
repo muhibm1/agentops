@@ -56,6 +56,30 @@ does not give is in the main README: nothing changes without approval, only list
 run, and each runs once. The first pass of this test ran with a broken Python setup and was
 repeated; both passes scored 60 of 60 (`rcaeval/plain/PROTOCOL.md`).
 
+### Version 2 of the diagnosis step (`rcaeval/v2/`)
+
+The gap had one cause. Version 1 showed the model a digest built by code (eight services, five
+signals each, log lines cut short) and never the raw telemetry, and told it to trust the code's
+ranking. In the missed cases the deciding evidence, such as a service restarting, was in the raw
+logs and not in the digest. Version 2 changes only the model step: it gets the digest as a
+starting brief plus the raw files and a shell, and is told to check its first choice against the
+raw data. The check that its answer names real services in the case stays in code.
+
+The 60 cases above became development data. The plan was committed, then 60 fresh cases were
+drawn from the 300 nobody had looked at, and both sides ran on them, scored once.
+
+| On the same 60 fresh cases | Right service first |
+|---|---|
+| AgentOps version 2 | **60** |
+| Plain Opus with a shell | **60** |
+| AgentOps version 1, anonymised names | 57 |
+| AgentOps' statistics alone | 36 |
+
+Version 2 matches the model alone on every case. That closes the gap; it does not show an edge.
+Both sides saw real service names here, where version 1's headline arm hid them. The 94.7%
+figure above is version 1 on all 360 cases and has not been rerun with version 2
+(`rcaeval/v2/PROTOCOL.md`).
+
 ## Live shop (`live/`)
 
 The agent's graph runs unchanged against the OpenTelemetry demo shop, a microservice web shop
