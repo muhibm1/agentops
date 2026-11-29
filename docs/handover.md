@@ -66,7 +66,9 @@ and who approved it?", read the `approval` and `apply` records with the same ide
 - **A real evidence source.** Implement the `EvidenceSource` protocol in `src/agentops/sources/`
   (logs, metrics, deploys, dependencies, config, applying an action and its ledger). Everything it returns
   is untrusted data: the prompts fence evidence behind a random marker, and the registry blocks
-  any action outside the runbook even when the model is fooled.
+  any action outside the runbook even when the model is fooled. `bench/live/source.py` is a
+  worked example: it reads the OpenTelemetry demo shop's telemetry and has one allowlisted
+  action, and the graph ran against it unchanged.
 
 ## Re-measure it
 

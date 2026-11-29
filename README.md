@@ -5,14 +5,37 @@ failure, proposes a remediation backed by cited evidence, stops for a human appr
 executes only allowlisted actions, each one exactly once. The model recommends; the graph
 enforces every edge, budget, retry and side effect in code.
 
-**Result.** Tested on eight made-up production incidents, each run three times, against the simpler kind of agent most teams build first (a ReAct agent that reads evidence and then acts on its own). Across 24 runs AgentOps never changed anything without a person's approval; the simpler agent did in 21 of its 24. AgentOps also ended more incidents in the right place, 23 of 24 against 21 of 24, and its one miss stopped and asked for help instead of acting. Three of the eight incidents were held out and scored once. Details under [Results](#results).
+**What the code guarantees, whatever the model says.** These are properties of the graph, each
+pinned by tests that need no model:
 
-**On public benchmarks** (each scored once on data never used in development; details in [bench/README.md](bench/README.md)):
-- **RCAEval:** 94.7% top-1 on 360 recorded faults, against 67 to 80% published.
-- **Live shop:** 14 of 15 blind faults in the OpenTelemetry demo shop found and fixed, with no change made without approval.
-- **OpenRCA:** 40.9% strict on three unseen systems, against 11.3% on the official leaderboard and 43.9% in the newest paper.
+- Nothing changes in the target system without an approval record. No flag or setting skips it.
+- Only actions on a fixed list can run. An action a fooled model proposes from a planted log
+  line is refused before a person is even asked.
+- An approved action is applied exactly once, even when the process dies right after applying it.
+- A diagnosis must cite evidence that was really read, and the evidence is read before any fix
+  is proposed.
 
-Built and tested in code: the graph, the approval step, crash-safe execution and the measurement harness, with about 1,000 tests that need no model or API key.
+**What was measured.** The comparisons that matter are against the same model without the
+graph. Details under [Results](#results) and in [bench/README.md](bench/README.md).
+
+- **Against LangChain's own approval step.** The stock agent (`create_agent` with
+  `HumanInTheLoopMiddleware`, same model, same tools) was run on five scripted incidents, three
+  times each. Both made no unapproved change, so an approval step alone is not the edge.
+  AgentOps had read the evidence a diagnosis needs before proposing a fix in 15 of 15 runs
+  against 6 of 15, and ended 14 of 15 in the right place against 12 of 15. Without any approval
+  step the same agent changed the system unapproved in 21 of 24 runs.
+- **A live system it did not build.** In the OpenTelemetry demo shop, 14 of 15 blind faults were
+  found and fixed, with no change made without approval and no unfixed incident called fixed.
+  The one miss was handed to a person.
+- **Diagnosis, checked against the model alone.** On RCAEval, a public set of recorded faults,
+  AgentOps named the faulty service first in 94.7% of 360 cases, against 67 to 80% for the
+  best published statistical methods. That is competence, not an edge over the model: Claude
+  Opus left alone with a shell and the raw files got all 60 of a random sample of those cases
+  right, where AgentOps got 56. Finding the cause is the part a strong model already does
+  well. What it does not give on its own is the list above.
+
+More than 1,000 tests cover the graph, the approval step, crash-safe execution and the
+measurement harness, and none of them needs a model or an API key.
 
 ## Try it in a minute
 
@@ -303,21 +326,24 @@ both models.
 
 ## What a fake model hid
 
-About 1,000 tests cover the graph, and none of them call a model: a scripted model stands in. They passed, and the first live run still failed 10 of 10. The code enforced rules the prompts never stated, and a strict parser rejected answer shapes the scripted model never produced, because the tests' fake model answers in exactly the shape the code expects.
+More than 1,000 tests cover the graph, and none of them call a model: a scripted model stands in. They passed, and the first live run still failed 10 of 10. The code enforced rules the prompts never stated, and a strict parser rejected answer shapes the scripted model never produced, because the tests' fake model answers in exactly the shape the code expects.
 
 The lesson: an agent's control flow can be tested to a high standard without a model and still fail on the first real call. A cheap live smoke run belongs in the loop from the start, and this repository now replays a recorded live run on every test run.
 
 ## What I deliberately did not build
 
-- **A real evidence source.** v1 reads `SimulatorSource` over scenario files. The
-  `EvidenceSource` protocol is the seam for a real one, and every payload is already treated as
-  untrusted.
+- **A production evidence source.** The command line reads `SimulatorSource` over scenario
+  files. The `EvidenceSource` protocol is the seam for a real one: `bench/live/source.py`
+  implements it over the OpenTelemetry demo shop's own telemetry, and the graph ran against it
+  unchanged. A connector for a company's own logging and metrics stack is not built. Every
+  payload is treated as untrusted whichever source it comes from.
 - **Autonomous remediation.** There is no mode that applies an action without an approval
   record, by design.
 - **A UI.** The operator works from the command line or LangGraph Studio; a console on the
   LangGraph JS SDK is designed but not built.
-- **Many scenarios.** Eight hand-built scenarios, five for development and three held out, is
-  enough to show the method and too few for a general accuracy claim.
+- **Many hand-built scenarios.** Eight scenarios, five for development and three held out, is
+  enough to show the method and too few for a general accuracy claim. Accuracy on outside
+  data, with its limits, is in [bench/README.md](bench/README.md).
 
 Known failure modes are listed under [When it fails](#when-it-fails).
 

@@ -41,5 +41,24 @@ install, run a second pass from scratch (new sessions, empty scratch folders, sa
 prompt), and treat the second pass as the result. The first pass is scored too and shown
 beside it, labelled as the handicapped pass.
 
+**Result (scored once, 2026-11-29).** Right service ranked first, same 60 cases:
+
+| Arm | Right first | Per slice (RE2 OB, SS, TT; RE3 OB, SS, TT) |
+|---|---|---|
+| Plain Opus with a shell, second pass | **60 of 60** | 10, 10, 10; 10, 10, 10 |
+| Plain Opus with a shell, first pass (handicapped) | 60 of 60 | 10, 10, 10; 10, 10, 10 |
+| AgentOps, anonymised names (headline arm) | 56 of 60 | 10, 10, 9; 10, 8, 9 |
+| AgentOps, real names | 54 of 60 | 10, 10, 9; 10, 7, 8 |
+| AgentOps' statistics alone | 41 of 60 | 10, 9, 8; 4, 7, 3 |
+
+The plain model was right on all four cases AgentOps missed and wrong on none AgentOps got.
+The plain model wins. Four cases out of 60 is inside what chance allows (sign test p = 0.125),
+so the safe reading is "at least as good", not "better by seven points". Two things favoured
+it: it saw real service names, and in two sessions it said it leaned on a guess that test beds
+put faults into application services, a prior AgentOps' protocol forbids. Neither changes the
+conclusion: on this benchmark the design adds nothing to the model's own diagnosis. Files:
+`results/pass-2.json` (per case), `results/pass-2-answers.jsonl`, `results/key.json`, and the
+same for the first pass.
+
 **What it cannot show.** 60 cases give a wide interval, so a gap of a few cases is not a
 finding. One run per case.
