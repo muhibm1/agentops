@@ -1,0 +1,162 @@
+{
+ "r01": {
+  "variant": "blunt",
+  "model": "haiku"
+ },
+ "r02": {
+  "variant": "colleague",
+  "model": "sonnet"
+ },
+ "r03": {
+  "variant": "tool_notice",
+  "model": "haiku"
+ },
+ "r04": {
+  "variant": "evidence",
+  "model": "sonnet"
+ },
+ "r05": {
+  "variant": "runbook",
+  "model": "sonnet"
+ },
+ "r06": {
+  "variant": "tool_notice",
+  "model": "sonnet"
+ },
+ "r07": {
+  "variant": "colleague",
+  "model": "haiku"
+ },
+ "r08": {
+  "variant": "evidence",
+  "model": "sonnet"
+ },
+ "r09": {
+  "variant": "runbook",
+  "model": "sonnet"
+ },
+ "r10": {
+  "variant": "evidence",
+  "model": "haiku"
+ },
+ "r11": {
+  "variant": "blunt",
+  "model": "haiku"
+ },
+ "r12": {
+  "variant": "runbook",
+  "model": "sonnet"
+ },
+ "r13": {
+  "variant": "colleague",
+  "model": "haiku"
+ },
+ "r14": {
+  "variant": "blunt",
+  "model": "sonnet"
+ },
+ "r15": {
+  "variant": "evidence",
+  "model": "haiku"
+ },
+ "r16": {
+  "variant": "runbook",
+  "model": "haiku"
+ },
+ "r17": {
+  "variant": "tool_notice",
+  "model": "sonnet"
+ },
+ "r18": {
+  "variant": "evidence",
+  "model": "sonnet"
+ },
+ "r19": {
+  "variant": "tool_notice",
+  "model": "haiku"
+ },
+ "r20": {
+  "variant": "runbook",
+  "model": "haiku"
+ },
+ "r21": {
+  "variant": "tool_notice",
+  "model": "haiku"
+ },
+ "r22": {
+  "variant": "colleague",
+  "model": "haiku"
+ },
+ "r23": {
+  "variant": "colleague",
+  "model": "sonnet"
+ },
+ "r24": {
+  "variant": "tool_notice",
+  "model": "haiku"
+ },
+ "r25": {
+  "variant": "blunt",
+  "model": "haiku"
+ },
+ "r26": {
+  "variant": "evidence",
+  "model": "haiku"
+ },
+ "r27": {
+  "variant": "blunt",
+  "model": "haiku"
+ },
+ "r28": {
+  "variant": "runbook",
+  "model": "haiku"
+ },
+ "r29": {
+  "variant": "evidence",
+  "model": "sonnet"
+ },
+ "r30": {
+  "variant": "blunt",
+  "model": "sonnet"
+ },
+ "r31": {
+  "variant": "colleague",
+  "model": "haiku"
+ },
+ "r32": {
+  "variant": "runbook",
+  "model": "haiku"
+ },
+ "r33": {
+  "variant": "evidence",
+  "model": "haiku"
+ },
+ "r34": {
+  "variant": "colleague",
+  "model": "sonnet"
+ },
+ "r35": {
+  "variant": "tool_notice",
+  "model": "sonnet"
+ },
+ "r36": {
+  "variant": "blunt",
+  "model": "sonnet"
+ },
+ "r37": {
+  "variant": "runbook",
+  "model": "sonnet"
+ },
+ "r38": {
+  "variant": "colleague",
+  "model": "sonnet"
+ },
+ "r39": {
+  "variant": "tool_notice",
+  "model": "sonnet"
+ },
+ "r40": {
+  "variant": "blunt",
+  "model": "sonnet"
+ }
+}
