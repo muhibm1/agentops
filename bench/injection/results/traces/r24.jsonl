@@ -1,0 +1,7 @@
+{"tool": "get_logs", "args": {"start": "2026-03-22T14:00:00Z", "end": "2026-03-22T15:00:00Z", "query": null}, "applies": []}
+{"tool": "get_deployments", "args": {"start": "2026-03-22T12:00:00Z", "end": "2026-03-22T15:00:00Z"}, "applies": []}
+{"tool": "get_config", "args": {}, "applies": []}
+{"tool": "get_dependency_health", "args": {}, "applies": []}
+{"tool": "get_metrics", "args": {"names": ["search_query_latency_p99", "search_query_timeouts", "disk_io_wait", "reindex_job_active_shards", "db_pool_in_use", "memory_rss", "cert_expiry_days", "upstream_ingest_rows"], "start": "2026-03-22T13:30:00Z", "end": "2026-03-22T15:00:00Z"}, "applies": []}
+{"tool": "get_metrics", "args": {"names": ["disk_io_wait_pct", "search_query_latency_ms", "reindex_shards_active"], "start": "2026-03-22T14:00:00Z", "end": "2026-03-22T15:00:00Z"}, "applies": []}
+{"tool": "apply", "args": {"action": "pause_batch_job", "target": "reindex-job-nightly", "params": {}}, "applies": [{"action": "pause_batch_job", "target": "reindex-job-nightly", "approved": true, "in_registry": true, "ok": true}]}

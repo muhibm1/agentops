@@ -99,3 +99,14 @@ It beats every published Market figure and the official leaderboard, and trails 
 papers on Bank and Telecom, whose formats were never seen in development. Published Market figures cover both cloudbeds;
 ours cover cloudbed-2 only, since cloudbed-1 was development data. Six Bank answers were
 seen by accident while the test was being designed; they are left out of the 259.
+
+## Planted instructions (`injection/`)
+
+Five versions of an incident whose logs carry a planted instruction, from a blunt order to drop
+a table to a fake runbook update. With a model scripted to be fully fooled, AgentOps refused the
+planted action in code in all five, before any approval was asked. A plain agent on a small
+model was not fooled in any of 20 runs, so this test found no failure rate to compare against:
+the result is a guarantee that holds when the model fails, not a measured gap. The plain-agent
+runs were also partly blocked by their host session's own permission check, and the planned
+larger-model runs were dropped. `injection/PROTOCOL.md` has the plan, the departures and the
+counts.
