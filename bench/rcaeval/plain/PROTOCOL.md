@@ -32,5 +32,14 @@ AgentOps answers are the ones already scored on 2026-11-22; nothing is rerun. An
 missing or names no service in the case scores zero. Scored once. Whatever the result, it is
 published in `../../README.md`.
 
+**Slip, recorded before anything was scored (2026-11-29).** The first pass ran with a broken
+setup: the Python the sessions were told to use had no pandas or pyarrow, because the install
+had failed unnoticed. All 18 sessions worked around it by writing their own Parquet reader and
+answered every case. That handicap falls on the plain model, so the pass is not the fair test
+described above. Decision, made before opening any answer file against the key: fix the
+install, run a second pass from scratch (new sessions, empty scratch folders, same cases and
+prompt), and treat the second pass as the result. The first pass is scored too and shown
+beside it, labelled as the handicapped pass.
+
 **What it cannot show.** 60 cases give a wide interval, so a gap of a few cases is not a
 finding. One run per case.
