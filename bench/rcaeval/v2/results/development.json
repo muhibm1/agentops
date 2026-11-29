@@ -1,0 +1,256 @@
+{
+ "summary": {
+  "RE2-OB": {
+   "n": 2,
+   "v2": 2,
+   "plain": 0,
+   "v1_anon": 2,
+   "statistics": 2
+  },
+  "RE2-TT": {
+   "n": 3,
+   "v2": 3,
+   "plain": 0,
+   "v1_anon": 2,
+   "statistics": 1
+  },
+  "RE3-SS": {
+   "n": 4,
+   "v2": 4,
+   "plain": 0,
+   "v1_anon": 2,
+   "statistics": 1
+  },
+  "RE3-TT": {
+   "n": 2,
+   "v2": 2,
+   "plain": 0,
+   "v1_anon": 1,
+   "statistics": 0
+  },
+  "all": {
+   "n": 11,
+   "v2": 11,
+   "plain": 0,
+   "v1_anon": 7,
+   "statistics": 4
+  }
+ },
+ "paired": {
+  "v2_right_plain_wrong": 11,
+  "plain_right_v2_wrong": 0
+ },
+ "v2_fallbacks": 0,
+ "plain_missing": 11,
+ "rows": [
+  {
+   "id": "p03",
+   "case": "re3tt_ts-auth-service_f4_2",
+   "dataset": "RE3-TT",
+   "truth": "ts-auth-service",
+   "v2_top": [
+    "ts-auth-service",
+    "ts-auth-mongo",
+    "ts-order-service",
+    "ts-contacts-service",
+    "ts-ui-dashboard"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 0.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p04",
+   "case": "re2tt_ts-auth-service_cpu_1",
+   "dataset": "RE2-TT",
+   "truth": "ts-auth-service",
+   "v2_top": [
+    "ts-auth-service",
+    "ts-ui-dashboard",
+    "ts-auth-mongo",
+    "ts-verification-code-service",
+    "ts-user-service"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 1.0
+  },
+  {
+   "id": "p05",
+   "case": "re3ss_front-end_f2_1",
+   "dataset": "RE3-SS",
+   "truth": "front-end",
+   "v2_top": [
+    "front-end",
+    "carts",
+    "user",
+    "catalogue",
+    "orders"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 1.0
+  },
+  {
+   "id": "p18",
+   "case": "re2tt_ts-travel-service_loss_2",
+   "dataset": "RE2-TT",
+   "truth": "ts-travel-service",
+   "v2_top": [
+    "ts-travel-service",
+    "ts-travel-mongo",
+    "ts-seat-service",
+    "ts-train-service",
+    "ts-ticketinfo-service"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 0.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p26",
+   "case": "re2ob_recommendationservice_mem_3",
+   "dataset": "RE2-OB",
+   "truth": "recommendationservice",
+   "v2_top": [
+    "recommendationservice",
+    "frontend",
+    "productcatalogservice",
+    "checkoutservice",
+    "cartservice"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 1.0
+  },
+  {
+   "id": "p28",
+   "case": "re3ss_orders_f3_1",
+   "dataset": "RE3-SS",
+   "truth": "orders",
+   "v2_top": [
+    "orders",
+    "payment",
+    "front-end",
+    "orders-db",
+    "user"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 0.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p38",
+   "case": "re2tt_ts-travel-service_cpu_1",
+   "dataset": "RE2-TT",
+   "truth": "ts-travel-service",
+   "v2_top": [
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-admin-travel-service",
+    "ts-food-service",
+    "ts-preserve-service"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p39",
+   "case": "re3tt_ts-auth-service_f2_4",
+   "dataset": "RE3-TT",
+   "truth": "ts-auth-service",
+   "v2_top": [
+    "ts-auth-service",
+    "ts-order-service",
+    "ts-auth-mongo",
+    "ts-ui-dashboard",
+    "ts-assurance-service"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p52",
+   "case": "re3ss_orders_f4_3",
+   "dataset": "RE3-SS",
+   "truth": "orders",
+   "v2_top": [
+    "orders",
+    "front-end",
+    "orders-db",
+    "shipping",
+    "payment"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 0.0
+  },
+  {
+   "id": "p59",
+   "case": "re2ob_currencyservice_disk_1",
+   "dataset": "RE2-OB",
+   "truth": "currencyservice",
+   "v2_top": [
+    "currencyservice",
+    "frontend",
+    "checkoutservice",
+    "recommendationservice",
+    "cartservice"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 1.0,
+   "statistics": 1.0
+  },
+  {
+   "id": "p60",
+   "case": "re3ss_carts_f3_3",
+   "dataset": "RE3-SS",
+   "truth": "carts",
+   "v2_top": [
+    "carts",
+    "carts-db",
+    "front-end",
+    "orders",
+    "payment"
+   ],
+   "v2_fallback": false,
+   "plain_top": [],
+   "v2": 1.0,
+   "plain": 0.0,
+   "v1_anon": 0.0,
+   "statistics": 0.0
+  }
+ ]
+}

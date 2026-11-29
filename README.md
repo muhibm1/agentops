@@ -29,10 +29,12 @@ graph. Details under [Results](#results) and in [bench/README.md](bench/README.m
   The one miss was handed to a person.
 - **Diagnosis, checked against the model alone.** On RCAEval, a public set of recorded faults,
   AgentOps named the faulty service first in 94.7% of 360 cases, against 67 to 80% for the
-  best published statistical methods. That is competence, not an edge over the model: Claude
-  Opus left alone with a shell and the raw files got all 60 of a random sample of those cases
-  right, where AgentOps got 56. Finding the cause is the part a strong model already does
-  well. What it does not give on its own is the list above.
+  best published statistical methods. A first check against Claude Opus left alone with a
+  shell and the raw files found a gap: the model alone got 60 of 60 sampled cases, AgentOps 56.
+  The cause was that AgentOps showed the model a summary and never the raw data. Version 2 of
+  the diagnosis step gives the model the summary and the raw files. On 60 fresh cases, with the
+  plan committed first, version 2 and the model alone each got 60 of 60. So diagnosis is at the
+  model's own level, not above it. What the model does not give on its own is the list above.
 
 More than 1,000 tests cover the graph, the approval step, crash-safe execution and the
 measurement harness, and none of them needs a model or an API key.
