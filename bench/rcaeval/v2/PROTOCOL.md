@@ -53,3 +53,27 @@ drawn from the cases still unseen. The result is published in `../../README.md` 
 **What this cannot show.** With 60 cases a difference of a few is inside chance. Matching the
 plain model shows the design no longer costs accuracy; it does not show the design adds any.
 One run per case.
+
+## Result (scored once, 2026-11-29)
+
+Right service ranked first, same 60 fresh cases:
+
+| Arm | Right first | Per slice (RE2 OB, SS, TT; RE3 OB, SS, TT) |
+|---|---|---|
+| AgentOps version 2 | **60 of 60** | 10, 10, 10; 10, 10, 10 |
+| Plain Opus with a shell | **60 of 60** | 10, 10, 10; 10, 10, 10 |
+| AgentOps version 1, anonymised names (scored 2026-11-22) | 57 of 60 | 10, 9, 8; 10, 10, 10 |
+| AgentOps' statistics alone | 36 of 60 | 10, 9, 4; 4, 6, 3 |
+
+Version 2 passes: it was right on every case the plain model was right on. No answer failed the
+code check, so there were no fallbacks. No plain answer was missing. All 36 sessions ran once;
+none was repeated.
+
+Reading it: the gap is closed, and nothing more is claimed. Both arms reached the ceiling, so
+this test cannot rank them. Version 2 used more work per case than the plain model (roughly a
+quarter more model usage per session), which is the price of the brief and the instruction to
+try to disprove the first choice. Whether that buys anything would need harder cases than these.
+
+Files: `results/fresh.json` (per case), `results/v2-answers.jsonl`, `results/plain-answers.jsonl`,
+`results/key.json`, `results/sessions.json`, `results/check.json`, and
+`results/development.json` for the 11-case development check.
