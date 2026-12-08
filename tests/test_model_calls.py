@@ -11,7 +11,6 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig, RunnableLambda
 from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.errors import GraphRecursionError
 from pydantic import ValidationError
 
 from agentops.actions.audit import AuditLog
@@ -195,7 +194,8 @@ def test_usage_action_sums_ttl_writes_and_falls_back_to_the_configured_id() -> N
 def test_a_reply_that_never_fits_is_tried_three_times_and_every_try_is_priced(
     scenario: Scenario, source: SimulatorSource, tmp_path: Path
 ) -> None:
-    """E32: triage retried by the graph three times; the ledger prices all three tries."""
+    """E32: triage is tried three times, then the incident is handed to a person; the ledger and
+    the state price every try, and escalate's own three tries fall back to the code summary."""
     model = RecordingModel(
         replies=[reply('{"hypotheses": "no"}', input_tokens=7, output_tokens=2)],
         structured_kwargs=[],
@@ -210,12 +210,15 @@ def test_a_reply_that_never_fits_is_tried_three_times_and_every_try_is_priced(
     config: RunnableConfig = {"configurable": {"thread_id": "e32"}, "recursion_limit": 60}
     incident = new_incident(scenario.service, scenario.symptoms, opened_at=scenario.incident_time)
 
-    with model_call_ledger() as calls, pytest.raises((ValidationError, GraphRecursionError)):
-        graph.invoke(incident, config)
+    with model_call_ledger() as calls:
+        final = graph.invoke(incident, config)
 
-    assert model.calls == 3
-    assert len(calls) == 3
+    assert final["escalation_reason"] == "model_unusable"
+    assert model.calls == 6
+    assert len(calls) == 6
     assert all(not call.ok and call.input_tokens == 7 for call in calls)
+    assert [action.attempt for action in final["actions"]] == [1, 2, 3, 1, 2, 3]
+    assert all(action.input_tokens == 7 for action in final["actions"])
 
 
 @pytest.mark.parametrize("scenario", ["clean_bad_deploy"], indirect=True)

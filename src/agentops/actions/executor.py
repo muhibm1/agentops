@@ -1,5 +1,7 @@
 """Applies one approved remediation at most once, through seven steps (registry lookup, parameter
-validation, preconditions, idempotency key, ledger check, dry run, apply), auditing as it goes.
+validation, idempotency key, ledger check, preconditions, dry run, apply), auditing as it goes.
+The ledger check comes before the preconditions, so an apply recorded before a crash is
+recovered even though it has changed the signals the preconditions read.
 
 Nothing skips a step; the one switch, `crash_after_apply`, only ends the process after the apply
 was recorded (ADR 0002).
@@ -12,6 +14,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from agentops.actions.audit import AuditLog
+from agentops.actions.lock import incident_lock
 from agentops.actions.preconditions import PreconditionResult, evaluate
 from agentops.actions.registry import (
     ParameterError,
@@ -92,15 +95,20 @@ def execute(
         remediation = approved_remediation(state)
         entry = look_up_action(registry, remediation)
         validate_parameters(registry, remediation)
-        checks = check_preconditions(context, entry, remediation)
-        if not all(check.passed for check in checks):
-            return precondition_failed(context, remediation, checks)
         key = compute_key(state, remediation)
-        recorded = find_recorded_execution(context, remediation, key)
-        if recorded is not None:
-            return recorded
-        description = record_dry_run(context, entry, remediation, key)
-        return apply_and_audit(context, remediation, key, description, crash_after_apply)
+        # Locked from lookup to apply record: two approvals at once must not both apply. The
+        # lookup comes before the preconditions, which an earlier apply has already changed.
+        with incident_lock(audit.lock_path_for(state["incident_id"])):
+            recorded = find_recorded_execution(context, remediation, key) or (
+                recorded_attempt(context, entry, remediation, key)
+            )
+            if recorded is not None:
+                return recorded
+            checks = check_preconditions(context, entry, remediation)
+            if not all(check.passed for check in checks):
+                return precondition_failed(context, remediation, checks)
+            description = record_dry_run(context, entry, remediation, key)
+            return apply_and_audit(context, remediation, key, description, crash_after_apply)
     except RefusedError as refusal:
         return refused(state, str(refusal))
 
@@ -170,7 +178,7 @@ def validate_parameters(registry: Registry, remediation: Remediation) -> None:
         raise RefusedError(str(error)) from error
 
 
-# Step 3.
+# Step 5.
 def check_preconditions(
     context: ExecutionContext, entry: ActionEntry, remediation: Remediation
 ) -> list[PreconditionResult]:
@@ -191,12 +199,12 @@ def check_preconditions(
     return results
 
 
-# Step 4.
+# Step 3.
 def compute_key(state: IncidentState, remediation: Remediation) -> str:
     return idempotency_key(state["incident_id"], remediation)
 
 
-# Step 5.
+# Step 4.
 def find_recorded_execution(
     context: ExecutionContext, remediation: Remediation, key: str
 ) -> ExecutionOutcome | None:
@@ -223,6 +231,36 @@ def find_recorded_execution(
         write_repeat_record(context, remediation, key)
         return already_applied(context, remediation, key, "found in the audit log")
     return None
+
+
+def recorded_attempt(
+    context: ExecutionContext, entry: ActionEntry, remediation: Remediation, key: str
+) -> ExecutionOutcome | None:
+    """The outcome this thread's audit already holds for an apply of `key` that changed nothing
+    or whose effect is unknown, or None when the key was never sent.
+
+    A run resumed after a crash must not send the same change a second time, even one the
+    target refused: a real target may have acted on it in part. The recorded result stands and
+    verify and the hand-off judge it, as they would have before the crash."""
+    attempts = [
+        record
+        for record in context.audit.records(context.state["incident_id"])
+        if record.get("thread_id") == context.thread_id
+        and record.get("event") == "apply"
+        and record.get("idempotency_key") == key
+        and record.get("detail") != ALREADY_APPLIED
+    ]
+    if not attempts:
+        return None
+    last = attempts[-1]
+    detail = f"Not sent again; recorded before the run stopped: {last.get('detail', '')}"
+    description = dry_run_description(entry, remediation)
+    if last.get("applied") is None:
+        return unknown_outcome(context.state, remediation, key, description, detail, 0.0)
+    result = ActionResult(
+        ok=bool(last.get("ok")), applied=False, idempotency_key=key, detail=detail
+    )
+    return applied_outcome(context.state, remediation, key, description, result, 0.0)
 
 
 def audit_shows_apply(

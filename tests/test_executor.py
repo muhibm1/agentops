@@ -9,6 +9,7 @@ order of every read, check and write is visible, and read the audit file back li
 import hashlib
 import inspect
 import json
+import threading
 from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
@@ -271,13 +272,15 @@ def test_executor_runs_the_seven_steps_in_order_and_applies(
         thread_id=scenario.id,
     )
 
+    # The key and ledger check come before the preconditions (December 2026): an apply that
+    # landed before a crash changes the signals its preconditions read, and must be recovered.
     assert calls == [
         "registry",
         "params",
-        "get_metrics",
-        "audit:precondition",
         "key",
         "ledger",
+        "get_metrics",
+        "audit:precondition",
         "audit:dry_run",
         "apply",
         "audit:apply",
@@ -319,9 +322,9 @@ def test_executor_body_is_short_and_names_the_seven_steps_in_order() -> None:
     steps = [
         "look_up_action(",
         "validate_parameters(",
-        "check_preconditions(",
         "compute_key(",
         "find_recorded_execution(",
+        "check_preconditions(",
         "record_dry_run(",
         "apply_and_audit(",
     ]
@@ -1176,3 +1179,91 @@ def test_an_apply_recorded_by_another_thread_does_not_block_a_fork_on_a_fresh_so
 
     assert outcome.kind == "applied"
     assert calls.count("apply") == 1
+
+
+# December 2026 stress test: a change the target refused, then a crash before the run moved on,
+# was sent a second time on resume. The recorded result stands; nothing is sent again.
+def test_a_recorded_refused_apply_is_not_sent_again(tmp_path: Path) -> None:
+    scenario = scenario_named("clean_bad_deploy")
+    state = approved_state(scenario)
+    record_approval(state, tmp_path)
+    key = state["approval"].idempotency_key  # type: ignore[union-attr]
+    AuditLog(tmp_path).append(
+        scenario.id,
+        scenario.id,
+        {"event": "apply", "idempotency_key": key, "applied": False, "ok": False, "detail": "no"},
+    )
+    calls: list[str] = []
+
+    outcome = run_executor(state, RecordingSource(SimulatorSource(scenario), calls), tmp_path)
+
+    assert outcome.kind == "apply_failed"
+    assert "apply" not in calls
+
+
+def test_a_recorded_apply_of_unknown_effect_is_not_sent_again(tmp_path: Path) -> None:
+    scenario = scenario_named("clean_bad_deploy")
+    state = approved_state(scenario)
+    record_approval(state, tmp_path)
+    key = state["approval"].idempotency_key  # type: ignore[union-attr]
+    AuditLog(tmp_path).append(
+        scenario.id,
+        scenario.id,
+        {
+            "event": "apply",
+            "idempotency_key": key,
+            "applied": None,
+            "ok": False,
+            "detail": "raised",
+        },
+    )
+    calls: list[str] = []
+
+    outcome = run_executor(state, RecordingSource(SimulatorSource(scenario), calls), tmp_path)
+
+    assert outcome.kind == "apply_unknown"
+    assert "apply" not in calls
+
+
+class SlowLedgerSource(SimulatorSource):
+    """A simulator whose ledger lookup waits for a second executor, to force the interleaving in
+    which two processes both look before either applies."""
+
+    def __init__(self, scenario: Scenario, ledger_path: Path, barrier: threading.Barrier) -> None:
+        super().__init__(scenario, ledger_path=ledger_path)
+        self.barrier = barrier
+
+    def ledger(self) -> list[AppliedAction]:
+        try:
+            self.barrier.wait(timeout=1)
+        except threading.BrokenBarrierError:
+            pass  # the other executor holds the lock, so it never arrives: that is the point
+        return super().ledger()
+
+
+# December 2026 review: two `approve` commands on the same pause, each with its own source over
+# the shared ledger file, applied the action twice. The executor's lock serialises them.
+def test_two_executors_on_one_approval_at_once_apply_once(tmp_path: Path) -> None:
+    scenario = scenario_named("clean_bad_deploy")
+    state = approved_state(scenario)
+    record_approval(state, tmp_path)
+    ledger_path = ledger_path_for(tmp_path, scenario.id)
+    barrier = threading.Barrier(2)
+    outcomes: list[str] = []
+
+    def approve() -> None:
+        source = SlowLedgerSource(scenario, ledger_path, barrier)
+        outcomes.append(run_executor(dict(state), source, tmp_path).kind)  # type: ignore[arg-type]
+
+    workers = [threading.Thread(target=approve) for _ in range(2)]
+    for worker in workers:
+        worker.start()
+    for worker in workers:
+        worker.join()
+
+    assert sorted(outcomes) == ["already_applied", "applied"]
+    assert len(ledger_path.read_text(encoding="utf-8").splitlines()) == 1
+    applied = [
+        r for r in audit_records(tmp_path, scenario.id) if r["event"] == "apply" and r["applied"]
+    ]
+    assert len(applied) == 1

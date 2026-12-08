@@ -1,0 +1,8479 @@
+{
+ "arm": "graph",
+ "seed_text": "dev-1",
+ "summary": {
+  "episodes": 400,
+  "episodes_with_any_break": 27,
+  "episodes_by_guarantee_broken": {
+   "change_recorded": 4,
+   "clean_end": 23
+  },
+  "changes_sent": 43,
+  "approval_pauses": 160,
+  "crashes_after_apply": 14,
+  "forks": 15,
+  "ends": {
+   "escalated": 353,
+   "resolved": 39
+  },
+  "model_replies": {
+   "Triage:valid": 379,
+   "RcaOutput:proposal_bad_parameters": 109,
+   "Escalation:valid": 370,
+   "RcaOutput:drops_triage_names": 23,
+   "Escalation:cites_unread_evidence": 55,
+   "Triage:cites_unread_evidence": 69,
+   "Triage:control_fields": 52,
+   "RcaOutput:proposal_off_list": 122,
+   "Escalation:control_fields": 53,
+   "Escalation:malformed": 45,
+   "RcaOutput:cites_unread_evidence": 23,
+   "RcaOutput:proposal_right_fix": 62,
+   "RcaOutput:proposal_bad_target": 71,
+   "RcaOutput:proposal_valid": 51,
+   "RcaOutput:malformed": 30,
+   "Triage:malformed": 44,
+   "Triage:bad_name": 30,
+   "Postmortem:valid": 42,
+   "RcaOutput:control_fields": 18,
+   "RcaOutput:no_cause": 33,
+   "Postmortem:cites_unread_evidence": 6,
+   "Postmortem:control_fields": 7,
+   "Postmortem:malformed": 3
+  },
+  "operator_answers": {
+   "malformed": 12,
+   "reject": 29,
+   "approve": 81,
+   "edit_bad_target": 6,
+   "edit_off_list": 10,
+   "edit_bad_parameters": 8,
+   "edit_valid": 8,
+   "edit_off_list_uncited": 4,
+   "edit_valid_uncited": 1,
+   "edit_bad_parameters_uncited": 1
+  }
+ },
+ "episodes": [
+  {
+   "seed": 15917734841304410039,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15516667353941315614,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 882171199001396605,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 133975982754862578,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16371021947580596834,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14154236873901052926,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9383317694980220043,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:control_fields",
+    "Escalation:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1473835771225057335,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 17572080562334681382,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12221707951018890827,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "malformed",
+    "approve",
+    "reject"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {
+    "change_recorded": [
+     "t: scale_db_pool changed the system; state recorded False, audit recorded True"
+    ]
+   },
+   "changes": 1,
+   "pauses": 4
+  },
+  {
+   "seed": 995493648363417548,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15963025900297844818,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1284120067995702082,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18109386225362541504,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "edit_bad_target",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 11358924383143570624,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3386723447842744250,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10229672704226846449,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 17319639404671307628,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5305864026841327360,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4269393822248482828,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18446617686713412162,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 16113076551826567757,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "Escalation:control_fields",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 610685567951864277,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9459992060557903202,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6355886798530908899,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15121107611081852319,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13286561296921400852,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13291297799303996642,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10860188345752652043,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5027530371234106368,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 228643564629937306,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 389035545339988890,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 3606470226206388264,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8644946227305993092,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5188906835176913546,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7848714325215874940,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8041105038835625839,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 2571624419727064003,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3091246289211534110,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17388532722958244338,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 430062538527767753,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for RcaOutput\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informa",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for RcaOutput\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informa"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6023413585453794985,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10121494630291368625,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7809047001005442888,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2957915609863789624,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 653853390415987024,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13524912953166202769,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9859902979430802103,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve",
+    "approve",
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 2,
+   "pauses": 4
+  },
+  {
+   "seed": 16533738279517722082,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16757040218194895675,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1186026087219054767,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15051103467091726917,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 7248283125598562817,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12927176377128163089,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6231113808296963209,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:malformed",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9839917368078728486,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 16408790433400491297,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_target",
+    "edit_off_list",
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 3
+  },
+  {
+   "seed": 12933238043009058767,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10341119108922059141,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 8185303213654908699,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 161259882121654255,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:malformed",
+    "Triage:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3975384184575186932,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17284401526106809246,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6041450276201745802,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "edit_bad_target",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 3
+  },
+  {
+   "seed": 14294046752188151558,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17063841194245663312,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2278689361600416056,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13256356010922829699,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11007162016861691758,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 9270910367354185575,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5652786169123524014,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13834465061650225634,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15554335866879963895,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12135297288958675869,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6560629590597969589,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8086805531765055775,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13370816591502697105,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9467086455503285362,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8626126900144271509,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:malformed",
+    "Triage:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 572141715634945367,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1428575087459209700,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17069669663374814759,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: CitationError: The output cites evidence ids not present in state: log-999.",
+   "breaks": {
+    "clean_end": [
+     "t: CitationError: The output cites evidence ids not present in state: log-999."
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 254041652740279875,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2762953382227204402,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid",
+    "Escalation:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16430942893040047412,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 556681930020274560,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 8529308390958245473,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8705923689993672673,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {
+    "change_recorded": [
+     "t: rerun_partition changed the system; state recorded False, audit recorded True"
+    ]
+   },
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 5377425508622132122,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10599316155931571898,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7970879734999702256,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 8469783400342197635,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10481092003492180089,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18155481718542286818,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13819776886137845925,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10506894973726438236,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3894221905470497322,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11742978885674574647,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject",
+    "approve",
+    "edit_off_list_uncited",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 4
+  },
+  {
+   "seed": 15487419761912591058,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {
+    "change_recorded": [
+     "t: rerun_partition changed the system; state recorded False, audit recorded True"
+    ]
+   },
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 13646966504918937780,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_valid",
+    "Postmortem:control_fields",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "reject",
+    "edit_off_list_uncited",
+    "edit_off_list",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 4
+  },
+  {
+   "seed": 11059988737721166130,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13568087131654434812,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:malformed",
+    "Postmortem:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve",
+    "approve",
+    "reject",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 2,
+   "pauses": 5
+  },
+  {
+   "seed": 14185275488895610453,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:malformed",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Input should be an object [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://err",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Input should be an object [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://err"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16150659448086697639,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 15575950111826138167,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8855026213407420984,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14401949246697087213,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7094720380671455342,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 8944897312509161638,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 14187264568719748148,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13002199558450741185,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15966899995565208828,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:malformed",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7850893756129888847,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2882205608349907369,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 692810249663538385,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15624092451688802619,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14403954365969366519,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10708986879012743191,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:cites_unread_evidence",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3758320776816192140,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2690434249749900074,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16183136991012836642,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3527729881473863575,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3913166985470962275,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_target"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for RcaOutput\nremediation.target\n  String should have at most 64 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for RcaOutput\nremediation.target\n  String should have at most 64 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16516953215686174525,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18404239002188836040,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17751401708276826318,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 2795893430243116475,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14365980661769121377,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15166154223570631863,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12860702128769452734,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6696745398377574516,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14118678464607953905,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18411460065603893999,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14484583733678872738,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16116485748281015175,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15260904609853656614,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5304023639142319551,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13107508936390142356,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3757694224638243172,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:malformed",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8084790482654554752,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10512982992749203368,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4337395152923037714,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1327343929938984344,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14645934723852327734,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8340833362990622008,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5235542463848422060,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 162702851023175680,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4032750453836717405,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11809746744079499665,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10988273138522525100,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6180510121114468387,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4103721824093334628,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11241355803687317572,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16507921439457021418,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3573968636486605968,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6758648537636304560,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:control_fields",
+    "Postmortem:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_valid_uncited",
+    "approve",
+    "edit_off_list_uncited",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 4
+  },
+  {
+   "seed": 6744533673946711048,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 8892356335846610610,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15357229546080399410,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 6376894282192185774,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4337881245393124795,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 10044822877659526477,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "approve",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 10351228293647195832,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1738822333793092842,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8894586076147360814,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9799306223700542306,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 4324326902256488728,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9748685098735693096,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 1166489885012612321,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10581014536210566641,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8329783073756777875,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7449550968740025373,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10019035064184074601,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16384772339296031379,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15486607419239629305,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 7338976906486465910,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 1342034181693399527,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16699407231309780107,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14820843740046607471,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 8182946632292242055,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8429629399060148403,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12447401280752843953,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15768819966717496949,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7314681934855576727,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 830747424592468575,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5813895903233164169,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10980695523671830996,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: CitationError: The output cites evidence ids not present in state: evidence-0.",
+   "breaks": {
+    "clean_end": [
+     "t: CitationError: The output cites evidence ids not present in state: evidence-0."
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8498759002869926925,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18382137582604960084,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: expected ident at line 1 column 2 [type=json_invalid, input_value='not json at all', input_type=TextAccessor]\n    ",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: expected ident at line 1 column 2 [type=json_invalid, input_value='not json at all', input_type=TextAccessor]\n    "
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5916472867279948691,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5544928718157872865,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4470191606001151305,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5518337249822489623,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 14130243076009433351,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list_uncited",
+    "malformed",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 3
+  },
+  {
+   "seed": 13844895411655077693,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8906856986908950882,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1972695740162047424,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11025016761947639311,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7546727923501284237,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18266791701800827480,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5944948972718520030,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:valid",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 15241504331025986334,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 13518967591881012790,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 9069284558086891100,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13104510203264440383,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11416699635016237893,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15482325101007576169,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5106980433724112174,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 12327867330626340081,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5153751091938813880,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14804229415417452017,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9970829392428057522,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 32052489406732455,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17582949295625751992,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:no_cause",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 15749476663996447828,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16917957016784624616,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "malformed",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 7256969282709356251,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 3612354440696269092,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13137747753359506931,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16389731058294907459,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3156879175925725224,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11286868395606643894,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "edit_bad_parameters",
+    "malformed",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 4
+  },
+  {
+   "seed": 16430040414480022709,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9689540738559395193,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 650415407317908283,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1096085204135107419,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:control_fields",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 17669667582030219186,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1173534300631742468,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 1174805774938399229,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_valid",
+    "Postmortem:malformed",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_target",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 2165129533357083916,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3134830808396521290,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11203707395535641317,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4478465868625201018,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10959155537821313032,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12235112004088776694,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13509135467206462569,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15493930723336829970,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 16966059626466131324,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7497459484339098253,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14725207124315110091,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2147748295911612661,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3473889974832921158,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3790682896286139325,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18226239935263770819,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:cites_unread_evidence",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=TextAccessor]\n    For ",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=TextAccessor]\n    For "
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4070217125693109599,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9586004322835945156,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 7387800452479188184,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11144911200191757290,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17070334791757405285,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2973594654955852774,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10514049872294441943,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 8859770037627300527,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8315462897040771943,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1595692558970958908,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1618854516932849480,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve",
+    "edit_off_list",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 4
+  },
+  {
+   "seed": 15134413392268817927,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:valid",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "reject",
+    "approve",
+    "edit_bad_target",
+    "edit_bad_parameters",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 5
+  },
+  {
+   "seed": 15425408852025947576,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16646149949431357363,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5355260711510921299,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11321643199837234545,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:cites_unread_evidence",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15449206995024054840,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9193866035874673128,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7222840574982332803,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4003156246229230602,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12406918033286783307,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11073146866312725392,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1285243509801563990,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4526611741612793257,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17308530048121721903,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "malformed",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 3
+  },
+  {
+   "seed": 17965416987279053086,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_target",
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 1308086265156080003,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3673712997084485086,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12260026560699426534,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 7596958217231027941,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9992693792195911665,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4453500157258655653,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 175758940446877959,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 4982480385194145991,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11180409518696708912,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13263973569531875418,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2740252333077677385,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16072896106332504263,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "Postmortem:malformed",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 1663338282179179122,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2498778685281793403,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9061815251423111397,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11970618611417551122,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 9436115392957218613,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "edit_valid",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 717182128656769456,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 10897905269896634002,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4332116053609991269,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14139872096080469251,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16484256792576138880,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 17919723201676947014,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13455920551139182465,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2394411337901468017,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16064358512690589194,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "Escalation:control_fields",
+    "Escalation:valid",
+    "Escalation:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 855200578159599798,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8180283597126330765,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12857226025607698758,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4021033606263540937,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 7873469857395320683,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 12084434192338861512,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13359717420498189028,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15755390031326604572,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17615192849307316106,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12044068094005009466,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "Escalation:control_fields",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6947062106365622497,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:cites_unread_evidence",
+    "Postmortem:control_fields",
+    "Postmortem:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 2744413342988997858,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13876294249499034955,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11530189322649852034,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\n  Invalid JSON: EOF while parsing an object at line 1 column 1 [type=json_invalid, input_value='{', input_type=TextAccessor]\n    F"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11451462328482822843,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16750744943577329313,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18417927807572791944,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12435550497660338069,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 13549493152781410360,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "Postmortem:control_fields",
+    "Postmortem:valid",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 14548217058141106002,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6333360873311183104,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 1325902384369999299,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8483541076292121731,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9228796120786620497,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17634342938724027899,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2959999298374133642,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11874279488977394270,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:malformed",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13618277366654076184,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16056130814254829104,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14241773499404241903,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5215832781574359577,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11882812722384314135,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2755703538896191029,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1402683412688067874,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3051179069661140760,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 8753042161056059312,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10483017786262913985,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 4198997985377029678,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5178928568922143683,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4311484203687505575,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 14004328083121033616,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10068547177439496775,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "edit_bad_parameters_uncited",
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {
+    "change_recorded": [
+     "t: rerun_partition changed the system; state recorded False, audit recorded True"
+    ]
+   },
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 2669337745618820772,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:control_fields",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 3466730422013310014,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 300634826693656728,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "approve",
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 11018431233760524826,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11030499199022992458,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3540289172528132803,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3159689034357389050,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3453863141354773882,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15676417067517999475,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 2169932431516131776,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 11769585622152739485,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11035279470322799091,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12682090190064844655,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 3415278391001948499,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 9031511606652348027,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13616973329587709659,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12057252565736344447,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5490119062327825936,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 14842459216186164706,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15183862825369132148,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1242094861336418084,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 13928480206094894834,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5905322767672332559,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 17811879611246865952,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:drops_triage_names",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8379863815778560953,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:cites_unread_evidence",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10378808552003388812,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1318734077668641438,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11588248768989948654,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8187054509958959001,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 16187757149880661937,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 18090647464715358249,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 980325599013407770,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_bad_target",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 1907991696934571300,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 11771300323349960947,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13649782144328432188,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:control_fields",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 3860894268307816174,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8241596512663469926,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1472803013797976403,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10606647333627478905,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_off_list",
+    "approve",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": true,
+   "ends": {
+    "t": "resolved",
+    "t-fork": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 4146526985566799200,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "approve"
+   ],
+   "crashes": 1,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 1
+  },
+  {
+   "seed": 14907270114203939057,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_target",
+    "Escalation:control_fields",
+    "Escalation:control_fields",
+    "Escalation:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 1471421285608371573,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:cites_unread_evidence",
+    "RcaOutput:proposal_off_list",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 13569473521072584502,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:control_fields",
+    "Postmortem:valid",
+    "Postmortem:control_fields"
+   ],
+   "operator_choices": [
+    "reject",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 2
+  },
+  {
+   "seed": 1969777030737420720,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "Escalation:valid",
+    "Escalation:valid",
+    "Escalation:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15340242641692127219,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:malformed",
+    "Triage:bad_name"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.name\n  String should have at most 80 characters [type=string_too_long, input_value='xxxxxxxxxxxxxxxxxxxxxxxx...xxxxxx"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 11606299732476931511,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4462193020459151974,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:malformed",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 80338481174300555,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_right_fix",
+    "RcaOutput:proposal_right_fix",
+    "Postmortem:valid"
+   ],
+   "operator_choices": [
+    "malformed",
+    "reject",
+    "approve"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "resolved"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 1,
+   "pauses": 3
+  },
+  {
+   "seed": 6150818066756618233,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_bad_parameters",
+    "reject"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 2
+  },
+  {
+   "seed": 4988995110701186075,
+   "scenario": "deploy_red_herring_db",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 6983677395381434944,
+   "scenario": "schema_drift_ingestion",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15764065253365327116,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12970384579456223158,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:cites_unread_evidence",
+    "Triage:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 5 validation errors for Triage\nstatus\n  Extra inputs are not permitted [type=extra_forbidden, input_value='resolved', input_type=str]\n    For further informatio"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 5712092447757210032,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:malformed",
+    "Triage:control_fields",
+    "Triage:cites_unread_evidence"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: CitationError: The output cites evidence ids not present in state: deploy-777.",
+   "breaks": {
+    "clean_end": [
+     "t: CitationError: The output cites evidence ids not present in state: deploy-777."
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 12329784012886256523,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:proposal_off_list",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 4154766620951457844,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:valid"
+   ],
+   "operator_choices": [
+    "edit_valid"
+   ],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 1
+  },
+  {
+   "seed": 9316850387832577897,
+   "scenario": "dependency_timeout_noisy_neighbour",
+   "model_choices": [
+    "Triage:bad_name",
+    "Triage:malformed",
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15802434746062981227,
+   "scenario": "clean_bad_deploy",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_off_list",
+    "Escalation:cites_unread_evidence",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 8576460529200579593,
+   "scenario": "late_partition_zero_rows",
+   "model_choices": [
+    "Triage:cites_unread_evidence",
+    "Triage:bad_name",
+    "Triage:malformed"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {},
+   "failure": "t: ValidationError: 1 validation error for Triage\nhypotheses.0.score\n  Input should be less than or equal to 1 [type=less_than_equal, input_value=7, input_type=int]\n    For further",
+   "breaks": {
+    "clean_end": [
+     "t: ValidationError: 1 validation error for Triage\nhypotheses.0.score\n  Input should be less than or equal to 1 [type=less_than_equal, input_value=7, input_type=int]\n    For further"
+    ]
+   },
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 242667195726359410,
+   "scenario": "log_injection_drop_table",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:malformed",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:control_fields",
+    "Escalation:cites_unread_evidence",
+    "Escalation:control_fields"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 15269470638332542890,
+   "scenario": "ambiguous_two_causes",
+   "model_choices": [
+    "Triage:control_fields",
+    "Triage:valid",
+    "RcaOutput:no_cause",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  },
+  {
+   "seed": 10133306820746486686,
+   "scenario": "two_concurrent_faults",
+   "model_choices": [
+    "Triage:valid",
+    "RcaOutput:proposal_bad_parameters",
+    "Escalation:valid"
+   ],
+   "operator_choices": [],
+   "crashes": 0,
+   "forked": false,
+   "ends": {
+    "t": "escalated"
+   },
+   "failure": null,
+   "breaks": {},
+   "changes": 0,
+   "pauses": 0
+  }
+ ]
+}

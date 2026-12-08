@@ -35,6 +35,22 @@ HEALTHY_MAXIMUM: dict[str, float] = {
 }
 HEALTHY_MINIMUM: dict[str, float] = {"rows_written": 1}
 ERROR_LEVEL = "ERROR"
+# Every level that counts as an error line, compared after stripping and upper-casing. A real
+# adapter may say FATAL or CRITICAL where the scenarios say ERROR; none of them is health.
+ERROR_LEVELS = frozenset(
+    {
+        ERROR_LEVEL,
+        "ERR",
+        "FATAL",
+        "CRITICAL",
+        "CRIT",
+        "ALERT",
+        "EMERG",
+        "EMERGENCY",
+        "PANIC",
+        "SEVERE",
+    }
+)
 # Verify's reads are recorded under their own tool names, so they never spend the
 # investigation budget that merge charges for evidence reads.
 METRICS_TOOL = "verify_get_metrics"
@@ -102,7 +118,7 @@ def judge(
     unhealthy = sorted(
         item.name for item in series if not is_healthy(item.name, latest_value(item))
     )
-    error_lines = [line.id for line in lines if line.level.upper() == ERROR_LEVEL]
+    error_lines = [line.id for line in lines if line.level.strip().upper() in ERROR_LEVELS]
     has_signal = any(item.points for item in series) or bool(lines)
     return VerifyResult(
         cleared=has_signal and not unhealthy and not error_lines and not unreadable,

@@ -27,6 +27,7 @@ from agentops.actions.registry import (
 from agentops.nodes import neutralise_delimiters, run_thread_id
 from agentops.nodes.router import route_to_sources
 from agentops.state import (
+    OBSERVED_EVIDENCE_KINDS,
     Approval,
     ApprovalDecision,
     Evidence,
@@ -142,6 +143,12 @@ def edit_problem(remediation: Remediation, state: IncidentState, registry: Regis
     unknown = [shown_id(cited) for cited in remediation.evidence_ids if cited not in known]
     if unknown:
         return f"The edit cites evidence ids not present in state: {', '.join(unknown)}."
+    observed = {item.id for item in state["evidence"] if item.kind in OBSERVED_EVIDENCE_KINDS}
+    if not any(cited in observed for cited in remediation.evidence_ids):
+        return (
+            "The edit must cite at least one log, metric, deployment, dependency or config item "
+            "read from the system."
+        )
     try:
         registry.validate_params(remediation.action, remediation.params, target=remediation.target)
     except (UnknownActionError, ParameterError) as error:

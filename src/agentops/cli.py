@@ -60,6 +60,9 @@ from agentops.watch import custom_line, step_line
 
 USAGE_ERROR = 1
 RUN_FAILED = 2
+# The pending-write channel where LangGraph keeps an answer given to `interrupt()` (private in
+# LangGraph 1.x, so spelled out here; `tests/test_cli_lifecycle.py` pins it).
+RESUME_CHANNEL = "__resume__"
 RECURSION_LIMIT = 60
 # A failure message is shown cut to this many characters: it may quote a long model string.
 ERROR_TEXT_MAX_LENGTH = 200
@@ -199,6 +202,7 @@ def approve(
     with opened_thread(thread, state_db, audit_dir, scenarios_dir, models) as thread_run:
         if not thread_run.snapshot().interrupts:
             fail(USAGE_ERROR, f"Thread {thread!r} is not waiting for approval.")
+        thread_run.discard_stale_decision(answer)
         # The crash switch reaches the executor only through this run's configurable (ADR 0002).
         switches = {"crash_after_apply": True} if crash_after_apply else {}
         thread_run.invoke(Command(resume=answer), watch=watch, **switches)
@@ -302,12 +306,46 @@ def fork(
         hypotheses = rescored(snapshot.values.get("hypotheses", []), requested, at)
         fork_run = thread_run.next_fork()
         # Written as if triage had produced it, so the router decides what to read next.
+        # Decisions and acts bound to the parent's run are not carried over: the fork
+        # investigates again and asks for its own approval.
         fork_run.graph.update_state(
-            fork_run.config(), {**snapshot.values, "hypotheses": hypotheses}, as_node="triage"
+            fork_run.config(), fork_values(snapshot.values, hypotheses), as_node="triage"
         )
         fork_run.invoke(None, watch=watch)
         typer.echo(f"forked from thread {thread} at checkpoint {at}")
         fork_run.print_outcome()
+
+
+# Evidence a fork must not inherit: what the parent's own actions did and saw, not what the
+# parent read from the system before acting.
+ACTING_EVIDENCE_KINDS = frozenset({"action", "precondition"})
+VERIFY_EVIDENCE_PREFIX = "verify-"
+
+
+def fork_values(values: dict[str, Any], hypotheses: list[Any]) -> dict[str, Any]:
+    """The parent's state as a fork starts from: its reading and rescored hypotheses, but none
+    of its decisions or acts. A fork taken after the parent applied an action would otherwise
+    inherit the parent's approval and execution record, report the action as applied in its own
+    world where it never ran, and cite verify readings it never made."""
+    return {
+        **values,
+        "hypotheses": hypotheses,
+        "root_cause": None,
+        "remediation": None,
+        "postmortem": None,
+        "escalation": None,
+        "status": "investigating",
+        "approval": None,
+        "approval_error": None,
+        "execution": None,
+        "escalation_reason": None,
+        "evidence": [
+            item
+            for item in values.get("evidence", [])
+            if item.kind not in ACTING_EVIDENCE_KINDS
+            and not item.id.startswith(VERIFY_EVIDENCE_PREFIX)
+        ],
+    }
 
 
 @dataclass(frozen=True)
@@ -371,6 +409,37 @@ class ThreadRun:
     def exists(self) -> bool:
         return self.saver.get_tuple(self.config()) is not None
 
+    def stored_decision(self) -> object | None:
+        """The answer an earlier `approve` left in the checkpoint when the approval node failed
+        after reading it, or None. LangGraph replays a stored answer in place of a new one."""
+        checkpoint = self.saver.get_tuple(self.config())
+        if checkpoint is None:
+            return None
+        for _task_id, channel, value in checkpoint.pending_writes or []:
+            if channel == RESUME_CHANNEL:
+                return value
+        return None
+
+    def discard_stale_decision(self, answer: object) -> None:
+        """Make sure the operator's `answer` is the one the approval node reads.
+
+        An approve that failed inside the approval node (a full disk, an unwritable audit file)
+        leaves its answer stored, and a later decision would be ignored for it: a reject would
+        apply the old approve. A stored answer that differs from `answer` is dropped by writing
+        a fresh checkpoint whose next step is the approval pause, and the pause is reached again
+        (no model call: the approval node pauses at once)."""
+        stored = self.stored_decision()
+        if stored is None or stored == answer:
+            return
+        typer.echo(
+            f"An earlier decision on thread {self.thread_id!r} did not complete; it is discarded "
+            "and this decision is used instead."
+        )
+        self.graph.update_state(self.config(), None, as_node="rca")
+        self.graph.invoke(None, self.config(), durability="sync")
+        if not self.snapshot().interrupts:
+            fail(RUN_FAILED, f"Thread {self.thread_id!r} did not return to the approval pause.")
+
     def snapshot(self) -> StateSnapshot:
         return self.graph.get_state(self.config())
 
@@ -408,7 +477,8 @@ class ThreadRun:
             reasons.clear()
 
     def hint(self, error: Exception) -> str:
-        """How to go on after the spend ladder stopped the run; empty for any other failure."""
+        """How to go on after the run stopped: the spend ladder's own advice, otherwise resume
+        from the last saved step, which a failure never loses."""
         resume = f"`agentops resume {self.thread_id} --model {self.models.label}`"
         if isinstance(error, spend.SpendRefused):
             return f". Raise {budget.CAP_VARIABLE}, then {resume} continues from here."
@@ -417,7 +487,7 @@ class ThreadRun:
                 ". Replay answers only the calls recorded before; with "
                 f"{budget.REPLAY_VARIABLE}=record and a cap, {resume} records the rest."
             )
-        return ""
+        return f". The last saved step is kept; {resume} continues from it."
 
     def refusal(self) -> str | None:
         """Why the node refused the last answer and asked again, or None."""

@@ -38,6 +38,10 @@ class AuditLog:
             )
         return self.directory / f"{incident_id}.jsonl"
 
+    def lock_path_for(self, incident_id: str) -> Path:
+        """The file the executor locks while it checks and applies an action for the incident."""
+        return self.path_for(incident_id).with_suffix(".lock")
+
     def records(self, incident_id: str) -> list[dict[str, Any]]:
         """The incident's audit records in write order; a bad id raises InvalidIncidentIdError."""
         return read_records(self.path_for(incident_id))

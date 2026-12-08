@@ -115,7 +115,9 @@ class SimulatorSource:
         action with no post-action world is refused (`ok=False`). Raises only when the ledger
         cannot be written, and then nothing is applied.
         """
-        if any(entry.idempotency_key == idempotency_key for entry in self._ledger):
+        if any(entry.idempotency_key == idempotency_key for entry in self._ledger) or (
+            idempotency_key in self._keys_in_ledger_file()
+        ):
             return ActionResult(
                 ok=True,
                 applied=False,
@@ -148,6 +150,21 @@ class SimulatorSource:
 
     def ledger(self) -> list[AppliedAction]:
         return [entry.model_copy(deep=True) for entry in self._ledger]
+
+    def _keys_in_ledger_file(self) -> set[str]:
+        """Keys in the ledger file as it is now: another process may have applied since this
+        source read it, and a key target systems already hold must never apply twice."""
+        if self._ledger_path is None or not self._ledger_path.exists():
+            return set()
+        keys: set[str] = set()
+        for line in self._ledger_path.read_text(encoding="utf-8").splitlines():
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue  # a torn line or a seal marker holds no applied key
+            if isinstance(record, dict) and isinstance(record.get("idempotency_key"), str):
+                keys.add(record["idempotency_key"])
+        return keys
 
     def _world_key_after(self, action_name: str) -> str | None:
         """The key of the world to serve once `action_name` is applied, or None when the scenario

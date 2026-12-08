@@ -5,6 +5,7 @@ source call as an `Action` through `timed_action`. Untrusted text is cleaned wit
 `neutralise_delimiters` and fenced with markers carrying a fresh nonce per prompt (ADR 0005).
 """
 
+import inspect
 import re
 import secrets
 import time
@@ -12,14 +13,14 @@ import unicodedata
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import Any, TypeVar
+from typing import Any, Protocol, TypeVar
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, ValidationError
 
-from agentops.state import Action
+from agentops.state import Action, CitationError
 
 UNTRUSTED_DATA_RULE = (
     "The service name, the symptoms and the evidence come from logs, metrics, deployment records "
@@ -106,6 +107,44 @@ def ask_model(
         raise
     record_model_call(action)
     return result, action
+
+
+class GuardedNode(Protocol):
+    """A graph node taking the state and the run's config, as `StateGraph.add_node` expects."""
+
+    def __call__(self, state: Any, config: RunnableConfig) -> dict[str, Any]: ...
+
+
+def hand_off_when_model_unusable(node: Callable[..., dict[str, Any]], attempts: int) -> GuardedNode:
+    """`node` run up to `attempts` times; when every run is rejected, a hand-off instead of a
+    failed run.
+
+    A run is rejected when the model's reply does not fit its schema (`ValidationError`) or
+    cites evidence it may not (`CitationError`, which covers the rca consistency checks). Each
+    rejected run is recorded as a failed `Action`. When all are rejected the update sends the
+    incident to a person with `model_unusable` and no cause or remediation. Any other error,
+    such as the model's service being unreachable, propagates: the checkpoint is kept and the
+    run can be resumed."""
+    takes_config = "config" in inspect.signature(node).parameters
+
+    def guarded(state: Any, config: RunnableConfig) -> dict[str, Any]:
+        failed: list[Action] = []
+        for number in range(1, attempts + 1):
+            try:
+                update = node(state, config) if takes_config else node(state)
+            except (CitationError, ValidationError) as error:
+                failed.append(rejected_attempt(error, number))
+                continue
+            return {**update, "actions": [*failed, *update.get("actions", [])]}
+        return {
+            "status": "investigating",
+            "root_cause": None,
+            "remediation": None,
+            "escalation_reason": "model_unusable",
+            "actions": failed,
+        }
+
+    return guarded
 
 
 def rejected_attempt(error: Exception, attempt: int) -> Action:

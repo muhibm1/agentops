@@ -1,7 +1,7 @@
 """`build_graph`: the incident graph from triage to a resolved or escalated incident, compiled
 with a checkpointer. `build_state_graph` returns the same graph uncompiled.
 
-    START -> triage --route_to_sources--> logs | metrics | deploys | merge
+    START -> triage --after_triage--> logs | metrics | deploys | merge | escalate
     logs, metrics, deploys -> merge --after_merge--> rca | escalate | the sources again
     rca --after_rca--> approval | escalate
     approval --after_approval--> execute | approval (refused answer) | the sources (reject)
@@ -30,6 +30,7 @@ from agentops import state as state_models
 from agentops.actions.audit import AuditLog
 from agentops.actions.registry import Registry
 from agentops.models import GRAPH_ROLES, ModelRole
+from agentops.nodes import hand_off_when_model_unusable
 from agentops.nodes.approval import after_approval, approval
 from agentops.nodes.escalate import escalate
 from agentops.nodes.evidence import deploys, logs, metrics
@@ -37,15 +38,17 @@ from agentops.nodes.execute import after_execute, execute
 from agentops.nodes.merge import after_merge, merge
 from agentops.nodes.postmortem import postmortem
 from agentops.nodes.rca import after_rca, rca
-from agentops.nodes.router import route_to_sources
-from agentops.nodes.triage import triage
+from agentops.nodes.triage import after_triage, triage
 from agentops.nodes.verify import after_verify, verify
 from agentops.sources.base import EvidenceSource
 from agentops.state import CitationError, IncidentState
 
-# LangGraph's default predicate does not retry ValueError (so not ValidationError) nor
-# RuntimeError (confirmed in langgraph/_internal/_retry.py, langgraph 1.2.12).
-# See increment-1 ADR 0002.
+# How often triage and rca ask the model, and which errors mean "ask again". Applied by
+# `hand_off_when_model_unusable`, not as a LangGraph retry policy, so that when every attempt
+# is rejected the incident goes to a person (`model_unusable`) instead of the run failing.
+# (LangGraph's default predicate would not retry ValueError, so not ValidationError, nor
+# RuntimeError; confirmed in langgraph/_internal/_retry.py, langgraph 1.2.12; increment-1 ADR
+# 0002.)
 # Source reads have no graph-level retry: each evidence node retries its own read
 # (increment-2 ADR 0001).
 MODEL_NODE_RETRY = RetryPolicy(max_attempts=3, retry_on=(CitationError, ValidationError))
@@ -106,7 +109,7 @@ def build_state_graph(
     add_action_nodes(graph, source, model, registry, audit)
 
     graph.add_edge(START, "triage")
-    graph.add_conditional_edges("triage", route_to_sources, list(INVESTIGATE_AGAIN))
+    graph.add_conditional_edges("triage", after_triage, [*INVESTIGATE_AGAIN, "escalate"])
     for evidence_node in EVIDENCE_NODES:
         graph.add_edge(evidence_node, "merge")
     graph.add_conditional_edges("merge", after_merge, ["rca", "escalate", *EVIDENCE_NODES])
@@ -144,15 +147,19 @@ def add_investigation_nodes(
 ) -> None:
     """Triage, the three evidence nodes, merge, rca and escalate."""
     models = models_by_role(model)
-    graph.add_node("triage", partial(triage, model=models["triage"]), retry_policy=MODEL_NODE_RETRY)
+    attempts = MODEL_NODE_RETRY.max_attempts
+    graph.add_node(
+        "triage", hand_off_when_model_unusable(partial(triage, model=models["triage"]), attempts)
+    )
     graph.add_node("logs", partial(logs, source=source))
     graph.add_node("metrics", partial(metrics, source=source))
     graph.add_node("deploys", partial(deploys, source=source))
     graph.add_node("merge", merge)
     graph.add_node(
         "rca",
-        partial(rca, model=models["rca"], registry=registry, audit=audit),
-        retry_policy=MODEL_NODE_RETRY,
+        hand_off_when_model_unusable(
+            partial(rca, model=models["rca"], registry=registry, audit=audit), attempts
+        ),
     )
     # Escalate and postmortem retry inside the node and fall back to a text written by code, so a
     # run never ends without a hand-off or a postmortem.

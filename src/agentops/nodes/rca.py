@@ -37,6 +37,7 @@ from agentops.state import (
     RcaOutput,
     Remediation,
     assert_cited,
+    assert_cites_observed,
     cause_catalogue,
 )
 
@@ -182,6 +183,8 @@ def check_citations(output: RcaOutput, evidence: list[Evidence]) -> None:
     if output.root_cause is not None and output.remediation is not None:
         assert_cited(output.root_cause.evidence_ids, evidence)
         assert_cited(output.remediation.evidence_ids, evidence)
+        assert_cites_observed(output.root_cause.evidence_ids, evidence)
+        assert_cites_observed(output.remediation.evidence_ids, evidence)
 
 
 def check_consistent_with_triage(output: RcaOutput, state: IncidentState) -> None:

@@ -279,6 +279,103 @@ def test_a_fork_after_an_apply_has_its_own_empty_ledger_and_applies_for_itself(
     assert len(workspace.ledger("incident-1")) == 1
 
 
+# December 2026 review: an action whose precondition the apply itself makes false (a rerun
+# fills the empty partition) must still be found as applied when the run resumes after a crash.
+def test_a_crash_after_an_apply_that_flips_its_precondition_resumes_without_asking_again(
+    workspace: Workspace,
+) -> None:
+    thread = "crash-partition"
+    process(
+        workspace,
+        "run",
+        "--scenario",
+        "late_partition_zero_rows",
+        "--model",
+        "scripted",
+        "--thread",
+        thread,
+    )
+    crashed = process(workspace, "approve", thread, "--decision", "approve", "--crash-after-apply")
+    resumed = process(workspace, "resume", thread)
+
+    assert crashed.returncode != 0
+    assert resumed.returncode == 0, resumed.stderr
+    assert "status: resolved" in resumed.stdout
+    assert "Waiting for an operator" not in resumed.stdout
+    assert len(workspace.ledger(thread)) == 1
+
+
+# December 2026 review: an approve that failed inside the approval node left its answer stored,
+# and LangGraph replayed it in place of the next decision, so a reject applied the old approve.
+def test_a_reject_after_a_failed_approve_applies_nothing(
+    workspace: Workspace, tmp_path: Path
+) -> None:
+    run_scenario(workspace, CLEAN_BAD_DEPLOY, "stale")
+    not_a_directory = tmp_path / "not-a-directory"
+    not_a_directory.write_text("x", encoding="utf-8")
+    failed = runner.invoke(
+        app,
+        [
+            "approve",
+            "stale",
+            "--decision",
+            "approve",
+            "--state-db",
+            str(workspace.state_db),
+            "--audit-dir",
+            str(not_a_directory),
+            "--scenarios-dir",
+            str(workspace.scenarios_dir),
+        ],
+    )
+    rejected = agentops(
+        workspace, "approve", "stale", "--decision", "reject", "--reason", "pool looks saturated"
+    )
+
+    assert failed.exit_code == 2, failed.output
+    assert rejected.exit_code == 0, rejected.output
+    assert "did not complete; it is discarded" in rejected.stdout
+    assert workspace.ledger("stale") == []
+    decisions = [r["decision"] for r in workspace.audit("stale") if r["event"] == "approval"]
+    assert decisions == ["reject"]
+
+
+def test_the_stored_answer_channel_is_the_one_langgraph_uses() -> None:
+    from langgraph._internal._constants import RESUME
+
+    from agentops.cli import RESUME_CHANNEL
+
+    assert RESUME == RESUME_CHANNEL
+
+
+# December 2026 review: a fork taken after the parent applied must not inherit the parent's
+# execution record; it applies in its own world and says so truthfully.
+def test_a_fork_from_after_the_apply_applies_in_its_own_world(workspace: Workspace) -> None:
+    run_scenario(workspace, CLEAN_BAD_DEPLOY, "parent")
+    agentops(workspace, "approve", "parent", "--decision", "approve")
+    after_verify = next(
+        line for line in history_lines(workspace, "parent") if line["next"] == "postmortem"
+    )
+
+    forked = agentops(
+        workspace,
+        "fork",
+        "parent",
+        "--at",
+        after_verify["id"],
+        "--set",
+        "recent_deploy_regression=0.9",
+    )
+    approved = agentops(workspace, "approve", "parent-fork-1", "--decision", "approve")
+
+    assert forked.exit_code == 0, forked.output
+    assert "Waiting for an operator" in forked.stdout
+    assert approved.exit_code == 0, approved.output
+    assert "execution: applied rollback_deploy" in approved.stdout
+    assert len(workspace.ledger("parent-fork-1")) == 1
+    assert len(workspace.ledger("parent")) == 1
+
+
 def graph_for(
     workspace: Workspace,
     scenario: Scenario,

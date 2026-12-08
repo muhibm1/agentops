@@ -130,26 +130,22 @@ def test_usage_errors_exit_one_with_a_named_cause(tmp_path: Path) -> None:
     assert str(missing_dir) in no_directory.stderr
 
 
-def test_run_that_fails_rca_after_retries_exits_two(tmp_path: Path) -> None:
+def test_rca_that_cites_unread_evidence_three_times_hands_off_instead_of_failing(
+    tmp_path: Path,
+) -> None:
+    # Until December 2026 this run failed with exit 2 and no hand-off. A model that never gives
+    # a usable answer now sends the incident to a person, with the three rejected tries recorded.
     document = scenario_document()
     document["scripted_outputs"]["rca"]["root_cause"]["evidence_ids"] = ["log-999"]
+    document["scripted_outputs"]["escalate"] = {"summary": "The model gave no usable answer."}
     write_scenario(tmp_path, document)
 
-    result = runner.invoke(
-        app,
-        [
-            "run",
-            "--scenario",
-            "clean_bad_deploy",
-            "--model",
-            "scripted",
-            "--scenarios-dir",
-            str(tmp_path),
-        ],
-    )
+    result = run_scripted(tmp_path)
 
-    assert result.exit_code == 2
-    assert "CitationError" in result.stderr
+    assert result.exit_code == 0, result.output
+    assert "status: escalated" in result.stdout
+    assert "escalation: model_unusable" in result.stdout
+    assert "(3 failed)" in result.stdout
 
 
 def test_invalid_scenario_file_exits_one_naming_file_and_field(tmp_path: Path) -> None:
@@ -230,18 +226,40 @@ def run_scenario(scenarios_dir: Path, scenario_id: str) -> Any:
     )
 
 
-def test_triage_citation_error_is_reported_as_citation_error_not_a_validation_error(
-    tmp_path: Path,
-) -> None:
+def test_triage_that_cites_unread_evidence_three_times_hands_off(tmp_path: Path) -> None:
     document = scenario_document()
     document["scripted_outputs"]["triage"]["hypotheses"][0]["supporting_evidence"] = ["log-999"]
+    document["scripted_outputs"]["escalate"] = {"summary": "The model gave no usable answer."}
     write_scenario(tmp_path, document)
 
     result = run_scripted(tmp_path)
 
+    assert result.exit_code == 0, result.output
+    assert "escalation: model_unusable" in result.stdout
+    assert "(3 failed)" in result.stdout
+
+
+def model_service_fails_with(monkeypatch: pytest.MonkeyPatch, text: str) -> None:
+    """Make every triage call fail as an unreachable model service would, with `text` as the
+    error message: an error that is not a rejected reply, so the run still fails."""
+
+    def unreachable(*args: Any, **kwargs: Any) -> Any:
+        raise ConnectionError(text)
+
+    monkeypatch.setattr("agentops.nodes.triage.ask_model", unreachable)
+
+
+def test_a_model_service_failure_exits_two_and_names_resume(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_scenario(tmp_path, scenario_document())
+    model_service_fails_with(monkeypatch, "service unavailable")
+
+    result = run_scripted(tmp_path)
+
     assert result.exit_code == 2
-    assert "CitationError" in result.stderr
-    assert "ValidationError" not in result.stderr
+    assert "ConnectionError: service unavailable" in result.stderr
+    assert "agentops resume" in result.stderr
 
 
 def test_report_escapes_control_characters_in_model_free_text(tmp_path: Path) -> None:
@@ -286,15 +304,16 @@ def test_approve_and_history_escape_control_characters_in_model_free_text(tmp_pa
     assert r"postmortem: fixed\nstatus: failed\x1b[2J" in approved.stdout
 
 
-def test_error_path_escapes_control_characters_in_model_text(tmp_path: Path) -> None:
-    document = scenario_document()
-    document["scripted_outputs"]["rca"]["root_cause"]["evidence_ids"] = ["log-9\x1b[2J\nfake: line"]
-    write_scenario(tmp_path, document)
+def test_error_path_escapes_control_characters_in_error_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_scenario(tmp_path, scenario_document())
+    model_service_fails_with(monkeypatch, "log-9\x1b[2J\nfake: line")
 
     result = run_scripted(tmp_path)
 
     assert result.exit_code == 2
-    assert "CitationError" in result.stderr
+    assert "ConnectionError" in result.stderr
     assert "\x1b" not in result.stderr
     assert r"log-9\x1b[2J\nfake: line" in result.stderr
 
@@ -438,13 +457,14 @@ def test_the_closing_sentence_says_the_effect_is_unknown() -> None:
     )
 
 
-def test_error_path_cuts_a_long_failure_message(tmp_path: Path) -> None:
-    document = scenario_document()
-    document["scripted_outputs"]["rca"]["root_cause"]["evidence_ids"] = ["log-" + "9" * 500]
-    write_scenario(tmp_path, document)
+def test_error_path_cuts_a_long_failure_message(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_scenario(tmp_path, scenario_document())
+    model_service_fails_with(monkeypatch, "log-" + "9" * 500)
 
     result = run_scripted(tmp_path)
 
     assert result.exit_code == 2
-    assert "CitationError" in result.stderr
+    assert "ConnectionError" in result.stderr
     assert "9" * 300 not in result.stderr

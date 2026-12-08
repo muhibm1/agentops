@@ -40,7 +40,6 @@ from agentops.sources.scenario import Scenario
 from agentops.sources.simulator import SimulatorSource
 from agentops.state import (
     Action,
-    CitationError,
     Escalation,
     IncidentState,
     RcaOutput,
@@ -354,16 +353,26 @@ def test_malformed_rca_is_retried_like_an_uncited_one(
 
 
 @pytest.mark.parametrize("scenario", [CLEAN_BAD_DEPLOY], indirect=True)
-def test_three_uncited_rcas_surface_citation_error(
+def test_three_uncited_rcas_hand_the_incident_to_a_person(
     scenario: Scenario, source: SimulatorSource
 ) -> None:
+    # Until December 2026 the CitationError ended the run with no hand-off. Now the incident
+    # escalates as `model_unusable`, with each rejected rca try recorded and nothing proposed.
     bad_rca = rca_with_citation(scenario, "log-999")
-    model = ScriptedChatModel(script=[scenario.scripted_outputs.triage, bad_rca, bad_rca, bad_rca])
+    hand_off = {"summary": "The model gave no usable root cause."}
+    model = ScriptedChatModel(
+        script=[scenario.scripted_outputs.triage, bad_rca, bad_rca, bad_rca, hand_off]
+    )
 
-    with pytest.raises(CitationError):
-        run_graph(scenario, source, model)
+    final = run_graph(scenario, source, model)
 
-    assert len(model.calls) == 4
+    assert len(model.calls) == 5
+    assert final["status"] == "escalated"
+    assert final["escalation_reason"] == "model_unusable"
+    assert final["remediation"] is None
+    assert final["approval"] is None
+    rejected = [action for action in final["actions"] if action.detail == "CitationError"]
+    assert [action.attempt for action in rejected] == [1, 2, 3]
 
 
 @pytest.mark.parametrize("scenario", [CLEAN_BAD_DEPLOY], indirect=True)

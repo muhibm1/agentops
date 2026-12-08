@@ -230,11 +230,14 @@ def test_a_run_that_raises_becomes_a_failed_row_not_a_crash(tmp_path: Path) -> N
     assert run.result.exit_code == 0, run.result.output
     by_scenario = {row["scenario_id"]: row["outcome"] for row in run.rows}
     assert by_scenario["broken_rca"]["outcome"] == "failed"
-    assert by_scenario["broken_rca"]["failure"] == "CitationError"
+    # The rca tries are rejected and the run hands off (December 2026); the scripted model has
+    # no hand-off summary for this scenario, so escalate's own call raises, as a model whose
+    # service fails would, and the run fails.
+    assert by_scenario["broken_rca"]["failure"] == "ScriptExhausted"
     assert by_scenario[TEMPORARY_DEV_ID]["outcome"] == "remediated"
     assert [row.split()[0] for row in table_rows(run.result.stdout)] == ["graph"]
     assert "broken_rca" in run.result.stdout
-    assert "CitationError" in run.result.stdout
+    assert "ScriptExhausted" in run.result.stdout
 
 
 # A6 (R17), changed by the live-model change's E25: without ANTHROPIC_API_KEY the live model is
@@ -428,7 +431,7 @@ def test_a_failed_row_prints_its_exception_and_where_it_was_raised_on_stderr(
     run = evaluate(tmp_path, "--system", "graph", *split_options(scenarios_dir, evals_dir))
 
     assert run.result.exit_code == 0, run.result.output
-    assert "run failed: graph broken_rca: CitationError" in run.result.stderr
+    assert "run failed: graph broken_rca: ScriptExhausted" in run.result.stderr
     assert " at " in run.result.stderr
 
 

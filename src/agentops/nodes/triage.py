@@ -3,8 +3,10 @@
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
+from langgraph.types import Send
 
 from agentops.nodes import UNTRUSTED_DATA_RULE, ask_model, neutralise_delimiters
+from agentops.nodes.router import route_to_sources
 from agentops.state import (
     HYPOTHESIS_NAME_MAX_LENGTH,
     IncidentState,
@@ -40,3 +42,10 @@ def triage(state: IncidentState, *, model: BaseChatModel) -> dict[str, Any]:
         if cited:
             assert_cited(cited, state["evidence"])
     return {"hypotheses": result.hypotheses, "status": "investigating", "actions": [action]}
+
+
+def after_triage(state: IncidentState) -> list[Send] | str:
+    """The edge after triage: `escalate` when the model gave no usable answer, else the router."""
+    if state["escalation_reason"] == "model_unusable":
+        return "escalate"
+    return route_to_sources(state)

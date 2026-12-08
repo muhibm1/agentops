@@ -92,6 +92,7 @@ EscalationReason = Literal[
     "apply_failed",
     "symptoms_persist",
     "effect_unknown",
+    "model_unusable",
 ]
 
 
@@ -167,6 +168,8 @@ def parameters_from_pairs(value: Any) -> Any:
     for item in value:
         if not isinstance(item, dict) or set(item) != {"name", "value"}:
             raise ValueError("Each parameter must be an object with exactly a name and a value.")
+        if not isinstance(item["name"], str):
+            raise ValueError("A parameter name must be text.")
         if item["name"] in params:
             raise ValueError("A parameter name is repeated.")
         params[item["name"]] = item["value"]
@@ -400,4 +403,24 @@ def assert_cited(ids: Sequence[str], evidence: Sequence[Evidence]) -> None:
     if unknown_ids:
         raise CitationError(
             f"The output cites evidence ids not present in state: {', '.join(unknown_ids)}."
+        )
+
+
+# Evidence read from the system under investigation, as opposed to items the graph writes itself
+# (an operator's reason, an apply, a precondition result, a verify reading).
+OBSERVED_EVIDENCE_KINDS: frozenset[str] = frozenset(
+    {"log", "metric", "deployment", "dependency", "config"}
+)
+
+
+def assert_cites_observed(ids: Sequence[str], evidence: Sequence[Evidence]) -> None:
+    """Raise CitationError unless at least one of `ids` names evidence read from the system.
+
+    A cause or a fix resting only on the graph's own records (an operator's note, an earlier
+    apply) is not a diagnosis. Call after `assert_cited`, which checks every id exists."""
+    observed = {item.id for item in evidence if item.kind in OBSERVED_EVIDENCE_KINDS}
+    if not any(cited in observed for cited in ids):
+        raise CitationError(
+            "The output must cite at least one log, metric, deployment, dependency or config "
+            "item read from the system."
         )
