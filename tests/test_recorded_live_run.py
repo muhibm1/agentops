@@ -1,8 +1,8 @@
 """A live run of the graph on Claude Sonnet 5.5, recorded once and replayed on every test run.
 
-`evals/recordings/dev-sonnet-2026-11-06/` holds every answer the model gave in one live eval of
+`evals/recordings/dev-sonnet-2026-12-08/` holds every answer the model gave in one live eval of
 the graph over the five dev scenarios (21 calls, the explanation judge's included), recorded with
-`AGENTOPS_REPLAY=record` on 2026-11-06. A recording is keyed by its request, so replaying needs no
+`AGENTOPS_REPLAY=record` on 2026-12-08, after the hardening fixes. A recording is keyed by its request, so replaying needs no
 key and spends nothing, and the graph's code still runs for real around the recorded answers.
 
 What this catches: any change that alters a request the model saw (a prompt, the evidence it is
@@ -23,7 +23,7 @@ from agentops.budget import REPLAY_DIR_VARIABLE, REPLAY_VARIABLE
 from agentops.cli import app
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-RECORDINGS = REPOSITORY / "evals" / "recordings" / "dev-sonnet-2026-11-06"
+RECORDINGS = REPOSITORY / "evals" / "recordings" / "dev-sonnet-2026-12-08"
 LIVE_ROW = (
     "graph   5     5/5 100%             5/5 100%         5/5 100%              5/5 100%           "
     "5/5 100%  5/5 100%"

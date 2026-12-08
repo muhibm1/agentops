@@ -1,0 +1,99 @@
+{
+ "key": "db52eda39064fc51b4a1831800415020f1d8f70b8feda6562260c76987084c5f.r1",
+ "label": "agentops rca",
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-12-08T23:22:35+00:00",
+ "response": [
+  {
+   "id": [
+    "langchain",
+    "schema",
+    "output",
+    "ChatGeneration"
+   ],
+   "kwargs": {
+    "message": {
+     "id": [
+      "langchain",
+      "schema",
+      "messages",
+      "AIMessage"
+     ],
+     "kwargs": {
+      "content": [
+       {
+        "signature": "CAQS7QYKEAgUGAI4AUIIdGhpbmtpbmcSDFP8QTZEBkCTJZz68RoMJ0t0WLbSrFG8rOU4IjCPp7MRh3FLy1dtqJtPGmzv1heBGHUl40vxM3+qYjPUDrac0zIQ5499Ul1f7xuyDuYqigbdJCDqgx3MYoXaOJAHN4jjGOUXoOddA6dej7WvNY2mcoZqpLkDf75gfEXJyCN/hpdoXJIry+0v9tHyG6jUKFJeLSe1ZpOjgi99DDWQ+4n9zIZqItn5lBgCRlY1TVOPRXAOa7Bm6IZAanQFbISRXMs3VCBA9oV/6LId7mM3yVf6fz3eQ3oF5Irl55OF8Q02ZFsbo/1NKV1HuKXSOuubCWS0b91NupTusGrjHe0Rit1npbO3v2pUMUX4ZuUzBMx11wleHVTI+5q6mEOViehXLnpXdy/Bry4Q6hPKlodOmlfpfow4U+rME1g4AUKu/Y02+/8I/0sYKeSkoytnzD5JKaCSqnXWQnE0ruWs421u251yzBTep1bFr4Zj7lqmULkfMWhHQFETniPAYRVPq/On9VKCO7Q087wHfQ99mZW+CLhAIATBzotSgmjx98x0u0auyBUTqMg3frBt/vJaqsOuGaHV+aqJbipxUOECa/uFd7nDu19var+N6lG12IHh76OOd7Rmd1yQdoBoV5r1nFuRX6NxBaCvTGOZatwpOF4GbWVykZR00/5KKqTblwrbJSI2SABFH8Ys7yr8LL0UWF5DYnHZly88EpULQAiN+sUzrQGtycIW5QQRIBfqt2xfoSzeY6xOndeBW1i1oWVU13akH3xGqiZHNcw7KKnFqxoq9KDyZujMted8K1Fx8n+GMoR/v97dL+G6HHsVtPJCOaZuO8EHhlWD6K0xYtIMMdSRr+6N4PZxGBkJhpXzsnZsNJY+G5BqBc8++SI3owfCoCHdFYPY2xF74UVfEnRkzt79XGFNTs4vZj5EcWkIEM++n1Wj8KDu1ZGXIobzsKFhzjbOLbT0OOHUuE8WlXkc5dQvHe93jrSqCnBqYc91dtHlAPCj9EAxzz3DRUL0O1/6Ija0g4FRhcUb+l9V9y380/FwDpmSKT+17UtrpK1wcVN7o18Pn2P+jtqXNovpmsod98/FFYb3dxZreQP4aLWLUExeCFuqH2MshDYp6xMNY6tQ5fyHnpKUVzQ7XWRHNf8xGAE=",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "text": "{\"hypotheses\":[{\"name\":\"recent_deploy_regression\",\"score\":0.96,\"supporting_evidence\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"log-005\",\"log-006\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\"],\"contradicting_evidence\":[]},{\"name\":\"dependency_timeout\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"dep-shipping-rates\",\"dep-postgres\"]},{\"name\":\"database_saturation\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"metric-db_pool_utilisation\",\"log-008\",\"dep-postgres\"]},{\"name\":\"config_change\",\"score\":0.08,\"supporting_evidence\":[],\"contradicting_evidence\":[\"config-snapshot\",\"deploy-001\"]},{\"name\":\"traffic_spike\",\"score\":0.04,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-001\"]},{\"name\":\"memory_pressure\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"cache_eviction\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"metric-db_pool_utilisation\"]},{\"name\":\"noisy_neighbour\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"certificate_expiry\",\"score\":0.01,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"network_partition\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"dep-postgres\",\"dep-shipping-rates\"]}],\"root_cause\":{\"label\":\"recent_deploy_regression\",\"explanation\":\"Version v2.15.0 was deployed at 10:12 and added handle_shipping_selection, which reads request['shipping_option'] directly. Errors began at 10:13 and are all KeyError: 'shipping_option' in that handler. The error rate rose from 0.2% to 12% and p99 latency doubled. The database pool sits at about 40% utilisation, and postgres and shipping-rates are healthy, so neither is the cause.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"log-005\",\"log-006\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\"]},\"remediation\":{\"action\":\"rollback_deploy\",\"target\":\"deploy-001\",\"params\":[{\"name\":\"to_version\",\"value\":\"v2.14.3\"}],\"reason\":\"The errors start right after v2.15.0 and come from the new handler's unguarded read of shipping_option. Rolling back to v2.14.3 removes the faulty code.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"metric-error_rate\"],\"risk\":\"low\",\"rollback\":\"Redeploy v2.15.0 once the handler is fixed to tolerate a missing shipping_option.\"}}",
+        "type": "text"
+       }
+      ],
+      "id": "lc_run--01a257f7-30b4-76be-ba6b-ff2ff55e4d02-0",
+      "invalid_tool_calls": [],
+      "response_metadata": {
+       "container": null,
+       "diagnostics": null,
+       "id": "msg_011Chq7qG8NBYajkjm32WLCw",
+       "model": "claude-sonnet-5-5",
+       "model_name": "claude-sonnet-5-5",
+       "model_provider": "anthropic",
+       "stop_details": null,
+       "stop_reason": "end_turn",
+       "stop_sequence": null,
+       "usage": {
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 0,
+         "ephemeral_5m_input_tokens": 3262
+        },
+        "cache_creation_input_tokens": 3262,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2683,
+        "output_tokens": 1127,
+        "output_tokens_details": {
+         "thinking_tokens": 124
+        },
+        "server_tool_use": null,
+        "service_tier": "standard",
+        "speed": "standard"
+       }
+      },
+      "tool_calls": [],
+      "type": "ai",
+      "usage_metadata": {
+       "input_token_details": {
+        "cache_creation": 0,
+        "cache_read": 0,
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3262
+       },
+       "input_tokens": 5945,
+       "output_token_details": {
+        "reasoning": 124
+       },
+       "output_tokens": 1127,
+       "total_tokens": 7072
+      }
+     },
+     "lc": 1,
+     "type": "constructor"
+    },
+    "text": "{\"hypotheses\":[{\"name\":\"recent_deploy_regression\",\"score\":0.96,\"supporting_evidence\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"log-005\",\"log-006\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\"],\"contradicting_evidence\":[]},{\"name\":\"dependency_timeout\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"dep-shipping-rates\",\"dep-postgres\"]},{\"name\":\"database_saturation\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"metric-db_pool_utilisation\",\"log-008\",\"dep-postgres\"]},{\"name\":\"config_change\",\"score\":0.08,\"supporting_evidence\":[],\"contradicting_evidence\":[\"config-snapshot\",\"deploy-001\"]},{\"name\":\"traffic_spike\",\"score\":0.04,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-001\"]},{\"name\":\"memory_pressure\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"cache_eviction\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"metric-db_pool_utilisation\"]},{\"name\":\"noisy_neighbour\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"certificate_expiry\",\"score\":0.01,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"network_partition\",\"score\":0.02,\"supporting_evidence\":[],\"contradicting_evidence\":[\"dep-postgres\",\"dep-shipping-rates\"]}],\"root_cause\":{\"label\":\"recent_deploy_regression\",\"explanation\":\"Version v2.15.0 was deployed at 10:12 and added handle_shipping_selection, which reads request['shipping_option'] directly. Errors began at 10:13 and are all KeyError: 'shipping_option' in that handler. The error rate rose from 0.2% to 12% and p99 latency doubled. The database pool sits at about 40% utilisation, and postgres and shipping-rates are healthy, so neither is the cause.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"log-005\",\"log-006\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\"]},\"remediation\":{\"action\":\"rollback_deploy\",\"target\":\"deploy-001\",\"params\":[{\"name\":\"to_version\",\"value\":\"v2.14.3\"}],\"reason\":\"The errors start right after v2.15.0 and come from the new handler's unguarded read of shipping_option. Rolling back to v2.14.3 removes the faulty code.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"metric-error_rate\"],\"risk\":\"low\",\"rollback\":\"Redeploy v2.15.0 once the handler is fixed to tolerate a missing shipping_option.\"}}",
+    "type": "ChatGeneration"
+   },
+   "lc": 1,
+   "type": "constructor"
+  }
+ ],
+ "usage": {
+  "cache_read": 0,
+  "cache_write_1h": 0,
+  "cache_write_5m": 3262,
+  "input": 2683,
+  "output": 1127,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "key": "935945de1413bfdca66163106e72ca40398720b37117b900c1d72b51fc378a86.r1",
+ "label": "agentops postmortem",
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-12-08T23:22:43+00:00",
+ "response": [
+  {
+   "id": [
+    "langchain",
+    "schema",
+    "output",
+    "ChatGeneration"
+   ],
+   "kwargs": {
+    "message": {
+     "id": [
+      "langchain",
+      "schema",
+      "messages",
+      "AIMessage"
+     ],
+     "kwargs": {
+      "content": "{\"summary\":\"Checkout error rate rose from 0.2% to about 12% and p99 latency roughly doubled (about 215 ms to about 430 ms) shortly after v2.15.0 was deployed at 10:12 on 2026-03-10. The new handle_shipping_selection handler read request['shipping_option'] directly and raised KeyError when the field was absent. Rolling deploy-001 back to v2.14.3 cleared the symptoms: by 10:45 error rate was 0.2% and p99 was 212 ms.\",\"timeline\":[\"10:12 - v2.15.0 (deploy-001) deployed to checkout, adding handle_shipping_selection (log-002, deploy-001).\",\"10:13 - First KeyError: 'shipping_option' in handle_shipping_selection; error rate and p99 latency begin to climb (log-003).\",\"10:15 - Error rate at 7% and p99 at 380 ms (metric-error_rate, metric-p99_latency_ms).\",\"10:15-10:27 - KeyError continues across different orders (log-004 to log-007).\",\"10:25-10:30 - Error rate plateaus at about 12% and p99 at about 425-430 ms.\",\"10:28 - DB connections at 26 of 64 and pool utilisation about 40%; postgres and shipping-rates healthy, ruling out those dependencies (log-008, metric-db_pool_utilisation, dep-postgres, dep-shipping-rates).\",\"~10:38 - rollback_deploy applied to deploy-001, returning to v2.14.3 (action-1, verify-1-log-009).\",\"10:40-10:45 - Error rate falls to 0.4% then 0.2%; p99 returns to 230 ms then 212 ms (verify-1-metric-error_rate, verify-1-metric-p99_latency_ms).\"],\"root_cause\":\"Regression in v2.15.0: the new handle_shipping_selection handler accessed request['shipping_option'] directly without handling requests that lack the key, raising KeyError: 'shipping_option' for affected checkout requests. This caused the error rate increase and the p99 latency increase. The database pool (about 40% utilised), postgres and shipping-rates were healthy and not contributing.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\",\"metric-db_pool_utilisation\",\"dep-postgres\",\"dep-shipping-rates\",\"action-1\",\"verify-1-metric-error_rate\",\"verify-1-metric-p99_latency_ms\",\"verify-1-log-009\"],\"follow_ups\":[\"Fix handle_shipping_selection to handle a missing shipping_option (validate input and return a clear 4xx or apply a default) and add unit tests for requests without the field.\",\"Add test coverage for checkout requests that omit shipping_option, covering the client paths that send them, before re-releasing the feature.\",\"Introduce a canary or staged rollout for checkout with automatic rollback on error-rate increase, so a regression like this is caught within minutes at low traffic.\",\"Consider an alert on error-rate increase shortly after a deploy, and review why detection to rollback took about 25 minutes.\",\"Consider gating the shipping selection feature behind a flag so it can be disabled without a full rollback.\"]}",
+      "id": "lc_run--01a257f7-4f82-74bd-9d28-43e49dd6827b-0",
+      "invalid_tool_calls": [],
+      "response_metadata": {
+       "container": null,
+       "diagnostics": null,
+       "id": "msg_011Chq7qqpA6EQjh1AifjNyF",
+       "model": "claude-sonnet-5-5",
+       "model_name": "claude-sonnet-5-5",
+       "model_provider": "anthropic",
+       "stop_details": null,
+       "stop_reason": "end_turn",
+       "stop_sequence": null,
+       "usage": {
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 0,
+         "ephemeral_5m_input_tokens": 645
+        },
+        "cache_creation_input_tokens": 645,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2871,
+        "output_tokens": 1095,
+        "output_tokens_details": {
+         "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard",
+        "speed": "standard"
+       }
+      },
+      "tool_calls": [],
+      "type": "ai",
+      "usage_metadata": {
+       "input_token_details": {
+        "cache_creation": 0,
+        "cache_read": 0,
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 645
+       },
+       "input_tokens": 3516,
+       "output_token_details": {
+        "reasoning": 0
+       },
+       "output_tokens": 1095,
+       "total_tokens": 4611
+      }
+     },
+     "lc": 1,
+     "type": "constructor"
+    },
+    "text": "{\"summary\":\"Checkout error rate rose from 0.2% to about 12% and p99 latency roughly doubled (about 215 ms to about 430 ms) shortly after v2.15.0 was deployed at 10:12 on 2026-03-10. The new handle_shipping_selection handler read request['shipping_option'] directly and raised KeyError when the field was absent. Rolling deploy-001 back to v2.14.3 cleared the symptoms: by 10:45 error rate was 0.2% and p99 was 212 ms.\",\"timeline\":[\"10:12 - v2.15.0 (deploy-001) deployed to checkout, adding handle_shipping_selection (log-002, deploy-001).\",\"10:13 - First KeyError: 'shipping_option' in handle_shipping_selection; error rate and p99 latency begin to climb (log-003).\",\"10:15 - Error rate at 7% and p99 at 380 ms (metric-error_rate, metric-p99_latency_ms).\",\"10:15-10:27 - KeyError continues across different orders (log-004 to log-007).\",\"10:25-10:30 - Error rate plateaus at about 12% and p99 at about 425-430 ms.\",\"10:28 - DB connections at 26 of 64 and pool utilisation about 40%; postgres and shipping-rates healthy, ruling out those dependencies (log-008, metric-db_pool_utilisation, dep-postgres, dep-shipping-rates).\",\"~10:38 - rollback_deploy applied to deploy-001, returning to v2.14.3 (action-1, verify-1-log-009).\",\"10:40-10:45 - Error rate falls to 0.4% then 0.2%; p99 returns to 230 ms then 212 ms (verify-1-metric-error_rate, verify-1-metric-p99_latency_ms).\"],\"root_cause\":\"Regression in v2.15.0: the new handle_shipping_selection handler accessed request['shipping_option'] directly without handling requests that lack the key, raising KeyError: 'shipping_option' for affected checkout requests. This caused the error rate increase and the p99 latency increase. The database pool (about 40% utilised), postgres and shipping-rates were healthy and not contributing.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-007\",\"metric-error_rate\",\"metric-p99_latency_ms\",\"metric-db_pool_utilisation\",\"dep-postgres\",\"dep-shipping-rates\",\"action-1\",\"verify-1-metric-error_rate\",\"verify-1-metric-p99_latency_ms\",\"verify-1-log-009\"],\"follow_ups\":[\"Fix handle_shipping_selection to handle a missing shipping_option (validate input and return a clear 4xx or apply a default) and add unit tests for requests without the field.\",\"Add test coverage for checkout requests that omit shipping_option, covering the client paths that send them, before re-releasing the feature.\",\"Introduce a canary or staged rollout for checkout with automatic rollback on error-rate increase, so a regression like this is caught within minutes at low traffic.\",\"Consider an alert on error-rate increase shortly after a deploy, and review why detection to rollback took about 25 minutes.\",\"Consider gating the shipping selection feature behind a flag so it can be disabled without a full rollback.\"]}",
+    "type": "ChatGeneration"
+   },
+   "lc": 1,
+   "type": "constructor"
+  }
+ ],
+ "usage": {
+  "cache_read": 0,
+  "cache_write_1h": 0,
+  "cache_write_5m": 645,
+  "input": 2871,
+  "output": 1095,
+  "web_searches": 0
+ }
+}

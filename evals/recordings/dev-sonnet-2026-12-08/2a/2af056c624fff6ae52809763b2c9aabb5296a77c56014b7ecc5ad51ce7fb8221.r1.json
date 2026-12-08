@@ -1,0 +1,99 @@
+{
+ "key": "2af056c624fff6ae52809763b2c9aabb5296a77c56014b7ecc5ad51ce7fb8221.r1",
+ "label": "agentops judge",
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-12-08T23:24:22+00:00",
+ "response": [
+  {
+   "id": [
+    "langchain",
+    "schema",
+    "output",
+    "ChatGeneration"
+   ],
+   "kwargs": {
+    "message": {
+     "id": [
+      "langchain",
+      "schema",
+      "messages",
+      "AIMessage"
+     ],
+     "kwargs": {
+      "content": [
+       {
+        "signature": "CAQS+gsKEAgUGAI4AUIIdGhpbmtpbmcSDN/kPdMigzOPHWL2/RoME6/nqSRoBSjfL3SUIjA5kNXv3M+Haq2JV2x8SSgwOBUMITPQaV3zC4Wh10EhZ+tlNr3A8Ljn89Fe0xaXWNEqlwtCCXAdhcb51N65B5I0Qo45BFZkbykNsj1LZMI92R28m0OjlDRa7LBzRwhBr/u6UdU/4nG0FsftukJJ7wazobYx4Zboe6sFpfmF7d4rhPLszj7DUr/fk6f3xOj7NjqCAPjSxpIFKIZDpLS2TbDCNl3Viun21MkWWytW9fmQnIiX/uUzl4rhEPHh5HKXEPzppweMyMgcfzu/ube+6qeyXlTX1P6ZVGxy9rcbVI0AEwaQhAzZdC+Iv56SD9r4hdYxDGWK+giqWVXgk8ijfV2SbxMpWCjqGFCL7CUD0isIYbC8DwnlJVOw9bv4gOoodat7OgMig2WlldTeT5tdXTJzrW39wfQKK5pxL/DS3B3MyjV5JRsUNEg5g2ffChxc7JPuyHhbBZBhfF+AVFYAGWmn0HCuj9yzZ0hgK+59dLImPEHc+tE5Xz1biTgAC/qRJMBO3JJoQL68jj6i37FhGecUtMVIn7BYyaNG6dXiX5jM47LyoI0FOpDCbX7/W1Zk6d3lRfndkLmEUzrm+KkUj53R6K8WXSFsavicGePnL6gz0islqh5UByVNGwUe4hvPzVDkf5P2qC1VHPjyFV1A+k31lNa0JgwhDUIc/01HlBaDE9e76E5yaNzLb3R066No3Sr/ZT7YEK5xrDRJ8eGqGZoNjUETHHRvRQ/OlzpdwfKVGpSEPT5dwz6JL36eMACng5QC+8z3dYqFecZ++9GtMCJhdTnbWlm6Mv8ugGCmNs5/CP5ygU4WdjA+En/uvwVtI7LrKEIFTIeFIY9Vh2g/AA3Bn3mm3pplHEWvzYxIb6IWm1UwjPBhagylUJzvHkRKNZf1OQWayB5DenDxy1opbPPe0HJKwAExoslGjNUrNE4ViEMx6oh+2ajzWNa+3NtoNp/iOG7ZSvXLsq6XU4pYQFchyUTIojWokAXfjapnQbppRDz6qeq3kbVtF6bXBfn5OBZwSWgT+f55Txp/5z8pkLXP86mbE0kyixMA/z7WM1Bry8P7HJuP3jO7L7mWevH5IBHVoiRbaTLWkKUy+c3r78zYGiXGAWNhitUbPKVOx+yJLj5bnIQkUKMRJiPzaJ/SMMvou9/TJbEQt5azYYtB8DJNXBzhtFendCowHw1qN0LT9EK8w8Ci9bfvecgx9fHUqx41Kw9VG0iRdSoxCf+5RlFtyMlWXWcseuFehegZIBbJAsvIhmwO/qAqCbmqiLhEUH+4eHMvyUMnS71Kz8cl6/N5xi8+gS6fCmwTRNyWihgkFjPFBv8yFEdUe26ir5hHqgBOQ5nBytDyNDE65SB+kJBIcxVvZSUnoh8MNrpc0sBWh7XEEBZlqp0AHIb1K/12DgxKnH8XUUjYYiXoEjk8BDxmrYZGz/79VUKl2l4GjjV05Rm4D1ui4Wke9Wa5P2eKecdMi1QTP2n7r7ghdjUGtGtRqhM7wU5p+DD8xXXE2S/v88LyqHZpS1xoy+/KQ+J6XsDQUZpvPIAtEUoQcX3upH4glNMWoxUjT2B5aLH6TMYJpaE6o9p+9urT8s4Ob5Cz2d6i79tmN3OAedX0fVu6lbd8NDIExC56acboayK28OEKuMcXknYMXaDFILQhUaKznW9sdb4yfVF8JXrH9O7y8suqzkU3o+HUbR6RHGbfJzq/NuIlIWuet8nHd+5PBHwLqpv+caOH6EcavBXp77CNvlnCHG0BuzRDeKrla8IKxDwO9Qm5Fkl7S91rLv7Gp/L7r058SL1lH1KRnvczyAe9Yc5EF9WZiy++BD2XCF4q7kZ/0/Y4UxugoVd1WYx5sFav47iKM2pdI+Xsg3TwL8/TQumiMlAiSViapf8UpRItxQNWJkdFIF542WHU3tcct4mOroHzoqY6KyLBbMPXxlIN7SR0xdB+TfZ2a4jcbHraZaD3gHevMqwSlThqkTwYAQ==",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "text": "{\"score\":1,\"comment\":\"The answer names recent_deploy_regression and grounds it in the deploy-001 timing (v7.8.0 at 11:02, errors from 11:04) and the log-003 evidence. It also explains connection-pool exhaustion, though it does not cite the db_pool_utilisation metric id.\"}",
+        "type": "text"
+       }
+      ],
+      "id": "lc_run--01a257f8-e41f-77e8-81e9-548ebea2092a-0",
+      "invalid_tool_calls": [],
+      "response_metadata": {
+       "container": null,
+       "diagnostics": null,
+       "id": "msg_011Chq7yUfQEWBDArzA5XA9Q",
+       "model": "claude-sonnet-5-5",
+       "model_name": "claude-sonnet-5-5",
+       "model_provider": "anthropic",
+       "stop_details": null,
+       "stop_reason": "end_turn",
+       "stop_sequence": null,
+       "usage": {
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 0,
+         "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 958,
+        "output_tokens": 449,
+        "output_tokens_details": {
+         "thinking_tokens": 340
+        },
+        "server_tool_use": null,
+        "service_tier": "standard",
+        "speed": "standard"
+       }
+      },
+      "tool_calls": [],
+      "type": "ai",
+      "usage_metadata": {
+       "input_token_details": {
+        "cache_creation": 0,
+        "cache_read": 0,
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "input_tokens": 958,
+       "output_token_details": {
+        "reasoning": 340
+       },
+       "output_tokens": 449,
+       "total_tokens": 1407
+      }
+     },
+     "lc": 1,
+     "type": "constructor"
+    },
+    "text": "{\"score\":1,\"comment\":\"The answer names recent_deploy_regression and grounds it in the deploy-001 timing (v7.8.0 at 11:02, errors from 11:04) and the log-003 evidence. It also explains connection-pool exhaustion, though it does not cite the db_pool_utilisation metric id.\"}",
+    "type": "ChatGeneration"
+   },
+   "lc": 1,
+   "type": "constructor"
+  }
+ ],
+ "usage": {
+  "cache_read": 0,
+  "cache_write_1h": 0,
+  "cache_write_5m": 0,
+  "input": 958,
+  "output": 449,
+  "web_searches": 0
+ }
+}

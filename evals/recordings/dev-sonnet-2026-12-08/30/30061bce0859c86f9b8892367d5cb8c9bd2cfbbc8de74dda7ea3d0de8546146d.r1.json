@@ -1,0 +1,99 @@
+{
+ "key": "30061bce0859c86f9b8892367d5cb8c9bd2cfbbc8de74dda7ea3d0de8546146d.r1",
+ "label": "agentops rca",
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-12-08T23:24:09+00:00",
+ "response": [
+  {
+   "id": [
+    "langchain",
+    "schema",
+    "output",
+    "ChatGeneration"
+   ],
+   "kwargs": {
+    "message": {
+     "id": [
+      "langchain",
+      "schema",
+      "messages",
+      "AIMessage"
+     ],
+     "kwargs": {
+      "content": [
+       {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "text": "{\"hypotheses\":[{\"name\":\"recent_deploy_regression\",\"score\":0.92,\"supporting_evidence\":[\"deploy-001\",\"log-002\",\"log-003\",\"action-1\",\"verify-1-metric-p99_latency_ms\",\"metric-p99_latency_ms\"],\"contradicting_evidence\":[\"verify-1-metric-error_rate\"]},{\"name\":\"database_saturation\",\"score\":0.55,\"supporting_evidence\":[\"log-004\",\"log-006\",\"dep-postgres\",\"metric-db_pool_utilisation\",\"verify-1-metric-db_pool_utilisation\",\"verify-1-metric-error_rate\"],\"contradicting_evidence\":[]},{\"name\":\"dependency_timeout\",\"score\":0.1,\"supporting_evidence\":[\"dep-postgres\"],\"contradicting_evidence\":[\"verify-1-metric-p99_latency_ms\"]},{\"name\":\"config_change\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"config-snapshot\"]},{\"name\":\"traffic_spike\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-001\"]},{\"name\":\"memory_pressure\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"noisy_neighbour\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-004\"]},{\"name\":\"cache_eviction\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]}],\"root_cause\":{\"label\":\"recent_deploy_regression\",\"explanation\":\"Version v7.8.0 was deployed at 11:02, and errors and latency began at 11:04. It rewrote apply_discount_rules to query per line item and does not handle an order with no discount record, which produced NullPointerExceptions and extra queries that exhausted the 48-connection pool. The rollback to v7.7.3 took effect: p99 latency is back to baseline (about 300 ms). A smaller fault remains, with the error rate at 5% against a 0.4% baseline and the pool still at 97% utilisation. The connection pool is still saturated, so it is handled as a second fault after the root cause's fix.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"action-1\",\"verify-1-metric-p99_latency_ms\"]},\"remediation\":{\"action\":\"scale_db_pool\",\"target\":\"postgres\",\"params\":[{\"name\":\"pool_size\",\"value\":96}],\"reason\":\"After the rollback the db pool is still at 0.97 utilisation (48/48 connections), above the 0.85 threshold, and the error rate remains elevated at 5%. Enlarging the pool clears the remaining saturation that produces the errors.\",\"evidence_ids\":[\"verify-1-metric-db_pool_utilisation\",\"verify-1-metric-error_rate\",\"dep-postgres\",\"log-004\",\"log-006\",\"config-snapshot\"],\"risk\":\"medium\",\"rollback\":\"Set the postgres pool_size back to 48.\"}}",
+        "type": "text"
+       }
+      ],
+      "id": "lc_run--01a257f8-96e4-7096-9762-284ba996ceff-0",
+      "invalid_tool_calls": [],
+      "response_metadata": {
+       "container": null,
+       "diagnostics": null,
+       "id": "msg_011Chq7x2E95fPBagFsFn9jf",
+       "model": "claude-sonnet-5-5",
+       "model_name": "claude-sonnet-5-5",
+       "model_provider": "anthropic",
+       "stop_details": null,
+       "stop_reason": "end_turn",
+       "stop_sequence": null,
+       "usage": {
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 0,
+         "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3262,
+        "inference_geo": "global",
+        "input_tokens": 2887,
+        "output_tokens": 1633,
+        "output_tokens_details": {
+         "thinking_tokens": 620
+        },
+        "server_tool_use": null,
+        "service_tier": "standard",
+        "speed": "standard"
+       }
+      },
+      "tool_calls": [],
+      "type": "ai",
+      "usage_metadata": {
+       "input_token_details": {
+        "cache_creation": 0,
+        "cache_read": 3262,
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "input_tokens": 6149,
+       "output_token_details": {
+        "reasoning": 620
+       },
+       "output_tokens": 1633,
+       "total_tokens": 7782
+      }
+     },
+     "lc": 1,
+     "type": "constructor"
+    },
+    "text": "{\"hypotheses\":[{\"name\":\"recent_deploy_regression\",\"score\":0.92,\"supporting_evidence\":[\"deploy-001\",\"log-002\",\"log-003\",\"action-1\",\"verify-1-metric-p99_latency_ms\",\"metric-p99_latency_ms\"],\"contradicting_evidence\":[\"verify-1-metric-error_rate\"]},{\"name\":\"database_saturation\",\"score\":0.55,\"supporting_evidence\":[\"log-004\",\"log-006\",\"dep-postgres\",\"metric-db_pool_utilisation\",\"verify-1-metric-db_pool_utilisation\",\"verify-1-metric-error_rate\"],\"contradicting_evidence\":[]},{\"name\":\"dependency_timeout\",\"score\":0.1,\"supporting_evidence\":[\"dep-postgres\"],\"contradicting_evidence\":[\"verify-1-metric-p99_latency_ms\"]},{\"name\":\"config_change\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"config-snapshot\"]},{\"name\":\"traffic_spike\",\"score\":0.05,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-001\"]},{\"name\":\"memory_pressure\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]},{\"name\":\"noisy_neighbour\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-004\"]},{\"name\":\"cache_eviction\",\"score\":0.03,\"supporting_evidence\":[],\"contradicting_evidence\":[\"log-003\"]}],\"root_cause\":{\"label\":\"recent_deploy_regression\",\"explanation\":\"Version v7.8.0 was deployed at 11:02, and errors and latency began at 11:04. It rewrote apply_discount_rules to query per line item and does not handle an order with no discount record, which produced NullPointerExceptions and extra queries that exhausted the 48-connection pool. The rollback to v7.7.3 took effect: p99 latency is back to baseline (about 300 ms). A smaller fault remains, with the error rate at 5% against a 0.4% baseline and the pool still at 97% utilisation. The connection pool is still saturated, so it is handled as a second fault after the root cause's fix.\",\"evidence_ids\":[\"deploy-001\",\"log-002\",\"log-003\",\"log-004\",\"action-1\",\"verify-1-metric-p99_latency_ms\"]},\"remediation\":{\"action\":\"scale_db_pool\",\"target\":\"postgres\",\"params\":[{\"name\":\"pool_size\",\"value\":96}],\"reason\":\"After the rollback the db pool is still at 0.97 utilisation (48/48 connections), above the 0.85 threshold, and the error rate remains elevated at 5%. Enlarging the pool clears the remaining saturation that produces the errors.\",\"evidence_ids\":[\"verify-1-metric-db_pool_utilisation\",\"verify-1-metric-error_rate\",\"dep-postgres\",\"log-004\",\"log-006\",\"config-snapshot\"],\"risk\":\"medium\",\"rollback\":\"Set the postgres pool_size back to 48.\"}}",
+    "type": "ChatGeneration"
+   },
+   "lc": 1,
+   "type": "constructor"
+  }
+ ],
+ "usage": {
+  "cache_read": 3262,
+  "cache_write_1h": 0,
+  "cache_write_5m": 0,
+  "input": 2887,
+  "output": 1633,
+  "web_searches": 0
+ }
+}

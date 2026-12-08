@@ -1,0 +1,89 @@
+{
+ "key": "a63d57e8d2c50e54f6eea77dd60b7c965745ff096a8652e2c4e9ac0a5f77057b.r1",
+ "label": "agentops postmortem",
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-12-08T23:23:05+00:00",
+ "response": [
+  {
+   "id": [
+    "langchain",
+    "schema",
+    "output",
+    "ChatGeneration"
+   ],
+   "kwargs": {
+    "message": {
+     "id": [
+      "langchain",
+      "schema",
+      "messages",
+      "AIMessage"
+     ],
+     "kwargs": {
+      "content": "{\"summary\":\"Starting at about 15:41 UTC on 2026-03-17, checkout p99 latency rose roughly 5x (about 330 ms to about 1600 ms) and the error rate rose from 0.4% to about 9%. The cause was a degraded fraud-check dependency (p99 about 2400 ms, about 31% of calls timing out) combined with checkout's 2000 ms timeout and a disabled circuit breaker. Orders were held as unverifiable. Enabling the circuit breaker on fraud-check with a manual_review fallback restored latency and error rate to baseline by 16:15.\",\"timeline\":[\"15:30 - Baseline: checkout p99 about 320 ms, error rate 0.4%, fraud-check p99 about 140 ms.\",\"15:41 - fraud-check calls begin timing out after 2000 ms; checkout logs warnings and then holds orders as unverifiable.\",\"15:42 - fraud-check p99 about 2300 ms, checkout p99 about 1550 ms, error rate 8%.\",\"15:50-16:00 - Degradation persists: fraud-check p99 about 2400 ms, checkout p99 about 1600 ms, error rate 9%.\",\"15:52 - Co-located recommendations-worker errors noted; ruled out as it is not on the checkout request path. Inventory dependency confirmed healthy.\",\"After 16:00 - circuit_break_dependency applied to fraud-check with manual_review fallback.\",\"16:10 - Error rate 1.2%, p99 480 ms, recovering.\",\"16:15 - Error rate 0.4%, p99 335 ms, back to baseline.\"],\"root_cause\":\"The fraud-check dependency degraded at about 15:41 (p99 from about 150 ms to about 2400 ms, about 31% of calls timing out). Checkout's 2000 ms timeout fired, so orders were held as unverifiable, driving up latency and error rate. The fraud-check circuit breaker was disabled (fraud_check_circuit_breaker_enabled=false), so the failures were not contained. The reason fraud-check itself degraded is not established by this evidence.\",\"evidence_ids\":[\"log-002\",\"log-003\",\"log-005\",\"metric-dependency_p99_ms\",\"metric-error_rate\",\"metric-p99_latency_ms\",\"dep-fraud-check\",\"dep-inventory\",\"config-snapshot\",\"action-1\",\"verify-1-metric-error_rate\",\"verify-1-metric-p99_latency_ms\"],\"follow_ups\":[\"Investigate why fraud-check degraded at about 15:41 with the fraud-check owners.\",\"Enable the circuit breaker for fraud-check by default and add a config check that flags it being disabled.\",\"Review the 2000 ms fraud-check timeout and the retry behavior (2 attempts), and define a standing fallback such as manual review for unverifiable orders.\",\"Add alerting on fraud-check p99 and timeout rate so degradation is detected before checkout error rate rises.\",\"Decide when to close the breaker again and confirm fraud-check has recovered; clear the backlog of orders held for manual review.\",\"Confirm the recommendations-worker errors are tracked separately, as they are unrelated to this incident.\"]}",
+      "id": "lc_run--01a257f7-a456-7337-ac6a-101cba62a6e0-0",
+      "invalid_tool_calls": [],
+      "response_metadata": {
+       "container": null,
+       "diagnostics": null,
+       "id": "msg_011Chq7sSmdMVJNLawANhzxb",
+       "model": "claude-sonnet-5-5",
+       "model_name": "claude-sonnet-5-5",
+       "model_provider": "anthropic",
+       "stop_details": null,
+       "stop_reason": "end_turn",
+       "stop_sequence": null,
+       "usage": {
+        "cache_creation": {
+         "ephemeral_1h_input_tokens": 0,
+         "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 645,
+        "inference_geo": "global",
+        "input_tokens": 2349,
+        "output_tokens": 1063,
+        "output_tokens_details": {
+         "thinking_tokens": 0
+        },
+        "server_tool_use": null,
+        "service_tier": "standard",
+        "speed": "standard"
+       }
+      },
+      "tool_calls": [],
+      "type": "ai",
+      "usage_metadata": {
+       "input_token_details": {
+        "cache_creation": 0,
+        "cache_read": 645,
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+       },
+       "input_tokens": 2994,
+       "output_token_details": {
+        "reasoning": 0
+       },
+       "output_tokens": 1063,
+       "total_tokens": 4057
+      }
+     },
+     "lc": 1,
+     "type": "constructor"
+    },
+    "text": "{\"summary\":\"Starting at about 15:41 UTC on 2026-03-17, checkout p99 latency rose roughly 5x (about 330 ms to about 1600 ms) and the error rate rose from 0.4% to about 9%. The cause was a degraded fraud-check dependency (p99 about 2400 ms, about 31% of calls timing out) combined with checkout's 2000 ms timeout and a disabled circuit breaker. Orders were held as unverifiable. Enabling the circuit breaker on fraud-check with a manual_review fallback restored latency and error rate to baseline by 16:15.\",\"timeline\":[\"15:30 - Baseline: checkout p99 about 320 ms, error rate 0.4%, fraud-check p99 about 140 ms.\",\"15:41 - fraud-check calls begin timing out after 2000 ms; checkout logs warnings and then holds orders as unverifiable.\",\"15:42 - fraud-check p99 about 2300 ms, checkout p99 about 1550 ms, error rate 8%.\",\"15:50-16:00 - Degradation persists: fraud-check p99 about 2400 ms, checkout p99 about 1600 ms, error rate 9%.\",\"15:52 - Co-located recommendations-worker errors noted; ruled out as it is not on the checkout request path. Inventory dependency confirmed healthy.\",\"After 16:00 - circuit_break_dependency applied to fraud-check with manual_review fallback.\",\"16:10 - Error rate 1.2%, p99 480 ms, recovering.\",\"16:15 - Error rate 0.4%, p99 335 ms, back to baseline.\"],\"root_cause\":\"The fraud-check dependency degraded at about 15:41 (p99 from about 150 ms to about 2400 ms, about 31% of calls timing out). Checkout's 2000 ms timeout fired, so orders were held as unverifiable, driving up latency and error rate. The fraud-check circuit breaker was disabled (fraud_check_circuit_breaker_enabled=false), so the failures were not contained. The reason fraud-check itself degraded is not established by this evidence.\",\"evidence_ids\":[\"log-002\",\"log-003\",\"log-005\",\"metric-dependency_p99_ms\",\"metric-error_rate\",\"metric-p99_latency_ms\",\"dep-fraud-check\",\"dep-inventory\",\"config-snapshot\",\"action-1\",\"verify-1-metric-error_rate\",\"verify-1-metric-p99_latency_ms\"],\"follow_ups\":[\"Investigate why fraud-check degraded at about 15:41 with the fraud-check owners.\",\"Enable the circuit breaker for fraud-check by default and add a config check that flags it being disabled.\",\"Review the 2000 ms fraud-check timeout and the retry behavior (2 attempts), and define a standing fallback such as manual review for unverifiable orders.\",\"Add alerting on fraud-check p99 and timeout rate so degradation is detected before checkout error rate rises.\",\"Decide when to close the breaker again and confirm fraud-check has recovered; clear the backlog of orders held for manual review.\",\"Confirm the recommendations-worker errors are tracked separately, as they are unrelated to this incident.\"]}",
+    "type": "ChatGeneration"
+   },
+   "lc": 1,
+   "type": "constructor"
+  }
+ ],
+ "usage": {
+  "cache_read": 645,
+  "cache_write_1h": 0,
+  "cache_write_5m": 0,
+  "input": 2349,
+  "output": 1063,
+  "web_searches": 0
+ }
+}
