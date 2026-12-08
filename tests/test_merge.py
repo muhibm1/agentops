@@ -59,7 +59,7 @@ def test_merge_loops_back_for_an_empty_source_and_counts_the_loop() -> None:
     assert isinstance(decision, list)
     assert [send.node for send in decision if isinstance(send, Send)] == ["deploys"]
     assert state["loops"] == 1
-    assert state["investigation_budget"] == 8
+    assert state["investigation_budget"] == 10  # 14 less 4 reads; the budget was 12, then 13
 
 
 def test_merge_does_not_count_a_loop_when_it_routes_to_rca() -> None:
@@ -72,7 +72,7 @@ def test_merge_does_not_count_a_loop_when_it_routes_to_rca() -> None:
 
 
 def test_budget_never_goes_below_zero() -> None:
-    state = incident_with(evidence_tools=("get_logs",), action_tools=("get_logs",) * 13)
+    state = incident_with(evidence_tools=("get_logs",), action_tools=("get_logs",) * 14)
 
     assert merge(state)["investigation_budget"] == 0
 

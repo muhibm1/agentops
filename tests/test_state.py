@@ -79,7 +79,8 @@ def test_new_incident_starts_in_triage_with_full_budget() -> None:
     state = new_incident("checkout", ["error rate 12%"], opened_at=OPENED_AT)
 
     assert state["status"] == "triage"
-    assert state["investigation_budget"] == 12
+    # 12, then 13 with the config read, then 14 with the logs after an older deploy (December 2026)
+    assert state["investigation_budget"] == 14
     assert state["loops"] == 0
     assert state["service"] == "checkout"
     assert state["symptoms"] == ["error rate 12%"]
@@ -200,7 +201,10 @@ def root_cause_payload() -> dict[str, Any]:
     }
 
 
-def test_root_cause_and_remediation_are_both_present_or_both_null() -> None:
+def test_a_remediation_needs_a_root_cause_but_a_root_cause_may_stand_alone() -> None:
+    # Until the December 2026 hardening pass a root cause with no remediation was rejected, so a
+    # clear cause no runbook action fixes (an expired certificate) was dropped and the run
+    # reported "ambiguous". Such a cause now goes to a person, named.
     hypotheses = [hypothesis_payload()]
 
     both_null = RcaOutput.model_validate(
@@ -213,14 +217,14 @@ def test_root_cause_and_remediation_are_both_present_or_both_null() -> None:
             "remediation": remediation_payload(),
         }
     )
+    cause_only = RcaOutput.model_validate(
+        {"hypotheses": hypotheses, "root_cause": root_cause_payload(), "remediation": None}
+    )
 
     assert both_null.root_cause is None and both_null.remediation is None
     assert both_present.root_cause is not None and both_present.remediation is not None
-    with pytest.raises(ValidationError, match="both"):
-        RcaOutput.model_validate(
-            {"hypotheses": hypotheses, "root_cause": root_cause_payload(), "remediation": None}
-        )
-    with pytest.raises(ValidationError, match="both"):
+    assert cause_only.root_cause is not None and cause_only.remediation is None
+    with pytest.raises(ValidationError, match="needs a root_cause"):
         RcaOutput.model_validate(
             {"hypotheses": hypotheses, "root_cause": None, "remediation": remediation_payload()}
         )

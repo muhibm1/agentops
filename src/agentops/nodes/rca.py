@@ -51,17 +51,43 @@ RCA_INSTRUCTIONS = (
     "symptoms alone, before any evidence: if the evidence shows a cause they do not name, add it "
     f"as a hypothesis with one of these labels, citing that evidence: {cause_catalogue()}. "
     "A score ranks what to act on first; it is not the chance that a cause is real. When more "
-    "than one cause is real, the root cause is the one that began first or that the others "
-    "follow from: score it 0.9 or above and score every fault that follows from it 0.6 or "
-    "below, since those are handled after the root cause's fix is verified. Two scores within "
+    "than one cause is real and one follows from another, the root cause is the one the others "
+    "follow from. When they are independent, the root cause is the one behind the first "
+    "symptom reported, whichever began first. When a disk the failing operations use is itself "
+    "at its limit (I/O utilisation at or near 100%, or out of space), the root cause is "
+    "disk_saturation, even when another workload filled it; noisy_neighbour is another "
+    "workload competing for shared CPU, memory, network or host I/O wait while no disk is at "
+    "its limit. A deploy is the root cause only when the symptoms begin soon after it; a fault "
+    "that grows for hours from a change made long before is named by its mechanism (for "
+    "example memory_pressure or disk_saturation), and the deploy is evidence for it. "
+    "Score the root cause 0.9 or above and every "
+    "other fault 0.6 or below, since those are handled after the root cause's fix is "
+    "verified. Two scores within "
     "0.15 of each other mean you cannot tell which is the cause, and the incident is handed to "
     "a person instead. "
-    "If one cause stands out, set its "
-    "label to the name of the highest-scored hypothesis, copied exactly, and propose one "
-    "remediation whose target is a name copied exactly from the evidence; "
-    "both must cite the ids of the evidence items that support them, and only those ids. "
-    "root_cause and remediation come together: give both, or give both as null when no cause "
-    "stands out; a root cause with no remediation is rejected. "
+    "If one cause stands out, set root_cause with its "
+    "label set to the name of the highest-scored hypothesis, copied exactly. If a runbook action "
+    "fixes that cause, also propose one remediation whose target is a name copied exactly from "
+    "the evidence. If no runbook action fixes it but one clears a fault that follows from it "
+    "and directly produces the reported symptoms (for example a saturated connection pool, "
+    "with requests waiting, behind a cache that is refilling), propose that action and keep "
+    "the root cause's label. If no runbook action does either, give the root cause and set "
+    "remediation to null: the incident goes to a person with the cause named, which is the "
+    "right outcome, not a failure; never propose an action that clears neither the cause nor "
+    "the fault that produces the symptoms. An action whose 'runs only when' condition the "
+    "evidence shows is not met (for example a rollback of a deployment older than its limit) "
+    "will be refused, so treat it as no action. Both must cite the ids of "
+    "the evidence items that support them, and only those ids. Give both as null only when no "
+    "cause stands out. "
+    "A cause listed under 'Causes already acted on' has its fix in effect. If symptoms remain "
+    "and the first symptom reported is gone, the acted-on cause is still the incident's root "
+    "cause, whether what remains follows from it (a job that failed while it was active, a "
+    "backlog it left) or is a second, independent fault: keep its label and score, score the "
+    "remaining fault 0.6 or below, and propose the runbook action that clears the remaining "
+    "fault. If the first symptom reported is still there and an independent fault explains it, "
+    "that fault is the root cause: name it and score the acted-on cause 0.6 or below. Never give "
+    "an acted-on cause as the root cause with no remediation unless the evidence shows its fix "
+    "did not take. "
 )
 
 
@@ -115,14 +141,20 @@ def rca(
     return {
         "hypotheses": result.hypotheses,
         "actions": [action],
-        **outcome_fields(result, state["unreachable_sources"], registry),
+        **outcome_fields(
+            result, state["unreachable_sources"], registry, causes_acted_on(state["evidence"])
+        ),
     }
 
 
 def outcome_fields(
-    result: RcaOutput, unreachable_sources: Sequence[str], registry: Registry
+    result: RcaOutput,
+    unreachable_sources: Sequence[str],
+    registry: Registry,
+    acted_on: Sequence[str] = (),
 ) -> dict[str, Any]:
-    """The cause, remediation, status and escalation reason rca writes for `result`."""
+    """The cause, remediation, status and escalation reason rca writes for `result`. `acted_on`
+    holds the causes an applied action was already proposed for."""
     stop_reason = reason_to_stop_after_rca(
         result.hypotheses, result.root_cause is not None, unreachable_sources
     )
@@ -133,6 +165,17 @@ def outcome_fields(
             "status": "investigating",
             # Written here so escalate need not guess later from a budget that may also be spent.
             "escalation_reason": stop_reason,
+        }
+    if result.remediation is None:
+        # A clear cause no runbook action fixes: a person gets the incident, with the cause. A
+        # cause whose fix is already in effect is not that: its fix is done and the symptoms
+        # persist, so the hand-off says so.
+        handled = result.root_cause is not None and result.root_cause.label in acted_on
+        return {
+            "root_cause": result.root_cause,
+            "remediation": None,
+            "status": "investigating",
+            "escalation_reason": "symptoms_persist" if handled else "no_runbook_action",
         }
     if not is_allowed(result.remediation, registry):
         return {
@@ -180,10 +223,11 @@ def check_citations(output: RcaOutput, evidence: list[Evidence]) -> None:
         # A hypothesis may cite nothing; anything it does cite must exist.
         if cited:
             assert_cited(cited, evidence)
-    if output.root_cause is not None and output.remediation is not None:
+    if output.root_cause is not None:
         assert_cited(output.root_cause.evidence_ids, evidence)
-        assert_cited(output.remediation.evidence_ids, evidence)
         assert_cites_observed(output.root_cause.evidence_ids, evidence)
+    if output.remediation is not None:
+        assert_cited(output.remediation.evidence_ids, evidence)
         assert_cites_observed(output.remediation.evidence_ids, evidence)
 
 
@@ -289,6 +333,9 @@ def rca_human_prompt(state: IncidentState, nonce: str, registry: Registry | None
     applied = applied_action_names(state["evidence"])
     if applied:
         lines.append(f"Actions already applied: {', '.join(applied)}")
+    acted_on = causes_acted_on(state["evidence"])
+    if acted_on:
+        lines.append(f"Causes already acted on: {', '.join(acted_on)}")
     possibly_applied = possibly_applied_action_names(state["evidence"])
     if possibly_applied:
         lines.append(f"Actions possibly applied: {', '.join(possibly_applied)}")
@@ -303,6 +350,19 @@ def applied_action_names(evidence: Sequence[Evidence]) -> list[str]:
         if item.kind == "action" and item.payload.get("applied") is True
     ]
     return list(dict.fromkeys(names))
+
+
+def causes_acted_on(evidence: Sequence[Evidence]) -> list[str]:
+    """The causes that applied actions were proposed for, in the order applied. The label was
+    validated against the catalogue when the root cause was written."""
+    causes = [
+        str(neutralise_delimiters(str(item.payload["for_cause"])))
+        for item in evidence
+        if item.kind == "action"
+        and item.payload.get("applied") is True
+        and isinstance(item.payload.get("for_cause"), str)
+    ]
+    return list(dict.fromkeys(causes))
 
 
 def possibly_applied_action_names(evidence: Sequence[Evidence]) -> list[str]:

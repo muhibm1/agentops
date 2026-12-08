@@ -11,7 +11,19 @@ import re
 from collections.abc import Mapping
 from pathlib import Path
 
-from agentops.actions.runbook import ActionEntry, ParameterSpec, load_runbook
+from agentops.actions.runbook import (
+    ActionEntry,
+    ConfigTrue,
+    DependencyNotHealthy,
+    DeploymentWithinMinutes,
+    MetricAbove,
+    MetricBelow,
+    ParameterSpec,
+    Precondition,
+    PreviousVersionAvailable,
+    TargetNamedInLogs,
+    load_runbook,
+)
 from agentops.state import Remediation
 
 # src/agentops/actions/registry.py -> the repository root holds runbooks/.
@@ -86,21 +98,44 @@ def default_registry() -> Registry:
 
 
 def describe_actions(registry: Registry) -> str:
-    """One prompt line naming every action the runbook declares, with its target pattern and
-    parameters, so a model proposes a name the registry will accept. The runbook is the same for
-    every incident, so the line tells a model nothing about which action is right."""
+    """One prompt line naming every action the runbook declares, with its target pattern,
+    parameters and preconditions, so a model proposes a name the registry will accept and does
+    not propose an action execute is bound to refuse (sealed set 2, s19: a rollback of a deploy
+    seven hours old). The runbook is the same for every incident, so the line tells a model
+    nothing about which action is right."""
     actions = []
     for name in registry.names():
         entry = registry.get(name)
         params = ", ".join(
             f"{key} ({describe_parameter(spec)})" for key, spec in entry.params.items()
         )
+        conditions = " and ".join(describe_precondition(item) for item in entry.preconditions)
         actions.append(
-            f"{name} (target matching {entry.target_pattern}; params: {params or 'none'})"
+            f"{name} (target matching {entry.target_pattern}; params: {params or 'none'}; "
+            f"runs only when: {conditions})"
         )
     return "A remediation must name one of these runbook actions, spelled exactly: " + "; ".join(
         actions
     )
+
+
+def describe_precondition(check: Precondition) -> str:
+    """A runbook precondition in prompt words; execute checks it before any apply."""
+    match check:
+        case MetricAbove():
+            return f"{check.metric} is above {check.value:g}"
+        case MetricBelow():
+            return f"{check.metric} is below {check.value:g}"
+        case DeploymentWithinMinutes():
+            return f"the deployment was made within the last {check.minutes} minutes"
+        case PreviousVersionAvailable():
+            return "a previous version is available"
+        case DependencyNotHealthy():
+            return "the dependency is not healthy"
+        case ConfigTrue():
+            return f"config {check.key} is true"
+        case TargetNamedInLogs():
+            return "the target is named in the service's logs"
 
 
 def describe_parameter(spec: ParameterSpec) -> str:

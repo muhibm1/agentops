@@ -37,10 +37,12 @@ from agentops.state import (
 ESCALATE_ATTEMPTS = 3
 
 ESCALATE_INSTRUCTIONS = (
-    "You are the hand-off step of an incident investigation. The graph could not name one "
-    "actionable cause. Write a short summary for the on-call human of the competing hypotheses "
-    "and the evidence for each, and list the ids of the evidence items you rely on. Propose no "
-    "remediation. "
+    "You are the hand-off step of an incident investigation. The graph is handing the incident "
+    "to the on-call human without acting; the prompt says why. Write a short summary for that "
+    "person: when a root cause was named, state it first with the evidence that shows it and say "
+    "what a person must do that no runbook action does; otherwise set out the competing "
+    "hypotheses and the evidence for each. Cite evidence ids inline for each claim and list the "
+    "ids of every evidence item you rely on. Recommend no automated action. "
 )
 
 
@@ -88,8 +90,17 @@ def hand_off_summary(state: IncidentState, model: BaseChatModel) -> tuple[Escala
         f"- {neutralise_delimiters(item.name)}: {item.score}" for item in state["hypotheses"]
     )
     nonce = new_fence_nonce()
+    root_cause = state["root_cause"]
+    named = (
+        f"Root cause named: {neutralise_delimiters(root_cause.label)}: "
+        f"{neutralise_delimiters(root_cause.explanation)}\n"
+        if root_cause is not None
+        else "Root cause named: none\n"
+    )
     human_prompt = (
-        f"Service: {neutralise_delimiters(state['service'])}\nHypotheses:\n{hypotheses}\n\n"
+        f"Service: {neutralise_delimiters(state['service'])}\n"
+        f"Why it is handed over: {escalation_reason(state)}\n{named}"
+        f"Hypotheses:\n{hypotheses}\n\n"
         f"{render_evidence(state['evidence'], nonce)}"
     )
 

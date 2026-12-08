@@ -212,9 +212,16 @@ def test_a_failed_precondition_is_named_in_the_run_record() -> None:
     assert failed_preconditions_of(state) == ["target_named_in_logs on reindex-job"]
 
 
-def test_the_rca_prompt_gives_numeric_scores_and_says_both_or_neither() -> None:
+def test_the_rca_prompt_gives_numeric_scores_and_says_when_to_leave_remediation_null() -> None:
+    # Was "a root cause with no remediation is rejected" until the December 2026 hardening pass;
+    # a cause no runbook action fixes is now kept and handed to a person.
     from agentops.nodes.rca import RCA_INSTRUCTIONS
 
     assert "0.9 or above" in RCA_INSTRUCTIONS
     assert "0.6 or below" in RCA_INSTRUCTIONS
-    assert "a root cause with no remediation is rejected" in RCA_INSTRUCTIONS
+    # Sealed set 2 (s18) widened the null case: an action that clears the fault directly
+    # producing the symptoms (a saturated pool behind a refilling cache) is now proposed, so
+    # null is for when no action clears either the cause or that fault.
+    assert "If no runbook action does either, give the root cause and set" in RCA_INSTRUCTIONS
+    assert "remediation to null" in RCA_INSTRUCTIONS
+    assert "never propose an action that clears neither the cause nor" in RCA_INSTRUCTIONS

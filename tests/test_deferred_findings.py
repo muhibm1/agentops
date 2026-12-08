@@ -33,7 +33,8 @@ HAND_OFF = {"summary": "Every evidence source failed; a human has to look."}
 SOURCE_METHODS = {
     "logs": ("get_logs",),
     "metrics": ("get_metrics", "get_dependency_health"),
-    "deploys": ("get_deployments",),
+    # Mirrors SOURCE_READ_TOOLS: the deploys source reads config too (December 2026).
+    "deploys": ("get_deployments", "get_config"),
 }
 
 
@@ -59,6 +60,10 @@ class DeadSourcesSimulator(SimulatorSource):
     def get_deployments(self, *args: Any, **kwargs: Any) -> Any:
         self.fail_if_dead("get_deployments")
         return super().get_deployments(*args, **kwargs)
+
+    def get_config(self, *args: Any, **kwargs: Any) -> Any:
+        self.fail_if_dead("get_config")
+        return super().get_config(*args, **kwargs)
 
     def fail_if_dead(self, method: str) -> None:
         if method in self.dead_methods:
@@ -87,6 +92,10 @@ class FirstAttemptFailsSimulator(SimulatorSource):
     def get_deployments(self, *args: Any, **kwargs: Any) -> Any:
         self.fail_every_other_call()
         return super().get_deployments(*args, **kwargs)
+
+    def get_config(self, *args: Any, **kwargs: Any) -> Any:
+        self.fail_every_other_call()
+        return super().get_config(*args, **kwargs)
 
     def fail_every_other_call(self) -> None:
         self.calls += 1

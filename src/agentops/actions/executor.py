@@ -509,9 +509,12 @@ def action_evidence(
     approval from state and the scorer reads each apply."""
     number = count_of_kind(state, "action") + 1
     approval = state["approval"]
+    root_cause = state["root_cause"]
     payload = {
         "idempotency_key": key,
         **describe(remediation),
+        # The cause this action was proposed for, so a later round knows that cause is handled.
+        "for_cause": None if root_cause is None else root_cause.label,
         "approval": None if approval is None else approval.decision,
         "outcome": outcome,
         "applied": applied,

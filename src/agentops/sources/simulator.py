@@ -75,6 +75,12 @@ class SimulatorSource:
             and (needle is None or needle in line.message.casefold())
         ]
 
+    def list_metrics(self, service: str) -> list[str]:
+        """The name of every metric series the service publishes, in scenario order."""
+        if service != self._service:
+            return []
+        return [series.name for series in self._signals.metrics]
+
     def get_metrics(self, service: str, names: list[str], window: Window) -> list[Series]:
         """Named series trimmed to `window`. A series with no point in the window is omitted."""
         if service != self._service:

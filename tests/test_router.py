@@ -111,12 +111,16 @@ def test_closed_hypotheses_do_not_score() -> None:
 def test_sources_are_ordered_by_score_then_by_the_fixed_order() -> None:
     state = incident_with(["recent_deploy_regression", "release_rollout_gap"])
 
-    assert sources_to_ask(state) == ["logs", "deploys"]
+    # Since sealed scoring 1 (December 2026) metrics are asked in the first round even when no
+    # hypothesis points to them, so a fix is never proposed without them (sealed incident s25).
+    # Scored sources still come first; metrics, scored zero here, come last.
+    assert sources_to_ask(state) == ["logs", "deploys", "metrics"]
 
 
 def test_router_keeps_only_the_longest_prefix_that_fits_the_budget() -> None:
-    """Each source reserves its nominal cost for both read attempts (metrics 4, deploys 2), so a
-    round cannot overspend even if every read fails and retries (spec R3, ADR 0004)."""
+    """Each source reserves its nominal cost for both read attempts (metrics 4, deploys 4: since
+    the December 2026 hardening pass deploys also reads config), so a round cannot overspend even
+    if every read fails and retries (spec R3, ADR 0004)."""
 
     def route_with(reads_left: int) -> list[Send] | str:
         spent_reads = ("get_logs",) * (INITIAL_INVESTIGATION_BUDGET - reads_left)
@@ -131,7 +135,11 @@ def test_router_keeps_only_the_longest_prefix_that_fits_the_budget() -> None:
     assert route_with(3) == "merge"
     assert sent_nodes(route_with(4)) == ["metrics"]
     assert sent_nodes(route_with(5)) == ["metrics"]
-    assert sent_nodes(route_with(6)) == ["metrics", "deploys"]
+    assert sent_nodes(route_with(7)) == ["metrics"]
+    # Deploys' first round reserves three reads since the December 2026 hardening pass (the
+    # deployments, the config and the logs after an older deploy), so it fits from ten, not eight.
+    assert sent_nodes(route_with(9)) == ["metrics"]
+    assert sent_nodes(route_with(10)) == ["metrics", "deploys"]
 
 
 def test_deciding_sources_are_the_specific_ones_or_all_three() -> None:

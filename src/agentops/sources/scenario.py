@@ -59,7 +59,13 @@ class PostActionWorld(ScenarioPart):
 
 
 BaselineToolName = Literal[
-    "get_logs", "get_metrics", "get_deployments", "get_config", "get_dependency_health", "apply"
+    "get_logs",
+    "list_metrics",
+    "get_metrics",
+    "get_deployments",
+    "get_config",
+    "get_dependency_health",
+    "apply",
 ]
 BASELINE_TOOL_NAMES: frozenset[str] = frozenset(get_args(BaselineToolName))
 

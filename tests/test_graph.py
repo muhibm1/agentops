@@ -194,6 +194,9 @@ class EmptySource(SimulatorSource):
     def get_deployments(self, *args: Any, **kwargs: Any) -> list[Any]:
         return []
 
+    def get_config(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return {}
+
 
 def test_model_retry_attempts_match_the_scripted_model_default() -> None:
     assert fakes.DEFAULT_ATTEMPTS == MODEL_NODE_RETRY.max_attempts
@@ -219,19 +222,25 @@ def test_three_sources_run_in_one_round_and_merge_charges_the_budget(
 ) -> None:
     final = run_graph(scenario, source, scripted_model)
 
+    # The deploys node reads config too since the December 2026 hardening pass: one more kind
+    # and one more read charged.
     assert {item.kind for item in final["evidence"]} == {
         "log",
         "metric",
         "deployment",
         "dependency",
+        "config",
     }
     assert sorted(action.tool for action in source_reads(final)) == [
+        "get_config",
         "get_dependency_health",
         "get_deployments",
         "get_logs",
         "get_metrics",
     ]
-    assert final["investigation_budget"] == 8
+    # Five reads of a budget of fourteen: no deploy here is older than the logs window, so the
+    # deploys node makes no read of the logs after it (December 2026).
+    assert final["investigation_budget"] == 9
     assert final["loops"] == 0
 
 
@@ -248,14 +257,16 @@ def test_budget_exhaustion_escalates_without_an_rca_call(
     state = incident_for(scenario)
     # Successful reads, so the stop is the budget and not a source outage (spec R1). The router
     # reserves both attempts of a read before starting it (R3), so the last read is never spent.
-    state["actions"] = [Action(tool="get_logs", ok=True, latency_ms=1.0)] * 11
+    # Thirteen of the budget's fourteen reads spent (eleven of twelve before December 2026, when
+    # the config read and the read of logs after an older deploy were added).
+    state["actions"] = [Action(tool="get_logs", ok=True, latency_ms=1.0)] * 13
 
     final = run_graph(scenario, source, model, state)
 
     assert final["status"] == "escalated"
     assert final["escalation_reason"] == "budget_exhausted"
     assert final["investigation_budget"] == 1
-    assert len(source_reads(final)) == 11
+    assert len(source_reads(final)) == 13
     assert final["root_cause"] is None
     assert final["remediation"] is None
     assert len(model.calls) == 2

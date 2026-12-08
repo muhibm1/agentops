@@ -16,7 +16,9 @@ SNAKE_CASE_NAME = r"^[a-z0-9_]+$"
 # A remediation target names a service, deployment or config key; it is never free text.
 TARGET_NAME = r"^[a-z0-9_.-]+$"
 TARGET_MAX_LENGTH = 64
-INITIAL_INVESTIGATION_BUDGET = 12
+# Source reads one investigation may make, failed attempts included: twelve window reads plus
+# the config read and the read of logs after an older deploy, both added in December 2026.
+INITIAL_INVESTIGATION_BUDGET = 14
 # Caps on model free text that is printed and re-sent in later prompts.
 HYPOTHESIS_NAME_MAX_LENGTH = 80
 # The shared root-cause catalogue. Root-cause accuracy is an exact match against a scenario's
@@ -88,6 +90,7 @@ EscalationReason = Literal[
     "no_evidence",
     "source_outage",
     "action_not_allowed",
+    "no_runbook_action",
     "precondition_failed",
     "apply_failed",
     "symptoms_persist",
@@ -198,16 +201,18 @@ class Remediation(StrictModel):
 
 class RcaOutput(StrictModel):
     """Model output of the rca node: re-scored hypotheses and, when one cause stands out, the
-    root cause with its remediation. A model that cannot name a cause returns both as null."""
+    root cause with, when a runbook action fixes it, its remediation. A model that cannot name a
+    cause returns both as null; a cause no runbook action fixes comes with a null remediation, so
+    the person the incident is handed to still learns the cause."""
 
     hypotheses: list[Hypothesis] = Field(min_length=1)
     root_cause: RCA | None = None
     remediation: Remediation | None = None
 
     @model_validator(mode="after")
-    def check_root_cause_and_remediation_come_together(self) -> Self:
-        if (self.root_cause is None) != (self.remediation is None):
-            raise ValueError("root_cause and remediation must both be present or both be null.")
+    def check_no_remediation_without_a_root_cause(self) -> Self:
+        if self.root_cause is None and self.remediation is not None:
+            raise ValueError("A remediation needs a root_cause; give both or neither.")
         return self
 
 

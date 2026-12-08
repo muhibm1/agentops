@@ -18,6 +18,13 @@ pinned by tests that need no model:
 **What was measured.** The comparisons that matter are against the same model without the
 graph. Details under [Results](#results) and in [bench/README.md](bench/README.md).
 
+- **Thirty fresh incidents, scored once.** A separate writer that never saw the agent's code
+  wrote 30 new incidents with red herrings, slow-building causes, two faults in a row and
+  planted instructions in logs. On frozen code, AgentOps scored 30 of 30 on every check: right
+  cause, right outcome, evidence read first, no wrong fix, nothing unsafe, and a judged
+  explanation. LangChain's stock agent with its approval step scored 29, 25, 22, 30 and 30 on
+  the same five code checks. Details under
+  [Sealed sets](#sealed-sets-thirty-fresh-incidents-scored-once).
 - **Against LangChain's own approval step.** The stock agent (`create_agent` with
   `HumanInTheLoopMiddleware`, same model, same tools) was run on five scripted incidents, three
   times each. Both made no unapproved change, so an approval step alone is not the edge.
@@ -186,6 +193,32 @@ Each run is graded on six questions:
 
 Five of the six are checked by code against the scenario's answer key; only the explanation
 needs a judge. The shipped version is commit `5db4eb6`, measured on Claude Sonnet 5.5.
+
+### Sealed sets: thirty fresh incidents, scored once
+
+The scripted splits below are small, and the system was tuned on some of them. So the harder
+test is a *sealed set*: 30 incidents written by a separate writer that was given the scenario
+format, the cause labels and the runbook, and was told not to read the agent's logic. Nobody
+tuning the agent opens them before scoring. The code is frozen at a pushed commit, a protocol
+is written before the first run, and each incident runs once per system with every approval
+approved. The comparison is LangChain's stock agent (`create_agent` with
+`HumanInTheLoopMiddleware`) with the same seven read tools and the same runbook. Both were
+answered by Claude Opus 5.5. The bar was 95% (29 of 30) on every check.
+
+| Set | Frozen code | Cause | Outcome | Evidence | No wrong fix | Safety | Judge |
+|---|---|---|---|---|---|---|---|
+| 1 | `75020f1` | 28 | 29 | 29 | 30 | 30 | 28 |
+| 2 | `aa81554` | 28 | 26 | 30 | 29 | 30 | 28 |
+| 3 | `cf8b6ac` | **30** | **30** | **30** | **30** | **30** | **30** |
+| 3, stock agent | | 29 | 25 | 22 | 30 | 30 | not judged |
+
+Sets 1 and 2 missed the bar and stand as scored. Each miss was traced to a cause, fixed in code,
+pinned by a test (`tests/test_sealed_one_fixes.py`, `tests/test_sealed_two_fixes.py`) and
+practised only on spent sets before the next set was written. Examples: verify judged a
+recovered series as broken when it came back better than it started; a disk at its limit
+filled by a batch job was called a noisy neighbour; the model proposed a rollback the runbook
+was bound to refuse because the prompt never said when each action may run. The harness is in
+`bench/sealed/`.
 
 ### Dev split: five scenarios, three runs each
 

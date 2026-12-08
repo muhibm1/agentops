@@ -94,12 +94,14 @@ def log_line(message: str = "pool exhausted") -> LogLine:
     )
 
 
-def test_window_widens_by_sixty_minutes_per_loop() -> None:
+def test_window_widens_by_three_hours_per_loop() -> None:
+    # Sixty minutes until the December 2026 hardening pass: fresh incidents showed slow-burn
+    # faults whose first signs came 90 minutes to 3 hours before the page.
     source = RecordingSource()
 
     logs(incident(loops=1), source=source)
 
-    assert source.log_windows == [Window(start=OPENED_AT - timedelta(minutes=120), end=OPENED_AT)]
+    assert source.log_windows == [Window(start=OPENED_AT - timedelta(hours=6), end=OPENED_AT)]
 
 
 def test_empty_source_yields_no_evidence_and_an_ok_action() -> None:

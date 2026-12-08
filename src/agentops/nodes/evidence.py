@@ -11,17 +11,31 @@ state, so a log line cannot open or close the untrusted-evidence block the rca p
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import Any, Literal, TypeVar
+from typing import Any, Literal, Protocol, TypeVar, runtime_checkable
 
 from pydantic import BaseModel
 
 from agentops.nodes import neutralise_delimiters
-from agentops.sources.base import EvidenceSource, Window
+from agentops.sources.base import ConfigValue, Deployment, EvidenceSource, LogLine, Window
 from agentops.state import Action, Evidence, EvidenceKind, IncidentState
 
 SourceName = Literal["logs", "metrics", "deploys"]
-EVIDENCE_WINDOW = timedelta(minutes=60)
+# Logs and metrics: three hours before the incident opened, times (loops + 1). A slow-burn fault
+# often starts an hour or two before anyone is paged.
+EVIDENCE_WINDOW = timedelta(hours=3)
+# Deploys are few and a regression can surface hours after one, so a whole day is read.
+DEPLOY_LOOKBACK = timedelta(hours=24)
 READ_ATTEMPTS = 2
+# The most metric series one read takes in, so a service publishing thousands cannot flood rca.
+MAX_METRIC_SERIES = 24
+CONFIG_EVIDENCE_ID = "config-snapshot"
+# A regression's first errors come minutes after its deploy, which can be older than the logs
+# window. The deploys node reads the logs from the oldest such deploy up to that window once per
+# run, keeping at most this many lines (the earliest), so a noisy day cannot flood rca.
+LOGS_AFTER_DEPLOY_TOOL = "get_logs_after_deploy"
+MAX_LOG_LINES_AFTER_DEPLOY = 20
+# Always read: the generic series every service is expected to publish. A source that can list
+# the service's own series names adds those too (`ListsMetrics`).
 METRIC_CATALOGUE = [
     "error_rate",
     "p99_latency_ms",
@@ -37,7 +51,7 @@ METRIC_CATALOGUE = [
 SOURCE_READ_TOOLS: dict[SourceName, tuple[str, ...]] = {
     "logs": ("get_logs",),
     "metrics": ("get_metrics", "get_dependency_health"),
-    "deploys": ("get_deployments",),
+    "deploys": ("get_deployments", "get_config", LOGS_AFTER_DEPLOY_TOOL),
 }
 ALL_SOURCE_READ_TOOLS = frozenset(tool for tools in SOURCE_READ_TOOLS.values() for tool in tools)
 
@@ -54,10 +68,14 @@ def logs(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
 
 
 def metrics(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
-    """Read the metric catalogue for the current window, then the dependency health."""
+    """Read the catalogue and the service's own series for the current window, then the
+    dependency health."""
     window = window_for(state)
     series, series_actions = read_with_one_retry(
-        "get_metrics", lambda: source.get_metrics(state["service"], METRIC_CATALOGUE, window)
+        "get_metrics",
+        lambda: source.get_metrics(
+            state["service"], metric_names(source, state["service"]), window
+        ),
     )
     dependencies, dependency_actions = read_with_one_retry(
         "get_dependency_health", lambda: source.get_dependency_health(state["service"])
@@ -72,19 +90,78 @@ def metrics(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
 
 
 def deploys(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
-    """Read the service's deployments for the current window."""
-    window = window_for(state)
+    """Read the service's changes: its deployments over the last day, then, in the first round
+    only, its current config and the logs that follow any deploy older than the logs window."""
+    lookback = Window(start=state["opened_at"] - DEPLOY_LOOKBACK, end=state["opened_at"])
     items, actions = read_with_one_retry(
-        "get_deployments", lambda: source.get_deployments(state["service"], window)
+        "get_deployments", lambda: source.get_deployments(state["service"], lookback)
     )
+    configs: list[ConfigSnapshot] = []
+    later_actions: list[Action] = []
+    lines: list[LogLine] = []
+    if not config_was_read(state):  # current state: a later round would read the same values
+        configs, later_actions = read_with_one_retry(
+            "get_config", lambda: [ConfigSnapshot(values=source.get_config(state["service"]))]
+        )
+        lines, gap_actions = logs_after_older_deploys(state, source, items)
+        later_actions += gap_actions
     return {
-        "evidence": as_evidence_list(items, "get_deployments", "deployment"),
-        "actions": actions,
+        "evidence": [
+            *as_evidence_list(items, "get_deployments", "deployment"),
+            *[as_evidence(item, "get_config", "config") for item in configs if item.values],
+            *as_evidence_list(lines, LOGS_AFTER_DEPLOY_TOOL, "log"),
+        ],
+        "actions": [*actions, *later_actions],
     }
 
 
+def logs_after_older_deploys(
+    state: IncidentState, source: EvidenceSource, deployments: list[Deployment]
+) -> tuple[list[LogLine], list[Action]]:
+    """The earliest log lines from the oldest deploy before the logs window up to that window;
+    nothing, and no read, when every deploy falls inside the window."""
+    window_start = window_for(state).start
+    older = [item.deployed_at for item in deployments if item.deployed_at < window_start]
+    if not older:
+        return [], []
+    gap = Window(start=min(older), end=window_start)
+    lines, actions = read_with_one_retry(
+        LOGS_AFTER_DEPLOY_TOOL, lambda: source.get_logs(state["service"], gap, None)
+    )
+    earliest = sorted(lines, key=lambda line: line.timestamp)[:MAX_LOG_LINES_AFTER_DEPLOY]
+    return earliest, actions
+
+
+def config_was_read(state: IncidentState) -> bool:
+    """True when an earlier round already read the config successfully."""
+    return any(action.tool == "get_config" and action.ok for action in state["actions"])
+
+
+class ConfigSnapshot(BaseModel):
+    """The service's current configuration as one evidence item; values are untrusted data."""
+
+    id: str = CONFIG_EVIDENCE_ID
+    values: dict[str, ConfigValue]
+
+
+@runtime_checkable
+class ListsMetrics(Protocol):
+    """An optional source capability: name every metric series the service publishes."""
+
+    def list_metrics(self, service: str) -> list[str]: ...
+
+
+def metric_names(source: EvidenceSource, service: str) -> list[str]:
+    """The catalogue, then the service's own series names when the source can list them, at most
+    `MAX_METRIC_SERIES` in all. A listing that fails fails the whole read, which is retried."""
+    names = list(METRIC_CATALOGUE)
+    if isinstance(source, ListsMetrics):
+        names += [name for name in source.list_metrics(service) if name not in names]
+    return names[:MAX_METRIC_SERIES]
+
+
 def window_for(state: IncidentState) -> Window:
-    """Sixty minutes times (loops + 1) before the incident opened; each loop looks further back."""
+    """Three hours times (loops + 1) before the incident opened; each loop looks further back."""
     return Window(
         start=state["opened_at"] - EVIDENCE_WINDOW * (state["loops"] + 1), end=state["opened_at"]
     )

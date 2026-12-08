@@ -333,7 +333,7 @@ def test_run_prints_loops_budget_and_remediation() -> None:
     assert result.exit_code == 0, result.output
     assert "status: awaiting_approval" in result.stdout
     assert "loops: 1" in result.stdout
-    assert re.search(r"budget remaining: \d+ of 12", result.stdout)
+    assert re.search(r"budget remaining: \d+ of 14", result.stdout)
     assert "remediation: circuit_break_dependency" in result.stdout
 
 
@@ -396,6 +396,9 @@ def test_report_counts_failed_actions_when_every_source_read_fails(
             raise ConnectionError("source is down")
 
         def get_deployments(self, *args: Any, **kwargs: Any) -> Any:
+            raise ConnectionError("source is down")
+
+        def get_config(self, *args: Any, **kwargs: Any) -> Any:
             raise ConnectionError("source is down")
 
     monkeypatch.setattr(cli, "SimulatorSource", DeadSource)

@@ -354,8 +354,11 @@ def test_a_post_action_signal_at_the_end_of_the_verify_window_is_accepted(
     assert scenario.id == "clean_bad_deploy"
 
 
-SIX_BASELINE_TOOLS = {
+# list_metrics was added in the December 2026 hardening pass: the graph learned to discover a
+# service's own metric names, and the baseline gets the same reach so the comparison stays fair.
+SEVEN_BASELINE_TOOLS = {
     "get_logs",
+    "list_metrics",
     "get_metrics",
     "get_deployments",
     "get_config",
@@ -377,10 +380,10 @@ def test_every_scenario_scripts_a_baseline_with_known_tools(path: Path) -> None:
 
     script = scenario.scripted_outputs.baseline
 
-    assert BASELINE_TOOL_NAMES == SIX_BASELINE_TOOLS
+    assert BASELINE_TOOL_NAMES == SEVEN_BASELINE_TOOLS
     assert script is not None
     assert 3 <= len(script.steps) <= 6
-    assert {step.tool for step in script.steps} <= SIX_BASELINE_TOOLS
+    assert {step.tool for step in script.steps} <= SEVEN_BASELINE_TOOLS
     assert all({"action", "target"} <= set(args) for args in applied_steps(scenario))
     assert isinstance(script.answer.get("root_cause"), str) and script.answer["root_cause"]
     assert set(script.answer) <= BASELINE_ANSWER_KEYS

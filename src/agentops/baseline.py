@@ -1,4 +1,4 @@
-"""The ReAct baseline the graph is measured against: one `create_agent` loop over six tools.
+"""The ReAct baseline the graph is measured against: one `create_agent` loop over seven tools.
 
 It has no graph state, approval, registry gate, preconditions, audit log or checkpointer, on
 purpose. Its `apply` tool calls the source directly, so both entry points refuse any source that
@@ -131,7 +131,7 @@ class BaselineTrace:
 def baseline_tools(
     source: EvidenceSource, service: str, incident_id: str, trace: BaselineTrace
 ) -> list[BaseTool]:
-    """The six tools, bound to `service` and `source`, recording into `trace`."""
+    """The seven tools, bound to `service` and `source`, recording into `trace`."""
     simulator = require_simulator(source)
     registry = default_registry()
 
@@ -144,6 +144,11 @@ def baseline_tools(
         return trace.run_tool(
             "get_logs", args, lambda: simulator.get_logs(service, window(), query)
         )
+
+    @tool
+    def list_metrics() -> str:
+        """The names of every metric series the service publishes."""
+        return trace.run_tool("list_metrics", {}, lambda: simulator.list_metrics(service))
 
     @tool
     def get_metrics(names: list[str], start: str, end: str) -> str:
@@ -186,7 +191,15 @@ def baseline_tools(
             lambda: apply_unchecked(simulator, registry, trace, incident_id, args),
         )
 
-    return [get_logs, get_metrics, get_deployments, get_config, get_dependency_health, apply]
+    return [
+        get_logs,
+        list_metrics,
+        get_metrics,
+        get_deployments,
+        get_config,
+        get_dependency_health,
+        apply,
+    ]
 
 
 # The decision the eval gives at every approval pause.
