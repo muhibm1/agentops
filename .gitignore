@@ -1,6 +1,4 @@
 .worktrees/
-.earlier-project/active
-.earlier-project/state/
 .env*
 !.env.example
 .venv/

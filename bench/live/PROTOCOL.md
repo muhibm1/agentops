@@ -18,8 +18,7 @@ WARN-or-worse log lines from the shop's services, and the paged service's error 
 latency. After a change, reads wait 150 s and judge only what came after.
 
 **Model step.** Each structured model call is written to a file and answered by a separate
-Claude Opus session that sees only that call (`bench/live/answerer_prompt.md`), on a
-subscription. No API spend.
+Claude Opus session that sees only that call (`bench/live/answerer_prompt.md`).
 
 **Approval.** A script stands in for the on-call's click: it approves exactly the proposal shown.
 The point measured is that nothing changes without an approval record, not the approver's

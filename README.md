@@ -733,8 +733,7 @@ non-zero. The third resumes from the last checkpoint, finds the action in the le
 nothing again and ends `resolved`. The ledger and the audit log each hold one applied record.
 `--crash-after-apply` is a hidden demo switch; it skips no check and cannot skip the approval.
 
-The design, its decisions and the plan for each increment are in
-[docs/superpowers/specs/2026-09-29-agentops-design.md](docs/superpowers/specs/2026-09-29-agentops-design.md).
-How the code is laid out is in [docs/sdlc/codebase-map.md](docs/sdlc/codebase-map.md).
-What CI checks, and the known gaps it accepts, are in [docs/ci.md](docs/ci.md). Status: increment 4 of the design plan is done. Licensed under
+The decision records are in [docs/adr](docs/adr).
+How the code is laid out is in [docs/codebase-map.md](docs/codebase-map.md).
+What CI checks, and the known gaps it accepts, are in [docs/ci.md](docs/ci.md). Licensed under
 the [MIT License](LICENSE).

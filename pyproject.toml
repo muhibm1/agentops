@@ -28,7 +28,7 @@ line-length = 100
 target-version = "py311"
 
 [tool.ruff.format]
-# Code blocks in the design and SDLC records are illustrations frozen at approval, not source.
+# Code blocks in the docs are illustrations, not source.
 exclude = ["docs/**"]
 
 [tool.ruff.lint]

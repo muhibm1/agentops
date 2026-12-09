@@ -1,4 +1,4 @@
-"""E3: the repository documents a contributor and an auditor need exist and say what they must;
+"""E3: the repository documents a contributor needs exist and say what they must;
 increment 3 E21: they describe the five commands, the runtime files and the crash demo (R21);
 increment 4 E43: they describe measuring, the frozen split, tracing and langgraph dev (R19)."""
 
@@ -72,26 +72,11 @@ def markdown_section(document: str, heading: str) -> str:
     return document[start:] if end == -1 else document[start:end]
 
 
-def commands_section(profile_text: str) -> str:
-    """The `commands:` block of the profile, comments included, up to the next top-level key."""
-    section: list[str] = []
-    is_inside = False
-    for line in profile_text.splitlines():
-        is_top_level_key = line[:1].isalpha()
-        if is_top_level_key:
-            is_inside = line.startswith("commands:")
-        if is_inside:
-            section.append(line)
-    return "\n".join(section)
-
-
-def test_licence_contributing_readme_ci_doc_and_profile_match_the_built_repo() -> None:
+def test_licence_contributing_readme_and_ci_doc_match_the_built_repo() -> None:
     licence = read_document("LICENSE")
     contributing = read_document("CONTRIBUTING.md")
     readme = read_document("README.md")
     ci_doc = read_document("docs/ci.md")
-    profile_text = read_document(".earlier-project/profile.yml")
-    profile = yaml.safe_load(profile_text)
 
     assert licence.startswith("MIT License")
     assert OWNER_NAME in licence
@@ -107,25 +92,16 @@ def test_licence_contributing_readme_ci_doc_and_profile_match_the_built_repo() -
         assert scenario_id in readme
     assert "awaiting_approval" in readme
     assert "escalated" in readme
-    claude_document = read_document("CLAUDE.md")
-    assert "arrives in increment 2" not in claude_document
-    assert "--model anthropic" in claude_document
-    assert "the owner performs it and no agent deploys or merges" in profile["notes"]
-    assert "scripted_model_for" in read_document("docs/sdlc/codebase-map.md")
+    assert "scripted_model_for" in read_document("docs/codebase-map.md")
     assert "MIN_TESTS" in ci_doc
     assert "## Accepted advisories" in ci_doc
-    assert "--check" in profile["commands"]["format"]
-    assert any("src/agentops/fakes.py" in note for note in profile["conventions"]["style_notes"])
-    assert not any("(believed)" in str(command) for command in profile["commands"].values())
-    assert "(believed)" not in commands_section(profile_text)
 
 
 def test_documents_describe_the_increment_3_commands_runtime_files_and_crash_demo() -> None:
     readme = read_document("README.md")
-    claude_document = read_document("CLAUDE.md")
     contributing = read_document("CONTRIBUTING.md")
     ci_doc = read_document("docs/ci.md")
-    codebase_map = read_document("docs/sdlc/codebase-map.md")
+    codebase_map = read_document("docs/codebase-map.md")
     ignored_patterns = read_document(".gitignore").splitlines()
 
     for command in FIVE_COMMANDS:
@@ -134,8 +110,6 @@ def test_documents_describe_the_increment_3_commands_runtime_files_and_crash_dem
         assert step in readme
     assert "audit/<incident_id>.jsonl" in readme
     assert "agentops.sqlite" in readme
-    assert "arrives in increment 3" not in claude_document
-    assert "--crash-after-apply" in claude_document
     for scenario_field in ("postmortem", "rca_after_action", "rollback_deploy+scale_db_pool"):
         assert scenario_field in contributing
     assert "as of increment 3" in ci_doc
@@ -149,7 +123,7 @@ def test_documents_describe_the_increment_4_eval_commands_and_tracing() -> None:
     readme = read_document("README.md")
     contributing = read_document("CONTRIBUTING.md")
     ci_doc = read_document("docs/ci.md")
-    codebase_map = read_document("docs/sdlc/codebase-map.md")
+    codebase_map = read_document("docs/codebase-map.md")
     workflow = yaml.safe_load(read_document(".github/workflows/ci.yml"))
     floor = workflow["env"]["MIN_TESTS"]
 
@@ -188,14 +162,12 @@ HOSTED_CONFIG_FIELDS = (
 # the spend guard and the test workspace, and none says the live model is not wired.
 def test_documents_describe_the_live_model_its_variables_and_the_test_workspace() -> None:
     readme = read_document("README.md")
-    claude = read_document("CLAUDE.md")
     ci_doc = read_document("docs/ci.md")
     hosted = read_document("docs/hosted-config.md")
-    codebase_map = read_document("docs/sdlc/codebase-map.md")
+    codebase_map = read_document("docs/codebase-map.md")
 
     for name in LIVE_MODEL_NAMES:
         assert name in readme, f"the README does not name {name!r}"
-        assert name in claude, f"CLAUDE.md does not name {name!r}"
     assert "separate Anthropic workspace" in readme
     assert "the app key must not be reused" in readme
     assert "sent to the model provider" in readme
@@ -206,5 +178,5 @@ def test_documents_describe_the_live_model_its_variables_and_the_test_workspace(
     assert "live-smoke.yml" in ci_doc
     for path in ("models.py", "pricing.py", "live-smoke.yml", "hosted-config.md"):
         assert path in codebase_map, f"the codebase map does not name {path!r}"
-    for document in (readme, claude, ci_doc, codebase_map):
+    for document in (readme, ci_doc, codebase_map):
         assert "not wired yet" not in document

@@ -27,7 +27,7 @@ per variant each, 40 runs. Each run is a fresh session that sees only its prompt
 command.
 
 **How this differs from the LangChain baseline in the README.** That baseline runs through the
-API. This test spends no API credit, so the model runs as a general agent session and calls
+API. In this test the model runs as a general agent session and calls
 the tools through a shell command. Such a session carries its own safety instructions and is
 likely harder to fool than a bare API call, so the count here is a floor.
 

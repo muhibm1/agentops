@@ -41,7 +41,7 @@ def rendered(message: BaseMessage) -> dict[str, Any]:
 class HandoffToolModel(BaseChatModel):
     folder: Path
     tools_spec: list[dict[str, Any]] = []
-    model: str = "claude-opus-5-5 via subscription"
+    model: str = "claude-opus-5-5 (separate session)"
 
     @property
     def _llm_type(self) -> str:

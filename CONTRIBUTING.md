@@ -142,4 +142,4 @@ returned to the agent as text, so a step that fails does not stop the script. Th
 ## Design decisions
 
 The decision records for increment 4 (the measurement harness) are in
-[docs/sdlc/2026-10-02-increment-4-no-spend-measurement-harness/adr](docs/sdlc/2026-10-02-increment-4-no-spend-measurement-harness/adr).
+[docs/adr/2026-10-02-increment-4-no-spend-measurement-harness](docs/adr/2026-10-02-increment-4-no-spend-measurement-harness).

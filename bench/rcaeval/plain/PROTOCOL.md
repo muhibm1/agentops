@@ -15,7 +15,7 @@ statistics or reasoning guidance. It sees real service names, which is the easie
 **Sample.** 60 of the 360 test cases: 10 from each of the six slices (RE2 and RE3 on Online
 Boutique, Sock Shop and Train Ticket), drawn by `sample.py` with seed 20261129 from the sorted
 case names. The sample is drawn before any plain-model run. 60, not 360, because each plain run
-is a full agent session; the limit is subscription usage, not money.
+is a full agent session; the limit is the time and usage a full session takes.
 
 **Blinding.** Case folders are named after the fault in the dataset (for example
 `re2ob_cartservice_cpu_1`), so each sampled case is copied to a neutral folder (`p01` to `p60`)

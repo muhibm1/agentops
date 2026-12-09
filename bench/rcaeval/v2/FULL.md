@@ -29,7 +29,7 @@ Two new files only prepare and count: `full_sample.py` copies cases to neutral f
 | Fresh sample | 60 | Scored once on 2026-11-29: 60 of 60. Not run again; counted as scored |
 | Development | 60 | Studied to write version 2's prompt; 11 of them were run during development |
 
-**The run.** Claude Opus on a subscription, one fresh session per group of three or four cases
+**The run.** Claude Opus, one fresh session per group of three or four cases
 from one slice, each session given only its own prompt (`prompt.md` filled in by `prompts.py`):
 the code-built brief, the raw files, a shell with Python. 63 sessions for the 240 unseen cases
 and 18 for the 60 development cases, the latter in the first comparison's grouping. Neutral

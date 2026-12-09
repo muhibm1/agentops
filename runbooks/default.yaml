@@ -4,7 +4,7 @@
 # `verify_window_minutes` (1 to 1440, default 30 when absent) is how long after the incident
 # opened verify and the metric preconditions read signals for that action (ADR 0003).
 # Each entry is validated at startup by src/agentops/actions/runbook.py; unknown keys fail.
-# Changing this file is an ask-first change (CLAUDE.md, Protected).
+# Changing this file changes what the system may do: review it like code that runs in production.
 
 - action: scale_db_pool
   target_kind: database

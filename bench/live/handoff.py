@@ -1,6 +1,6 @@
 """`HandoffChatModel`: a chat model whose answers are written by a model outside this process.
 
-The bench runs AgentOps' graph unchanged, but its model calls are answered on a subscription by
+The bench runs AgentOps' graph unchanged, but its model calls are answered by
 a separate model session rather than through the API. Each structured call is keyed by a hash of
 its schema and its prompt (the random fence nonce blanked, so a resumed run asks the same
 question). If `answers/<key>.json` exists, its text is the reply; otherwise the call writes
@@ -43,7 +43,7 @@ def text_of(message: BaseMessage) -> str:
 
 class HandoffChatModel(BaseChatModel):
     folder: Path
-    model: str = "claude-opus-5-5 via subscription"
+    model: str = "claude-opus-5-5 (separate session)"
 
     @property
     def _llm_type(self) -> str:

@@ -5,7 +5,7 @@ developed on one part of the data, frozen, and then scored once on a part it had
 They show the diagnosis step is competent. They do not show an edge over a plain model: on
 RCAEval the plain model did at least as well (below), and the live shop and OpenRCA have no
 plain-model run.
-Every model call was answered by Claude Opus on a subscription, so no API money was spent. The
+Every model call was answered by Claude Opus. The
 protocols were written before scoring and sit next to the code; they also list every slip that
 happened along the way.
 
