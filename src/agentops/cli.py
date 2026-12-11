@@ -531,10 +531,20 @@ def open_checkpoints(state_db: Path) -> Iterator[SqliteSaver]:
 
 
 def incident_store(saver: SqliteSaver) -> SqliteStore:
-    """The finished-incident store, in the checkpoint file; exits 2 when it cannot be set up."""
+    """The finished-incident store, in the checkpoint file; exits 2 when it cannot be set up.
+
+    The store and the checkpointer share one connection, which needs two things the library does
+    not do by itself. The store's `setup()` leaves an implicit transaction open on a connection
+    that is not in autocommit mode, so the store's own next `BEGIN` failed with "cannot start a
+    transaction within a transaction" unless a checkpoint write happened to commit first; it is
+    committed here. And each object brings its own lock, so the store takes the checkpointer's,
+    or a store write on one thread could begin while a checkpoint write on another is open.
+    """
     store = SqliteStore(saver.conn)
+    store.lock = saver.lock
     try:
         store.setup()
+        saver.conn.commit()
     except sqlite3.Error as error:
         fail(RUN_FAILED, f"The incident store cannot be used: {type(error).__name__}.")
     return store

@@ -57,7 +57,9 @@ def build(work: Path, inc: str, conn: sqlite3.Connection):
     saver = SqliteSaver(conn, serde=checkpoint_serializer())
     saver.setup()
     store = SqliteStore(conn)
+    store.lock = saver.lock  # one connection, one lock (see agentops.cli.incident_store)
     store.setup()
+    conn.commit()  # the store's setup leaves a transaction open (see agentops.cli.incident_store)
     graph = build_graph(
         source,
         dict.fromkeys(GRAPH_ROLES, model),  # type: ignore[arg-type]

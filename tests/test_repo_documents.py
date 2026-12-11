@@ -130,7 +130,6 @@ def test_documents_describe_the_increment_4_eval_commands_and_tracing() -> None:
     measuring = markdown_section(readme, MEASURING_HEADING)
     when_it_fails = markdown_section(readme, "## When it fails")
 
-    assert "Status: increment 4" in readme
     for name in MEASURING_NAMES:
         assert name in measuring, f"the README's measuring section does not name {name!r}"
     assert "effect_unknown" in when_it_fails

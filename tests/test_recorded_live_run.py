@@ -2,8 +2,9 @@
 
 `evals/recordings/dev-sonnet-2026-12-08/` holds every answer the model gave in one live eval of
 the graph over the five dev scenarios (21 calls, the explanation judge's included), recorded with
-`AGENTOPS_REPLAY=record` on 2026-12-08, after the hardening fixes. A recording is keyed by its request, so replaying needs no
-key and spends nothing, and the graph's code still runs for real around the recorded answers.
+`AGENTOPS_REPLAY=record` on 2026-12-08, after the hardening fixes. A recording is keyed by its
+request, so replaying needs no key and spends nothing, and the graph's code still runs for real
+around the recorded answers.
 
 What this catches: any change that alters a request the model saw (a prompt, the evidence it is
 shown, the schema it answers in, the model or its settings). That call has no recording, the

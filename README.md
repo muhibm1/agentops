@@ -162,14 +162,14 @@ belief at the step where it mattered and watching what the graph does next.
 
 ## Results
 
-**In short.** AgentOps was tested on eight made-up production incidents, each run three times,
-side by side with the simpler kind of agent most teams build first, which reads the evidence
-and then acts on its own. Across the 24 runs, AgentOps never changed anything without a
-person's approval; the simpler agent did so in 21 of its 24. AgentOps also ended more incidents
-in the right place (23 of 24 against 21 of 24), and the one time it fell short it stopped and
-asked for help rather than doing something wrong. The gap that matters is not accuracy, where
-the two are close, but what each does before it is sure: the simpler agent acted before reading
-the evidence it needed in half its runs, and AgentOps never did.
+**In short.** The current version was scored once on 30 fresh incidents that a separate writer
+wrote and nobody tuning the agent had seen: 30 of 30 on every check. LangChain's stock agent with
+its own approval step, given the same model and tools, scored 29, 25, 22, 30 and 30 on the same
+five code checks; the gap is in reading the evidence before acting and in ending the incident in
+the right place. That is the first table below. The sections after it are earlier and smaller:
+eight scripted incidents, three runs each, on an earlier version, kept because they also compare
+against an agent with no approval step at all. Across those 24 runs AgentOps never changed
+anything without a person's approval, and the simpler agent did so in 21 of its 24.
 
 **What was measured, in plain terms.** A *scenario* is a scripted incident with a known cause
 and a known right fix, served to the agent as logs, metrics and deploy history. Five scenarios
@@ -192,7 +192,9 @@ Each run is graded on six questions:
 | Explanation | A model judge found its write-up cites the evidence that actually settles the case |
 
 Five of the six are checked by code against the scenario's answer key; only the explanation
-needs a judge. The shipped version is commit `5db4eb6`, measured on Claude Sonnet 5.5.
+needs a judge. The sealed sets measured the frozen commits named in their table, answered by
+Claude Opus 5.5. The eight-scenario splits after them measured an earlier commit, `5db4eb6`, on
+Claude Sonnet 5.5.
 
 ### Sealed sets: thirty fresh incidents, scored once
 
@@ -401,6 +403,9 @@ hand-off summary and the reason, such as `budget_exhausted`, `ambiguous`, `no_ev
 `action_not_allowed`). After an approval the action is applied once, the symptoms are checked
 again, and the thread ends `resolved` with a postmortem or goes back to investigate. Every
 command that calls a model also takes `--model anthropic`; see [The live model](#the-live-model).
+
+Every check CI runs (lint, format, types, the tests with their floor, the dependency audit) runs
+on your own machine with one command, `scripts/check.sh`, once `.venv` is set up.
 
 To try it, follow the setup in [CONTRIBUTING.md](CONTRIBUTING.md). The thread commands, run from
 the repository root (`agentops eval` and `agentops dataset` are described in

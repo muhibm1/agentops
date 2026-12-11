@@ -74,6 +74,10 @@ a whole.
 
 | Advisory id | Package | Why it is accepted | Date | Revisit by |
 |---|---|---|---|---|
+| PYSEC-2026-4403 | orjson 3.13.0 (pulled in by langsmith and langgraph-api, not pinned here) | No fixed release exists: 3.13.0 is the newest orjson and every advisory lists no fix version. AgentOps runs on one machine over its own scenario files; orjson is used for LangSmith trace upload and the `langgraph dev` server. Planted text in an incident log is serialized when tracing is on, so turn tracing off for untrusted input until a fix ships. | 2026-12-11 | 2027-01-11, or as soon as orjson releases a fix |
+| PYSEC-2026-4404 | orjson 3.13.0 (pulled in by langsmith and langgraph-api, not pinned here) | No fixed release exists: 3.13.0 is the newest orjson and every advisory lists no fix version. AgentOps runs on one machine over its own scenario files; orjson is used for LangSmith trace upload and the `langgraph dev` server. Planted text in an incident log is serialized when tracing is on, so turn tracing off for untrusted input until a fix ships. | 2026-12-11 | 2027-01-11, or as soon as orjson releases a fix |
+| PYSEC-2026-4405 | orjson 3.13.0 (pulled in by langsmith and langgraph-api, not pinned here) | No fixed release exists: 3.13.0 is the newest orjson and every advisory lists no fix version. AgentOps runs on one machine over its own scenario files; orjson is used for LangSmith trace upload and the `langgraph dev` server. Planted text in an incident log is serialized when tracing is on, so turn tracing off for untrusted input until a fix ships. | 2026-12-11 | 2027-01-11, or as soon as orjson releases a fix |
+| PYSEC-2026-4406 | orjson 3.13.0 (pulled in by langsmith and langgraph-api, not pinned here) | No fixed release exists: 3.13.0 is the newest orjson and every advisory lists no fix version. AgentOps runs on one machine over its own scenario files; orjson is used for LangSmith trace upload and the `langgraph dev` server. Planted text in an incident log is serialized when tracing is on, so turn tracing off for untrusted input until a fix ships. | 2026-12-11 | 2027-01-11, or as soon as orjson releases a fix |
 
 ## Known gaps
 
