@@ -16,7 +16,14 @@ from typing import Any, Literal, Protocol, TypeVar, runtime_checkable
 from pydantic import BaseModel
 
 from agentops.nodes import neutralise_delimiters
-from agentops.sources.base import ConfigValue, Deployment, EvidenceSource, LogLine, Window
+from agentops.sources.base import (
+    ConfigValue,
+    Deployment,
+    EvidenceSource,
+    LogLine,
+    Series,
+    Window,
+)
 from agentops.state import Action, Evidence, EvidenceKind, IncidentState
 
 SourceName = Literal["logs", "metrics", "deploys"]
@@ -30,6 +37,12 @@ EVIDENCE_WINDOW = timedelta(hours=3)
 # heavy logging this history wants a change-event filter, not just a cap.
 LOG_HISTORY = timedelta(days=7)
 MAX_LOG_HISTORY_LINES = 40
+# The metrics read reaches back the same week, for the series a nightly or daily job writes once
+# per run: a share of records with an unknown language, written at 01:20 and paged on at 09:30,
+# has no point in a three-hour window (sealed set 5, December 2026). Each series keeps every point
+# in the window and its newest few points before it, enough for the last runs and a baseline.
+METRIC_HISTORY = LOG_HISTORY
+MAX_METRIC_HISTORY_POINTS = 6
 # Deploys are few and a regression can surface hours after one, so a whole day is read.
 DEPLOY_LOOKBACK = timedelta(hours=24)
 READ_ATTEMPTS = 2
@@ -91,15 +104,15 @@ def with_history(lines: list[LogLine], window: Window) -> list[LogLine]:
 
 
 def metrics(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
-    """Read the catalogue and the service's own series for the current window, then the
-    dependency health."""
+    """Read the catalogue and the service's own series for the current window and the week before
+    it, then the dependency health."""
     window = window_for(state)
+    reach = Window(start=min(window.start, state["opened_at"] - METRIC_HISTORY), end=window.end)
     series, series_actions = read_with_one_retry(
         "get_metrics",
-        lambda: source.get_metrics(
-            state["service"], metric_names(source, state["service"]), window
-        ),
+        lambda: source.get_metrics(state["service"], metric_names(source, state["service"]), reach),
     )
+    series = [trimmed for item in series if (trimmed := series_with_history(item, window))]
     dependencies, dependency_actions = read_with_one_retry(
         "get_dependency_health", lambda: source.get_dependency_health(state["service"])
     )
@@ -110,6 +123,16 @@ def metrics(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
         ],
         "actions": [*series_actions, *dependency_actions],
     }
+
+
+def series_with_history(series: Series, window: Window) -> Series | None:
+    """`series` with every point inside `window` and its newest `MAX_METRIC_HISTORY_POINTS`
+    points before it, in time order; None when nothing is left."""
+    points = sorted(series.points, key=lambda point: point.at)
+    older = [point for point in points if point.at < window.start]
+    recent = [point for point in points if point.at >= window.start]
+    kept = [*older[-MAX_METRIC_HISTORY_POINTS:], *recent] if MAX_METRIC_HISTORY_POINTS else recent
+    return series.model_copy(update={"points": kept}) if kept else None
 
 
 def deploys(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
