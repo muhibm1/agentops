@@ -4,7 +4,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from agentops.nodes.evidence import deploys, logs, metrics, read_with_one_retry
+from agentops.nodes.evidence import (
+    MAX_LOG_HISTORY_LINES,
+    deploys,
+    logs,
+    metrics,
+    read_with_one_retry,
+    window_for,
+)
 from agentops.sources.base import (
     ActionRequest,
     ActionResult,
@@ -97,11 +104,36 @@ def log_line(message: str = "pool exhausted") -> LogLine:
 def test_window_widens_by_three_hours_per_loop() -> None:
     # Sixty minutes until the December 2026 hardening pass: fresh incidents showed slow-burn
     # faults whose first signs came 90 minutes to 3 hours before the page.
+    assert window_for(incident(loops=1)) == Window(
+        start=OPENED_AT - timedelta(hours=6), end=OPENED_AT
+    )
+
+
+def test_the_logs_read_reaches_a_week_back() -> None:
+    # Three hours until sealed set 4 (December 2026): a nightly export failed five hours before the
+    # page, a feed format changed a week before it, and the logs read saw neither.
     source = RecordingSource()
 
     logs(incident(loops=1), source=source)
 
-    assert source.log_windows == [Window(start=OPENED_AT - timedelta(hours=6), end=OPENED_AT)]
+    assert source.log_windows == [Window(start=OPENED_AT - timedelta(days=7), end=OPENED_AT)]
+
+
+def line_at(line_id: str, before: timedelta) -> LogLine:
+    return LogLine(
+        id=line_id, timestamp=OPENED_AT - before, level="INFO", message="m", service="orders"
+    )
+
+
+def test_the_logs_read_keeps_the_window_and_the_newest_history_in_time_order() -> None:
+    history = [line_at(f"log-h{n:03d}", timedelta(hours=4, minutes=n)) for n in range(50)]
+    recent = [line_at("log-r002", timedelta(minutes=5)), line_at("log-r001", timedelta(hours=2))]
+    source = RecordingSource(log_lines=[*recent, *history])
+
+    kept = [item.id for item in logs(incident(), source=source)["evidence"]]
+
+    newest_history = [f"log-h{n:03d}" for n in range(MAX_LOG_HISTORY_LINES - 1, -1, -1)]
+    assert kept == [*newest_history, "log-r001", "log-r002"]
 
 
 def test_empty_source_yields_no_evidence_and_an_ok_action() -> None:

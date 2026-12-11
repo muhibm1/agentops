@@ -272,7 +272,7 @@ def test_a_check_shaped_to_fail_returns_a_failed_result_with_what_it_saw(
 
 # The deployment checks must look at the deployment the action targets, not just the latest one.
 @pytest.mark.parametrize("check", ["deployment_within_minutes", "previous_version_available"])
-def test_a_deployment_check_fails_when_the_target_is_not_the_latest_deployment(
+def test_a_deployment_check_fails_when_the_target_is_not_a_recent_deployment(
     registry: Registry, incident: IncidentState, check: str
 ) -> None:
     source = ShapedSource(deployments=[deployment_at(incident, 20, "v1.9.0")])
@@ -282,8 +282,54 @@ def test_a_deployment_check_fails_when_the_target_is_not_the_latest_deployment(
 
     (result,) = [result for result in results if result.check == check]
     assert result.passed is False
-    assert result.observed == "deploy-001"
+    assert result.observed is None
     assert "deploy-999" in result.detail
+
+
+def another_deployment(
+    incident: IncidentState, minutes_ago: int, version: str, previous: str
+) -> Deployment:
+    return Deployment(
+        id="deploy-002",
+        version=version,
+        previous_version=previous,
+        deployed_at=incident["opened_at"] - timedelta(minutes=minutes_ago),
+        author="ci-bot",
+        diff_summary="A later change.",
+    )
+
+
+# Sealed set 4 (December 2026): the faulty worker release was followed by an unrelated footer
+# release of another component, and the check refused the right rollback because the worker
+# release was no longer the latest.
+@pytest.mark.parametrize("check", ["deployment_within_minutes", "previous_version_available"])
+def test_a_deployment_check_passes_for_an_earlier_target_nothing_shipped_on_top_of(
+    registry: Registry, incident: IncidentState, check: str
+) -> None:
+    footer = another_deployment(incident, 10, "v8.1.4", "v8.1.3")
+    source = ShapedSource(deployments=[deployment_at(incident, 20, "v1.9.0"), footer])
+    own = remediation("rollback_deploy", "deploy-001")
+
+    results = evaluate(registry.get("rollback_deploy"), own, incident, source)
+
+    (result,) = [result for result in results if result.check == check]
+    assert result.passed is True
+
+
+@pytest.mark.parametrize("check", ["deployment_within_minutes", "previous_version_available"])
+def test_a_deployment_check_fails_when_a_later_deployment_shipped_on_top_of_the_target(
+    registry: Registry, incident: IncidentState, check: str
+) -> None:
+    on_top = another_deployment(incident, 10, "v2.0.1", "v2.0.0")
+    source = ShapedSource(deployments=[deployment_at(incident, 20, "v1.9.0"), on_top])
+    own = remediation("rollback_deploy", "deploy-001")
+
+    results = evaluate(registry.get("rollback_deploy"), own, incident, source)
+
+    (result,) = [result for result in results if result.check == check]
+    assert result.passed is False
+    assert result.observed == "deploy-002"
+    assert "would undo it too" in result.detail
 
 
 @pytest.mark.parametrize("check", ["deployment_within_minutes", "previous_version_available"])
@@ -361,7 +407,8 @@ def test_metric_preconditions_use_the_actions_verify_window(
 
 
 # E25 (increment 4, R6): a job action needs the incident's own logs to name its target. The
-# window is the hour before the incident opened (spec, Design "Job names").
+# window was the hour before the incident opened (spec, Design "Job names") until sealed set 4
+# (December 2026) showed nightly jobs noticed 63 to 129 minutes after they ran; it is now the day.
 def test_target_named_in_logs_passes_only_when_the_incident_logs_name_it(
     registry: Registry, incident: IncidentState
 ) -> None:
@@ -380,7 +427,7 @@ def test_target_named_in_logs_passes_only_when_the_incident_logs_name_it(
     assert named.passed is True
     assert named.observed == "log-002"
     assert naming.log_windows == [
-        Window(start=incident["opened_at"] - timedelta(minutes=60), end=incident["opened_at"])
+        Window(start=incident["opened_at"] - timedelta(hours=24), end=incident["opened_at"])
     ]
     assert unnamed.passed is False
     assert unnamed.observed is None
@@ -389,10 +436,10 @@ def test_target_named_in_logs_passes_only_when_the_incident_logs_name_it(
     assert "ConnectionError" in raised.detail
 
 
-def test_target_named_in_logs_ignores_lines_outside_the_hour_before_the_opening(
+def test_target_named_in_logs_ignores_lines_outside_the_day_before_the_opening(
     registry: Registry, incident: IncidentState
 ) -> None:
-    too_early = log_line(incident, "log-001", 61, "reindex-job-nightly started")
+    too_early = log_line(incident, "log-001", 24 * 60 + 1, "reindex-job-nightly started")
     after_opening = log_line(incident, "log-002", -5, "reindex-job-nightly still running")
     source = RecordingSource(logs=[too_early, after_opening])
 
