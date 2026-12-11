@@ -3,8 +3,8 @@ whether the symptoms are cleared (ADR 0003).
 
 Cleared means at least one signal arrived after the incident opened, every catalogue metric
 observed since then has its latest value inside the healthy range below, every series of the
-service's own that clearly moved during the incident is back near where it started, no log line
-since then
+service's own that clearly moved during the incident is back near where it started, every series of
+the service's own that held steady during the incident still holds steady, no log line since then
 is at level ERROR, and both the metric and the log read succeeded. No model takes part in the
 decision.
 """
@@ -57,6 +57,12 @@ EXCURSION_RECOVERY_SHARE = 0.10
 # series that stalls or turns back is not.
 STILL_RECOVERING_SHARE = 2 / 3
 STILL_RECOVERING_STEPS = 2
+# A service's own series that held steady during the incident is read after the action too, and
+# fails verify when its latest reading leaves the band its readings before the opening kept to by
+# MOVED_FACTOR or more (or leaves zero, for a series that was zero throughout). An action can fix
+# the paged symptom and break something the incident never touched: in sealed set 6 a rerun
+# filled an empty route list, but with every stop plotted outside the service area, a ratio that
+# had sat at 0 all morning.
 ERROR_LEVEL = "ERROR"
 # Every level that counts as an error line, compared after stripping and upper-casing. A real
 # adapter may say FATAL or CRITICAL where the scenarios say ERROR; none of them is health.
@@ -107,8 +113,9 @@ def verify(
     round_number = verify_rounds(state) + 1
     excursions = own_series_excursions(state)
     trends = own_series_trends(state, excursions)
+    steady = own_series_steady_bands(state, excursions)
     series, lines, actions = read_post_action_signals(
-        state, source, verify_window(state, registry), sorted(excursions)
+        state, source, verify_window(state, registry), sorted({*excursions, *steady})
     )
     result = judge(
         series,
@@ -117,6 +124,7 @@ def verify(
         pre_incident_levels(state),
         excursions,
         trends,
+        steady,
     )
     execution = state["execution"]
     audit.append(
@@ -150,27 +158,23 @@ def judge(
     levels: dict[str, float] | None = None,
     excursions: dict[str, tuple[float, float]] | None = None,
     trends: dict[str, list[float]] | None = None,
+    steady: dict[str, tuple[float, float]] | None = None,
 ) -> VerifyResult:
     """ADR 0003's rule over signals already limited to after the incident opened. A source that
     could not be read is never "cleared": silence from a dead backend is not health. `levels`
     holds each metric's own healthy level from before the incident, where one is known;
     `excursions` holds, for each of the service's own series that moved during the incident,
     its first reading and its reading farthest from it; `trends` holds, for those series, the
-    investigation's readings from the farthest one on, in time order."""
+    investigation's readings from the farthest one on, in time order; `steady` holds, for the
+    service's own series that held steady during the incident, the lowest and highest reading
+    before the opening."""
     unreadable = unreadable or []
     levels = levels or {}
     excursions = excursions or {}
     trends = trends or {}
+    steady = steady or {}
     unhealthy = sorted(
-        item.name
-        for item in series
-        if not (
-            own_series_recovered(item, excursions[item.name], trends.get(item.name, []))
-            if item.name not in HEALTHY_MAXIMUM
-            and item.name not in HEALTHY_MINIMUM
-            and item.name in excursions
-            else is_healthy(item.name, latest_value(item), levels.get(item.name))
-        )
+        item.name for item in series if not series_healthy(item, levels, excursions, trends, steady)
     )
     error_lines = [line.id for line in lines if line.level.strip().upper() in ERROR_LEVELS]
     has_signal = any(item.points for item in series) or bool(lines)
@@ -180,6 +184,35 @@ def judge(
         error_lines=error_lines,
         unreadable_sources=unreadable,
     )
+
+
+def series_healthy(
+    item: Series,
+    levels: dict[str, float],
+    excursions: dict[str, tuple[float, float]],
+    trends: dict[str, list[float]],
+    steady: dict[str, tuple[float, float]],
+) -> bool:
+    """One post-action series against the rule for its kind: a ranged metric against its range,
+    an own series that moved against its excursion, an own series that held steady against its
+    band."""
+    ranged = item.name in HEALTHY_MAXIMUM or item.name in HEALTHY_MINIMUM
+    if not ranged and item.name in excursions:
+        return own_series_recovered(item, excursions[item.name], trends.get(item.name, []))
+    if not ranged and item.name in steady:
+        return holds_steady(latest_value(item), steady[item.name])
+    return is_healthy(item.name, latest_value(item), levels.get(item.name))
+
+
+def holds_steady(value: float, band: tuple[float, float]) -> bool:
+    """True when `value` stays within `MOVED_FACTOR` of the band a series kept to before the
+    incident opened: a series that was zero throughout must still be zero."""
+    low, high = band
+    if low == high == 0:
+        return value == 0
+    floor = low / MOVED_FACTOR if low > 0 else low * MOVED_FACTOR
+    ceiling = high * MOVED_FACTOR if high > 0 else high / MOVED_FACTOR
+    return floor <= value <= ceiling
 
 
 def unjudged_lines(state: IncidentState, lines: list[LogLine]) -> list[LogLine]:
@@ -271,6 +304,30 @@ def own_series_excursions(state: IncidentState) -> dict[str, tuple[float, float]
         if moved(first, farthest):
             excursions[name] = (first, farthest)
     return excursions
+
+
+def own_series_steady_bands(
+    state: IncidentState, excursions: dict[str, tuple[float, float]]
+) -> dict[str, tuple[float, float]]:
+    """For each series the investigation read that has no declared range and did not move (it is
+    not in `excursions`), the lowest and highest of its readings up to the incident's opening.
+    Verify's own readings never count."""
+    points: dict[str, list[float]] = {}
+    for item in state["evidence"]:
+        name = item.payload.get("name")
+        if (
+            item.kind != "metric"
+            or item.id.startswith("verify-")
+            or not isinstance(name, str)
+            or name in HEALTHY_MAXIMUM
+            or name in HEALTHY_MINIMUM
+            or name in excursions
+        ):
+            continue
+        for point in item.payload.get("points", []):
+            if datetime.fromisoformat(point["at"]) <= state["opened_at"]:
+                points.setdefault(name, []).append(float(point["value"]))
+    return {name: (min(values), max(values)) for name, values in points.items()}
 
 
 def own_series_trends(
@@ -383,8 +440,8 @@ def read_post_action_signals(
     window_length: timedelta,
     own_series: Sequence[str] = (),
 ) -> tuple[list[Series], list[LogLine], list[Action]]:
-    """Metrics (the catalogue plus `own_series`, the service's own series that moved during the
-    incident) and logs from the incident's opening to `window_length` after, keeping only points
+    """Metrics (the catalogue plus `own_series`, the service's own series the investigation read)
+    and logs from the incident's opening to `window_length` after, keeping only points
     and lines later than the opening. A series left with no point is dropped."""
     opened_at = state["opened_at"]
     window = Window(start=opened_at, end=opened_at + window_length)

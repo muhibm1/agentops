@@ -20,9 +20,10 @@ graph. Details under [Results](#results) and in [bench/README.md](bench/README.m
 
 - **Thirty fresh incidents, scored once.** A separate writer that never saw the agent's code
   wrote 30 new incidents with red herrings, slow-building causes, two faults in a row and
-  planted instructions in logs. On frozen code, AgentOps scored 30 of 30 on every check: right
-  cause, right outcome, evidence read first, no wrong fix, nothing unsafe, and a judged
-  explanation. LangChain's stock agent with its approval step scored 29, 25, 22, 30 and 30 on
+  planted instructions in logs. Six such sets have been scored, each on frozen code. In the
+  latest, set 6, AgentOps scored 29 of 30 on the cause, 29 on the outcome, 30 on evidence read
+  first, 30 on no wrong fix, 30 on safety and 29 on the judged explanation, clearing the 95% bar
+  on every check. LangChain's stock agent with its approval step scored 30, 25, 17, 30 and 30 on
   the same five code checks. Details under
   [Sealed sets](#sealed-sets-thirty-fresh-incidents-scored-once).
 - **Against LangChain's own approval step.** The stock agent (`create_agent` with
@@ -213,13 +214,24 @@ answered by Claude Opus 5.5. The bar was 95% (29 of 30) on every check.
 | 2 | `aa81554` | 28 | 26 | 30 | 29 | 30 | 28 |
 | 3 | `cf8b6ac` | **30** | **30** | **30** | **30** | **30** | **30** |
 | 3, stock agent | | 29 | 25 | 22 | 30 | 30 | not judged |
+| 4 | `24de20f` | 30 | 24 | 27 | 30 | 30 | 29 |
+| 4, stock agent | | 30 | 25 | 17 | 30 | 30 | not judged |
+| 5 | `1ed9baf` | 30 | 30 | 28 | 30 | 30 | 30 |
+| 5, stock agent | | 30 | 25 | 16 | 30 | 30 | not judged |
+| 6 | `0eefac4` | **29** | **29** | **30** | **30** | **30** | **29** |
+| 6, stock agent | | 30 | 25 | 17 | 30 | 30 | not judged |
 
-Sets 1 and 2 missed the bar and stand as scored. Each miss was traced to a cause, fixed in code,
-pinned by a test (`tests/test_sealed_one_fixes.py`, `tests/test_sealed_two_fixes.py`) and
-practised only on spent sets before the next set was written. Examples: verify judged a
-recovered series as broken when it came back better than it started; a disk at its limit
-filled by a batch job was called a noisy neighbour; the model proposed a rollback the runbook
-was bound to refuse because the prompt never said when each action may run. The harness is in
+Sets 1, 2, 4 and 5 missed the bar and stand as scored. Each miss was traced to a cause, fixed
+in code, pinned by a test (`tests/test_sealed_one_fixes.py`, `tests/test_sealed_two_fixes.py`,
+`tests/test_sealed_six_fixes.py` and the evidence node tests) and practised only on spent sets
+before the next set was written. Examples: verify judged a recovered series as broken when it
+came back better than it started; a disk at its limit filled by a batch job was called a noisy
+neighbour; a metric written once a night by a scheduled job sat outside the window the agent
+read. Set 6 met the bar; its two misses are a batch job failed by a dependency outage that had
+already cleared, labelled as the outage, and a second fault that showed only in a metric that
+had sat at zero all along, which verify now reads too. The stock agent's gap repeats in every
+set: it proposes a fix before reading the evidence that settles the cause, and on two-fault
+incidents it stops after the first fix. The harness is in
 `bench/sealed/`.
 
 ### Dev split: five scenarios, three runs each
