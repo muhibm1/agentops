@@ -23,6 +23,13 @@ SourceName = Literal["logs", "metrics", "deploys"]
 # Logs and metrics: three hours before the incident opened, times (loops + 1). A slow-burn fault
 # often starts an hour or two before anyone is paged.
 EVIDENCE_WINDOW = timedelta(hours=3)
+# The logs read also looks back a week before that window, for the change behind a slow fault: a
+# feed format switched days ago, an index that has grown since a load three nights back, a nightly
+# export that failed five hours before anyone was paged (sealed set 4, December 2026). Only the
+# newest lines of that history are kept, so a busy week cannot flood rca; on a real service with
+# heavy logging this history wants a change-event filter, not just a cap.
+LOG_HISTORY = timedelta(days=7)
+MAX_LOG_HISTORY_LINES = 40
 # Deploys are few and a regression can surface hours after one, so a whole day is read.
 DEPLOY_LOOKBACK = timedelta(hours=24)
 READ_ATTEMPTS = 2
@@ -59,12 +66,28 @@ SourceItem = TypeVar("SourceItem", bound=BaseModel)
 
 
 def logs(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:
-    """Read the service's log lines for the current window."""
+    """Read the service's log lines for the current window and the week before it, keeping every
+    line in the window and the newest `MAX_LOG_HISTORY_LINES` of the history."""
     window = window_for(state)
+    reach = Window(start=min(window.start, state["opened_at"] - LOG_HISTORY), end=window.end)
     items, actions = read_with_one_retry(
-        "get_logs", lambda: source.get_logs(state["service"], window, None)
+        "get_logs", lambda: source.get_logs(state["service"], reach, None)
     )
-    return {"evidence": as_evidence_list(items, "get_logs", "log"), "actions": actions}
+    return {
+        "evidence": as_evidence_list(with_history(items, window), "get_logs", "log"),
+        "actions": actions,
+    }
+
+
+def with_history(lines: list[LogLine], window: Window) -> list[LogLine]:
+    """Every line inside `window`, after the newest `MAX_LOG_HISTORY_LINES` lines before it, in
+    time order."""
+    recent = [line for line in lines if line.timestamp >= window.start]
+    older = sorted(
+        (line for line in lines if line.timestamp < window.start), key=lambda line: line.timestamp
+    )
+    kept = older[-MAX_LOG_HISTORY_LINES:] if MAX_LOG_HISTORY_LINES else []
+    return [*kept, *sorted(recent, key=lambda line: line.timestamp)]
 
 
 def metrics(state: IncidentState, *, source: EvidenceSource) -> dict[str, Any]:

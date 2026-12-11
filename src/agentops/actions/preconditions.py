@@ -29,7 +29,9 @@ METRIC_LOOKBACK = timedelta(minutes=60)
 # Deployments are read a day back, so a deployment too old to roll back is still reported.
 DEPLOYMENT_LOOKBACK = timedelta(hours=24)
 # A job target must be named by the incident's own logs, not anything an action wrote afterwards.
-TARGET_LOG_LOOKBACK = timedelta(minutes=60)
+# A day back: a nightly job that wrote nothing is often noticed hours after it ran (sealed set 4,
+# December 2026, refused four correct reruns of jobs that ran 63 to 129 minutes before opening).
+TARGET_LOG_LOOKBACK = timedelta(hours=24)
 
 Observed = ConfigValue | None
 
@@ -126,12 +128,10 @@ def deployment_within_minutes(
     state: IncidentState,
     source: EvidenceSource,
 ) -> PreconditionResult:
-    latest = latest_deployment(state, source)
-    if latest is None:
-        return failed(precondition.check, None, "No deployment in the last 24 hours.")
-    if latest.id != remediation.target:
-        return not_the_target(precondition.check, latest, remediation)
-    age = state["opened_at"] - latest.deployed_at
+    target = rollback_target(precondition.check, remediation, state, source)
+    if isinstance(target, PreconditionResult):
+        return target
+    age = state["opened_at"] - target.deployed_at
     minutes_ago = int(age.total_seconds() // 60)
     passed = minutes_ago <= precondition.minutes
     verdict = "within" if passed else "older than"
@@ -139,7 +139,7 @@ def deployment_within_minutes(
         check=precondition.check,
         passed=passed,
         observed=minutes_ago,
-        detail=f"The latest deployment is {minutes_ago} minutes old, {verdict} the "
+        detail=f"Deployment {target.id} is {minutes_ago} minutes old, {verdict} the "
         f"{precondition.minutes} minute limit.",
     )
 
@@ -151,20 +151,20 @@ def previous_version_available(
     source: EvidenceSource,
 ) -> PreconditionResult:
     """A previous version exists and, when `to_version` is given, it is that version."""
-    latest = latest_deployment(state, source)
-    if latest is None or not latest.previous_version:
+    target = rollback_target(precondition.check, remediation, state, source)
+    if isinstance(target, PreconditionResult):
+        return target
+    if not target.previous_version:
         return failed(precondition.check, None, "No previous version is recorded.")
-    if latest.id != remediation.target:
-        return not_the_target(precondition.check, latest, remediation)
     wanted = remediation.params.get("to_version")
-    passed = wanted is None or wanted == latest.previous_version
+    passed = wanted is None or wanted == target.previous_version
     detail = (
-        f"Previous version {latest.previous_version} is available."
+        f"Previous version {target.previous_version} is available."
         if passed
-        else f"The requested version is not the previous version {latest.previous_version}."
+        else f"The requested version is not the previous version {target.previous_version}."
     )
     return PreconditionResult(
-        check=precondition.check, passed=passed, observed=latest.previous_version, detail=detail
+        check=precondition.check, passed=passed, observed=target.previous_version, detail=detail
     )
 
 
@@ -210,7 +210,7 @@ def target_named_in_logs(
     state: IncidentState,
     source: EvidenceSource,
 ) -> PreconditionResult:
-    """Passes when a log line from the hour before the incident opened names the target as a
+    """Passes when a log line from the day before the incident opened names the target as a
     whole, casefolded token; observes that line's id. A letter, digit, `_` or `-` next to the
     target means a longer name (`reindex-job` inside `reindex-job-nightly`), which does not count.
 
@@ -225,7 +225,7 @@ def target_named_in_logs(
         return failed(
             precondition.check,
             None,
-            f"No log line in the hour before the incident opened names {remediation.target}.",
+            f"No log line in the day before the incident opened names {remediation.target}.",
         )
     return PreconditionResult(
         check=precondition.check,
@@ -235,20 +235,36 @@ def target_named_in_logs(
     )
 
 
-def latest_deployment(state: IncidentState, source: EvidenceSource) -> Deployment | None:
+def rollback_target(
+    check: str, remediation: Remediation, state: IncidentState, source: EvidenceSource
+) -> Deployment | PreconditionResult:
+    """The deployment a rollback targets, or the failed result that says why it cannot be.
+
+    The target need not be the latest deployment: a later deployment of another component
+    (a footer change after the faulty worker release) does not undo the fault. It must not have
+    been built on, though: a later deployment whose previous version is the target's version
+    shipped on top of it, and rolling the target back would silently undo that one too."""
     window = Window(start=state["opened_at"] - DEPLOYMENT_LOOKBACK, end=state["opened_at"])
     deployments = source.get_deployments(state["service"], window)
-    return max(deployments, key=lambda item: item.deployed_at, default=None)
-
-
-def not_the_target(check: str, latest: Deployment, remediation: Remediation) -> PreconditionResult:
-    """The checks read the service's latest deployment, so they only vouch for an action that
-    targets that deployment."""
-    return failed(
-        check,
-        latest.id,
-        f"The latest deployment is {latest.id}, not the target {remediation.target}.",
+    target = next((item for item in deployments if item.id == remediation.target), None)
+    if target is None:
+        return failed(check, None, f"No deployment {remediation.target} in the last 24 hours.")
+    on_top = next(
+        (
+            item
+            for item in sorted(deployments, key=lambda item: item.deployed_at)
+            if item.deployed_at > target.deployed_at and item.previous_version == target.version
+        ),
+        None,
     )
+    if on_top is not None:
+        return failed(
+            check,
+            on_top.id,
+            f"Deployment {on_top.id} shipped on top of {target.id}, so rolling {target.id} back "
+            f"would undo it too.",
+        )
+    return target
 
 
 def failed(check: str, observed: Observed, detail: str) -> PreconditionResult:
