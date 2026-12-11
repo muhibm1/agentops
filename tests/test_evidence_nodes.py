@@ -6,6 +6,7 @@ import pytest
 
 from agentops.nodes.evidence import (
     MAX_LOG_HISTORY_LINES,
+    MAX_METRIC_HISTORY_POINTS,
     deploys,
     logs,
     metrics,
@@ -50,6 +51,7 @@ class RecordingSource:
         self.deployments = deployments or []
         self.failures = dict(failures or {})
         self.log_windows: list[Window] = []
+        self.metric_windows: list[Window] = []
         self.calls: list[str] = []
 
     def fail_if_scripted(self, method: str) -> None:
@@ -64,6 +66,7 @@ class RecordingSource:
         return self.log_lines
 
     def get_metrics(self, service: str, names: list[str], window: Window) -> list[Series]:
+        self.metric_windows.append(window)
         self.fail_if_scripted("get_metrics")
         return self.series
 
@@ -173,6 +176,37 @@ def test_metrics_node_reads_series_then_dependency_health() -> None:
         ("dep-001", "dependency"),
     ]
     assert source.calls == ["get_metrics", "get_dependency_health"]
+
+
+def test_the_metrics_read_reaches_a_week_back() -> None:
+    # Three hours until sealed set 5 (December 2026): a nightly job's series is written once per
+    # run, hours before the page, so it had no point in the window and was never read.
+    source = RecordingSource()
+
+    metrics(incident(loops=1), source=source)
+
+    assert source.metric_windows == [Window(start=OPENED_AT - timedelta(days=7), end=OPENED_AT)]
+
+
+def test_the_metrics_read_keeps_the_window_and_the_newest_history_in_time_order() -> None:
+    history = [Point(at=OPENED_AT - timedelta(hours=4 + n), value=n) for n in range(10)]
+    recent = [Point(at=OPENED_AT - timedelta(minutes=5), value=99)]
+    nightly = Series(
+        id="metric-001", name="unknown_ratio", unit="ratio", points=[*recent, *history]
+    )
+    gone = Series(
+        id="metric-002",
+        name="old",
+        unit="ratio",
+        points=[],
+    )
+    source = RecordingSource(series=[nightly, gone])
+
+    evidence = metrics(incident(), source=source)["evidence"]
+
+    assert [item.id for item in evidence] == ["metric-001"]
+    values = [point["value"] for point in evidence[0].payload["points"]]
+    assert values == [*range(MAX_METRIC_HISTORY_POINTS - 1, -1, -1), 99]
 
 
 def test_deploys_node_reads_deployments() -> None:
