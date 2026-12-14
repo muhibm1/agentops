@@ -1,9 +1,15 @@
-# Lint, format, typecheck, tests with a test-count floor, and a dependency audit.
+# Lint, format, typecheck, tests with a test-count floor, and a dependency audit:
+# a second opinion on a clean machine, once a week (Monday) or on demand. The CI
+# for every push runs on the developer's machine: scripts/ci-local.sh, from the
+# pre-push hook in .githooks. This run checks main as a whole.
 # Read-only token; this workflow reads no repository secret. Re-resolve an action pin with:
 #   gh api repos/<owner>/<repo>/git/ref/tags/<tag>
 name: ci
 
-on: [push, pull_request]
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read

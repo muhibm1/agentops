@@ -2,7 +2,9 @@
 
 ## What CI runs
 
-`.github/workflows/ci.yml` runs one job on every push and pull request, with a read-only token
+The same checks run on the developer's machine before every push: `scripts/ci-local.sh`, from the
+pre-push hook in `.githooks`. `.github/workflows/ci.yml` runs them once a week (Monday 09:00 UTC)
+and on demand, as a second opinion on a clean machine. It runs one job with a read-only token
 (`permissions: contents: read`) and no secrets. It creates a venv and runs, in order:
 
 1. Install: `python -m pip install -r requirements.txt -r requirements-dev.txt`
