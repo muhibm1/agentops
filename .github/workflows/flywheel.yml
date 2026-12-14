@@ -3,8 +3,8 @@
 # Keyless: the scripted model needs no secret. Live-model comparisons for prompt and model
 # changes are run by hand (flywheel/README.md). Re-resolve an action pin with:
 #   gh api repos/<owner>/<repo>/git/ref/tags/<tag>
-# Flywheel's pin is the commit requirements.txt installs (AgentOps imports flywheel.spend);
-# move the two together.
+# The gate itself is the local action in .github/actions/flywheel, which runs the Flywheel code
+# kept in src/flywheel; the `install` command below installs it along with AgentOps.
 name: flywheel
 
 # A push to main stores main's result, so a pull request reuses it instead of running main
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - uses: muhibm1/flywheel@95340ef71a378ceb15e38a19d6861249cb1fd4f7 # main, 2026-10-25
+      - uses: ./.github/actions/flywheel
         with:
           config: flywheel/flywheel.toml
           install: python -m pip install -r requirements.txt && python -m pip install --no-deps -e .
