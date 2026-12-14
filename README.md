@@ -595,7 +595,7 @@ name prints `n/a (unpriced: <id>)` in the `cost_usd` column, never a guess; on t
 model that is always `n/a (unpriced: scripted)`.
 
 The cap and the recordings: every call a live client makes goes through Flywheel's spend ladder
-(`src/agentops/budget.py`, on `flywheel.spend`), which LangChain asks before it sends anything.
+(`src/agentops/budget.py`, on `flywheel.spend` in [`src/flywheel`](src/flywheel/README.md)), which LangChain asks before it sends anything.
 An answer recorded before is replayed for free. Any other call needs room under the cap, and is
 added to the ledger and recorded once it returns. A refused call is never sent.
 

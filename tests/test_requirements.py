@@ -1,7 +1,7 @@
 """E2: every requirement is an exact pin carrying its licence as a comment (R2).
 
-A package not on PyPI is pinned to a full commit of its GitHub repository instead: as exact
-as a version number, and it cannot move under the pin the way a branch or a tag can.
+Every requirement comes from PyPI. Flywheel, the one package that came from a git repository,
+is kept in this repository (src/flywheel), so nothing installs from a version-control URL.
 """
 
 import re
@@ -11,18 +11,12 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXACT_PIN_WITH_LICENCE = re.compile(r"^[A-Za-z0-9_.\[\]-]+==\d+(\.\d+)+\s+# \S.*$")
-GITHUB_COMMIT_PIN_WITH_LICENCE = re.compile(
-    r"^[A-Za-z0-9_.\[\]-]+ @ git\+https://github\.com/[\w.-]+/[\w.-]+@[0-9a-f]{40}\s+# \S.*$"
-)
-FLYWHEEL_COMMIT = "95340ef71a378ceb15e38a19d6861249cb1fd4f7"
-FLYWHEEL_PIN = (
-    f"langsmith-flywheel @ git+https://github.com/muhibm1/flywheel@{FLYWHEEL_COMMIT}  # MIT"
-)
+FULL_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 EDITABLE_SELF_INSTALL = "-e ."
 
 
 def is_exact_pin(line: str) -> bool:
-    return bool(EXACT_PIN_WITH_LICENCE.match(line) or GITHUB_COMMIT_PIN_WITH_LICENCE.match(line))
+    return bool(EXACT_PIN_WITH_LICENCE.match(line))
 
 
 def requirement_lines(file_name: str) -> list[str]:
@@ -49,40 +43,55 @@ def test_every_requirement_is_an_exact_pin_with_a_licence(file_name: str) -> Non
 @pytest.mark.parametrize(
     "line",
     [
-        "langsmith-flywheel @ git+https://github.com/muhibm1/flywheel@main  # MIT",
-        "langsmith-flywheel @ git+https://github.com/muhibm1/flywheel@v0.1.0  # MIT",
-        "langsmith-flywheel @ git+https://github.com/muhibm1/flywheel@95340ef  # MIT",
-        "langsmith-flywheel @ git+https://github.com/muhibm1/flywheel  # MIT",
-        f"langsmith-flywheel @ git+http://github.com/muhibm1/flywheel@{FLYWHEEL_COMMIT}  # MIT",
-        f"langsmith-flywheel @ git+https://example.com/muhibm1/flywheel@{FLYWHEEL_COMMIT}  # MIT",
-        f"langsmith-flywheel @ git+https://github.com/muhibm1/flywheel@{FLYWHEEL_COMMIT}",
-        "langsmith-flywheel>=0.1  # MIT",
+        "some-tool @ git+https://github.com/example/some-tool@main  # MIT",
+        "some-tool @ git+https://github.com/example/some-tool@v0.1.0  # MIT",
+        "some-tool @ git+https://github.com/example/some-tool@0123456  # MIT",
+        "some-tool @ git+https://github.com/example/some-tool  # MIT",
+        f"some-tool @ git+https://github.com/example/some-tool@{FULL_COMMIT}  # MIT",
+        f"some-tool @ https://example.com/some-tool-{FULL_COMMIT}.tar.gz  # MIT",
+        "some-tool>=0.1  # MIT",
         "langchain==1.4.3",
     ],
 )
-def test_a_pin_that_can_move_or_names_no_licence_is_refused(line: str) -> None:
-    """A branch, a tag, a short or missing commit, plain http, another host, a range or a
-    missing licence is not an exact pin."""
+def test_a_pin_that_can_move_names_no_licence_or_is_not_on_pypi_is_refused(line: str) -> None:
+    """A branch, a tag, a commit (short or full), a file URL, a range or a missing licence is
+    not an exact PyPI pin."""
     assert not is_exact_pin(line)
 
 
-@pytest.mark.parametrize("line", ["langchain==1.4.3  # MIT", FLYWHEEL_PIN])
-def test_a_version_or_a_full_github_commit_with_its_licence_is_an_exact_pin(line: str) -> None:
-    assert is_exact_pin(line)
+def test_a_version_with_its_licence_is_an_exact_pin() -> None:
+    assert is_exact_pin("langchain==1.4.3  # MIT")
 
 
-def test_runtime_requirements_pin_flywheel_to_one_commit() -> None:
-    """The spend ladder (src/agentops/budget.py) comes from Flywheel, which is not on PyPI."""
-    lines = requirement_lines("requirements.txt")
+@pytest.mark.parametrize("file_name", ["requirements.txt", "requirements-dev.txt"])
+def test_no_requirement_installs_from_a_url(file_name: str) -> None:
+    """Installation needs PyPI and this repository only."""
+    lines = requirement_lines(file_name)
 
-    assert FLYWHEEL_PIN in lines
+    assert [line for line in lines if " @ " in line or "://" in line] == []
 
 
-def test_the_flywheel_gate_runs_the_commit_the_requirements_install() -> None:
-    """The gate's Action installs its own Flywheel, so it must be the commit AgentOps imports."""
+def test_flywheel_is_kept_in_this_repository_with_its_licence_and_command() -> None:
+    """The spend ladder (src/agentops/budget.py) and the gate come from src/flywheel."""
+    pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert (REPO_ROOT / "src" / "flywheel" / "spend.py").is_file()
+    assert (
+        (REPO_ROOT / "src" / "flywheel" / "LICENSE")
+        .read_text(encoding="utf-8")
+        .startswith("MIT License")
+    )
+    assert 'flywheel = "flywheel.cli:main"' in pyproject
+
+
+def test_the_flywheel_gate_runs_the_local_action() -> None:
+    """The gate runs from this repository, never from another repository's action."""
     workflow = (REPO_ROOT / ".github" / "workflows" / "flywheel.yml").read_text(encoding="utf-8")
+    action = REPO_ROOT / ".github" / "actions" / "flywheel" / "action.yml"
 
-    assert f"uses: muhibm1/flywheel@{FLYWHEEL_COMMIT} " in workflow
+    assert "uses: ./.github/actions/flywheel\n" in workflow
+    assert "muhibm1/flywheel" not in workflow
+    assert "muhibm1/flywheel" not in action.read_text(encoding="utf-8")
 
 
 def test_dev_requirements_install_the_package_itself() -> None:
