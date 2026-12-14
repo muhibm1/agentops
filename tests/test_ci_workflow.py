@@ -88,7 +88,10 @@ def test_workflow_runs_the_gates_in_order_with_a_read_only_token() -> None:
         step for step in steps if step.get("uses", "").startswith("actions/checkout@")
     ]
 
-    assert {"push", "pull_request"} <= set(workflow_triggers(workflow))
+    # CI runs locally before each push (.githooks/pre-push); the hosted run is weekly.
+    assert set(workflow_triggers(workflow)) == {"schedule", "workflow_dispatch"}
+    triggers = workflow["on"] if "on" in workflow else workflow[True]
+    assert triggers["schedule"] == [{"cron": "0 9 * * 1"}]
     assert workflow["permissions"] == {"contents": "read"}
     assert job["runs-on"] == "ubuntu-24.04"
     assert not str(job["runs-on"]).endswith("-latest")
@@ -178,8 +181,10 @@ def test_pre_push_hook_is_executable_and_dependabot_covers_both_ecosystems() -> 
     }
 
     assert index_entry.startswith("100755 "), f"hook index entry: {index_entry!r}"
-    assert "ruff check" in hook_text
-    assert "pytest" in hook_text
-    assert hook_text.index("ruff check") < hook_text.index("pytest")
+    local_ci_text = (REPO_ROOT / "scripts" / "ci-local.sh").read_text(encoding="utf-8")
+    assert "scripts/ci-local.sh" in hook_text
+    assert "ruff check" in local_ci_text
+    assert "pytest" in local_ci_text
+    assert local_ci_text.index("ruff check") < local_ci_text.index("pytest")
     assert schedule_by_ecosystem["pip"] == "weekly"
     assert schedule_by_ecosystem["github-actions"] == "weekly"

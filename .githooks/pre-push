@@ -1,12 +1,34 @@
 #!/bin/sh
-# Lint and test before every push. Enable once per clone: git config core.hooksPath .githooks
-set -e
+# Runs the local CI (scripts/ci-local.sh, which runs ruff check, pyright and
+# pytest) before a push, once per tree. Turn it on once per clone:
+#   git config core.hooksPath .githooks
+# Only the checked out commit can be pushed, because that is the one the
+# local CI tests. Deleting a remote branch is always let through.
+set -eu
 
-if [ -x .venv/Scripts/python.exe ]; then
-  python=.venv/Scripts/python.exe
-else
-  python=.venv/bin/python
+repo_folder="$(git rev-parse --show-toplevel)"
+head_commit="$(git rev-parse HEAD)"
+pushes_a_commit=false
+while read -r local_ref local_commit remote_ref remote_commit; do
+  case "$local_commit" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  if [ "$local_commit" != "$head_commit" ]; then
+    echo "pre-push: $local_ref is not the checked out commit. Check it out first, so the local CI tests what is pushed."
+    exit 1
+  fi
+  pushes_a_commit=true
+done
+[ "$pushes_a_commit" = true ] || exit 0
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: commit or remove your edits and new files first, so the local CI checks what is pushed."
+  exit 1
 fi
-
-"$python" -m ruff check .
-"$python" -m pytest -q
+pushed_tree="$(git rev-parse 'HEAD^{tree}')"
+stamp="$repo_folder/build/ci-local.passed"
+if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$pushed_tree" ]; then
+  exit 0
+fi
+exec sh "$repo_folder/scripts/ci-local.sh" < /dev/null

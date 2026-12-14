@@ -418,6 +418,8 @@ command that calls a model also takes `--model anthropic`; see [The live model](
 
 Every check CI runs (lint, format, types, the tests with their floor, the dependency audit) runs
 on your own machine with one command, `scripts/check.sh`, once `.venv` is set up.
+`scripts/ci-local.sh` does the same from a fresh `.venv` and runs before every push from the
+pre-push hook; GitHub runs the checks once a week, on Monday, as a second opinion.
 
 To try it, follow the setup in [CONTRIBUTING.md](CONTRIBUTING.md). The thread commands, run from
 the repository root (`agentops eval` and `agentops dataset` are described in
