@@ -21,7 +21,6 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Annotated, Any, NoReturn, get_args
 
-import flywheel.spend as spend
 import typer
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -30,6 +29,7 @@ from langgraph.store.sqlite import SqliteStore
 from langgraph.types import Command, StateSnapshot
 from pydantic import ValidationError
 
+import flywheel.spend as spend
 from agentops import __version__, budget
 from agentops.actions.audit import AuditLog
 from agentops.actions.registry import default_registry

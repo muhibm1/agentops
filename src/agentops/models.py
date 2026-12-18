@@ -13,10 +13,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol, get_args
 
-import flywheel.spend as spend
 from langchain_core.language_models import BaseChatModel
 from pydantic import SecretStr
 
+import flywheel.spend as spend
 from agentops import budget
 from agentops.fakes import scripted_baseline_model_for, scripted_model_for
 from agentops.sources.scenario import Scenario

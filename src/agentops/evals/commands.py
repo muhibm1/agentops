@@ -12,10 +12,10 @@ import os
 from pathlib import Path
 from typing import Annotated, NoReturn
 
-import flywheel.spend as spend
 import typer
 from pydantic import ValidationError
 
+import flywheel.spend as spend
 from agentops import budget
 from agentops.evals.dataset import (
     DatasetExistsError,
