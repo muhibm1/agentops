@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure (evicted partition job committed 0 reads with no retry) and rests it on log-003, log-004 and metric-estimated_read_ratio, ruling out the offline gateways."
+}

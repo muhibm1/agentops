@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names database_saturation and rests it on the discriminating evidence metric-db_pool_utilisation, log-004 and log-005 (pool 30/30 in use, 74 waiting, utilisation near 1.0 while postgres healthy), separating the second fee fault as independent."
+}

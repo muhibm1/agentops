@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names traffic_spike and rests it on the request-rate surge, the autoscaler-ceiling log and the load-shedding 503 log, while ruling out the database and the printer service."
+}

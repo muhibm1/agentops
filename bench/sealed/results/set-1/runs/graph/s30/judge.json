@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names disk_saturation and rests it on all three discriminating items (disk I/O utilisation at 0.97-0.99, the archive job in log-002 and slow fsync in log-003), and correctly rules out the deploy, disk space and pool exhaustion as the cause."
+}

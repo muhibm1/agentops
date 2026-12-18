@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-48870, log-002 and metric-placed_a1_share, the discriminating evidence, while ruling out the dependency."
+}

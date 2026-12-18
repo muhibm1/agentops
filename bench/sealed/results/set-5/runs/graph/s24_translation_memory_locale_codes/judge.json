@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names schema_drift (TMX 3.0 underscore locales unrecognised and stored as 'und') and rests it on log-001 and log-003 plus the near-total 'und' language share that metric-unknown_language_ratio measures, though that metric id itself is not cited; it also rules out the deploy, volume and vendor-health alternatives."
+}

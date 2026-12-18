@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression pinned to deploy-882 and rests it on log-003 showing InvalidValueDate starting right after the v7.0.0 rollout, with other causes ruled out."
+}

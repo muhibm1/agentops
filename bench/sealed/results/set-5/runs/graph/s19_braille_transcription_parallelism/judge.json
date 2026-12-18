@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names config_change as the cause and grounds it in log-003, log-004 and the throughput metric, linking the parallelism drop from 12 to 1 to the throughput collapse and ruling out the deploy and embossing job."
+}

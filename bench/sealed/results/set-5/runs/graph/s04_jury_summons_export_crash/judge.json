@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure and rests it on the discriminating evidence: the job crash and rollback (log-001, log-004) and rows_written stuck at 0, while ruling out upstream data and the later deploy."
+}

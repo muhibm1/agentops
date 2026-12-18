@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour and rests it on log-001, log-002 and metric-pairing_compute_s, all the discriminating evidence, with a supporting verification after pausing the job."
+}

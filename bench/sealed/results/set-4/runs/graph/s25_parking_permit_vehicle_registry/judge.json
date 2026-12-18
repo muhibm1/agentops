@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on the registry dependency degradation, the lookup timeout log, and the vehicle lookup p99 hitting the 15 s timeout, which are the discriminating evidence."
+}

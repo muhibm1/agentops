@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names schema_drift and rests it on the schema v5 field rename logs and the rejected-rows metric showing every row rejected, while ruling out the deploy and upstream volume."
+}

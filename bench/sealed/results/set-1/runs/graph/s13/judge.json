@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names upstream_volume_drop and rests it on the discriminating evidence: the paused store uploads (log-003/log-005) and input_files flat at 41 ruling out a late partition."
+}

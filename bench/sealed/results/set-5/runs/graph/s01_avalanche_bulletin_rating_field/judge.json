@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-40812, log-003 and the level-1 ratio metric jump, the discriminating evidence, while ruling out the sensor outage."
+}

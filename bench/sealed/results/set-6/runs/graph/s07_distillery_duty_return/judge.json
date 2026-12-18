@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-3100, the log showing the percent-unit LPA miscalculation, and the mean LPA per cask jump right after the deploy, which is the discriminating evidence."
+}

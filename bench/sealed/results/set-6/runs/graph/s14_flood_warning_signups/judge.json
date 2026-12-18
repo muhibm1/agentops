@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names traffic_spike and rests it on the discriminating evidence (log-003, log-004, metric-requests_per_min): request rate surging to ~11200/min after the flood warning, saturating web CPU at autoscale max, while ruling out the deploy and database."
+}

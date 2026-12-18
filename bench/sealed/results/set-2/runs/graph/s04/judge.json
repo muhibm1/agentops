@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-2291's change to override reason codes, the OverrideDenied log after the rollout and the override reject rate jump, with profiled pulls and the database ruled out."
+}

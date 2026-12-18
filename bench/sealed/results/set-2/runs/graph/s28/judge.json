@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure and rests it on the preempted worker log and rows_written staying at zero, while showing the source data and dependencies are healthy."
+}

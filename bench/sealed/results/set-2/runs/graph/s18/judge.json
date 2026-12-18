@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names cache_eviction (failover to an empty Redis replica) and rests it on log-002, metric-cache_hit_ratio and metric-db_pool_utilisation, correctly treating DB pool saturation as downstream of the cache loss."
+}

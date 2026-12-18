@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour (the unlimited reprocess job on the shared pool) and rests it on log-002, metric-node_cpu_ratio and metric-control_loop_latency_ms, ruling out the earlier deploy and the sensor gateway."
+}

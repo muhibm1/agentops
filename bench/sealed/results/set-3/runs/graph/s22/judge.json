@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names the dependency timeout cause and rests it on dep-lesion-classifier, log-004 and the triage queue age metric, the discriminating evidence."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names memory_pressure and rests it on the discriminating heap-after-GC ratio and log-004 (old gen 97-98% full after collection with multi-second full GC pauses), ruling out the deploy and DB pool; log-001 is not cited but the core discriminating evidence is."
+}

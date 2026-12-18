@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names memory_pressure and rests it on log-003, the heap-after-GC climb and the dispatch delay rising in step, which is the discriminating evidence."
+}

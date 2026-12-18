@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names the noisy neighbour cause and rests it on log-002, the DB disk iowait ratio and checkout p99 metrics, the discriminating evidence, treating pool saturation as a consequence."
+}

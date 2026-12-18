@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on the exhausted pool (metric-db_pool_utilisation at 1.0 with waiting requests) and log-002, which discriminate it from other causes, though log-003 is not cited."
+}

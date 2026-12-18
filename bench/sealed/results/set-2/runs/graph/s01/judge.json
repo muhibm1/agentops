@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on the met-forecast dependency degradation, the timeout log and the frame-drop metric moving in lockstep, while ruling out the deploy and postgres."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout on the roaming hub and rests it on dep-roaming-hub, log-003 and metric-session_start_failure_rate, using the healthy payment gateway to separate it from other causes."
+}

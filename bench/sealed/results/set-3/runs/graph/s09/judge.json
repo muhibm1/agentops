@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation as pool exhaustion and rests it on metric-db_pool_utilisation, log-003 and log-004, ruling out the old copy-change deploy and a slow Postgres."
+}

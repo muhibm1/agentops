@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names disk_saturation and rests it on the discriminating evidence: disk at 99% (metric-disk_used_ratio), the vacuum job's temp files (log-001) and the rollup failing with No space left on device (log-003), treating the missing partition as a downstream consequence."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression (deploy-60213 double-escaping feed titles) and rests it on deploy-60213, log-003 and metric-feed_validation_failures_per_min, ruling out the CDN purge backlog."
+}

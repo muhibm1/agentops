@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation (application connection pool exhaustion) and rests it on the pool utilisation metric reaching 1.0 and the pool-exhausted/connection-timeout logs (log-003, log-004), while ruling out the deploy."
+}

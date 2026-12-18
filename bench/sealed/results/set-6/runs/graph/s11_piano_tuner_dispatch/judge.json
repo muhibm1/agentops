@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on dep-geocoder, metric-geocoder_p99_ms and log-004 (geocoder timeouts), while ruling out the deploy and database."
+}

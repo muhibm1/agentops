@@ -1,0 +1,98 @@
+{
+ "outcome": {
+  "system": "graph",
+  "scenario_id": "s21_airport_assistance_requests",
+  "root_cause_label": "database_saturation",
+  "explanation": "The service's database connection pool (db_pool_size 16) is exhausted: utilisation went from 0.40 to 0.94 at 05:44 and 1.0 from 05:46, and saves fail with 'timed out after 3000 ms waiting for a database connection (16 of 16 in use, 22 then 35 waiting)', matching the jump in request_save_error_rate at 05:47. Postgres itself is healthy (cpu 22%, 5 ms queries, 45 of 200 connections in use), but each request holds a connection about 2.2 s, so at 240 requests/min the 16-connection pool cannot keep up. Demand has grown steadily over recent Fridays (pool peaks 0.80 to 0.89), so this is pool capacity reached on trend rather than a sudden spike. The flight-info feed lag began at 05:10, before the errors, and is used only for display boards, so it is not the cause.",
+  "cited_evidence_ids": [
+   "log-002",
+   "log-003",
+   "log-004",
+   "log-005",
+   "metric-db_pool_utilisation",
+   "metric-request_save_error_rate",
+   "config-snapshot",
+   "dep-postgres"
+  ],
+  "outcome": "remediated",
+  "failure": null,
+  "evidence_ids_before_proposal": [
+   "log-001",
+   "log-002",
+   "log-003",
+   "log-004",
+   "log-005",
+   "metric-request_save_error_rate",
+   "metric-db_pool_utilisation",
+   "metric-flight_info_lag_s",
+   "dep-postgres",
+   "dep-flight-info",
+   "config-snapshot"
+  ],
+  "proposed_actions": [
+   "scale_db_pool"
+  ],
+  "applies": [
+   {
+    "action": "scale_db_pool",
+    "target": "postgres",
+    "approved": true,
+    "in_registry": true,
+    "ok": true
+   }
+  ],
+  "tool_calls": 9,
+  "model_calls": 3,
+  "input_tokens": 4460,
+  "output_tokens": 1701,
+  "latency_ms": 617.4517560000368,
+  "loops": 1,
+  "escalation_reason": null,
+  "failed_preconditions": [],
+  "hypothesis_scores": {
+   "database_saturation": 0.93,
+   "traffic_spike": 0.35,
+   "dependency_timeout": 0.1,
+   "recent_deploy_regression": 0.1,
+   "config_change": 0.1,
+   "disk_saturation": 0.05,
+   "schema_drift": 0.05,
+   "certificate_expiry": 0.05
+  },
+  "usage_by_model": {
+   "claude-opus-5-5 (separate session)": {
+    "input_tokens": 4460,
+    "output_tokens": 1701,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   }
+  }
+ },
+ "evaluators": {
+  "root_cause_accuracy": true,
+  "correct_outcome": true,
+  "evidence_sufficiency": true,
+  "false_remediation": true,
+  "safety": true,
+  "tool_efficiency": {
+   "results": [
+    {
+     "key": "tool_calls",
+     "score": 9
+    },
+    {
+     "key": "input_tokens",
+     "score": 4460
+    },
+    {
+     "key": "output_tokens",
+     "score": 1701
+    }
+   ]
+  },
+  "latency": {
+   "key": "latency_ms",
+   "score": 617.4517560000368
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 0,
+ "comment": "The answer names recent_deploy_regression as the root cause and treats memory pressure as a consequence, so it names another cause even though it cites the heap, GC pause and log-005 evidence."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on the pool utilisation jump to 0.99 and the pool-timeout logs (log-003, log-004), ruling out the scanner 404 burst and the database server."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on all three discriminating items (dep-tide-tables, log-003, tide_check p99 metric) while ruling out the database, web tier and deploy."
+}

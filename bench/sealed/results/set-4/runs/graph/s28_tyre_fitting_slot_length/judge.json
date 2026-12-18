@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-31020, log-002 and metric-no_slot_rate, the discriminating evidence, with timing tying the no-slot jump to the deploy."
+}

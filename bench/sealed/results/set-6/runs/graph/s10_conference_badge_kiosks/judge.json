@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on log-003, log-005 and metric-db_server_connections_ratio (server at 199/200 max_connections, 'too many clients'), ruling out the deploy and load."
+}

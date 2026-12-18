@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and rests it on deploy-905, log-002 and metric-undocketed_filings, tying the large-exhibit failures to the new uploader's part-size limit."
+}

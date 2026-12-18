@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-3302, log-002 and metric-entry_reject_rate, tying the reject-rate jump and the one-hour slot shift to the deploy's cached-offset conversion."
+}

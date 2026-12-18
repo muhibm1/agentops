@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names database_saturation (connection pool exhaustion) and rests it on the pool utilisation metric climbing to 1.0 alongside the log-004/log-005 pool-wait timeouts, while ruling out the deploy, SSO and traffic alternatives."
+}

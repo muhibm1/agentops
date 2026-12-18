@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation (connection pool exhaustion) and rests it on metric-db_pool_utilisation, log-004 and metric-roster_load_p99_ms, separating it from the older hotel-booking slowness."
+}

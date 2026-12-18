@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure (the aggregate job's deadlock, rollback and exit with zero rows written) and cites the discriminating evidence log-001, log-003 and metric-rows_written, ruling out database capacity and donor-crm."
+}

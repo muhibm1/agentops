@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation (connection pool exhaustion) and rests it on the discriminating evidence metric-db_pool_utilisation, log-003 and log-004, with the healthy-Postgres detail correctly separating pool saturation from database-server failure."
+}

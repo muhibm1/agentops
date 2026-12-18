@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-58120, log-003 and metric-plan_line_reject_rate, the full discriminating evidence, while ruling out the alternatives."
+}

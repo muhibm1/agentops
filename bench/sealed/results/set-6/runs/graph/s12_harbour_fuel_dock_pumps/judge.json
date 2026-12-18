@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names dependency_timeout (card-acquirer authorisations timing out at 15 s) as the root cause and cites all three discriminating items, dep-card-acquirer, log-004 and metric-acquirer_p99_ms; it presents the noisy-neighbour finding as a separate second fault, not as the cause."
+}

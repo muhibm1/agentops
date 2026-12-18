@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour (the unlimited resize job on the shared node pool) and rests it on the job log, the CPU throttling ratio and the checkout timeout rate, both of which recovered when the job was paused."
+}

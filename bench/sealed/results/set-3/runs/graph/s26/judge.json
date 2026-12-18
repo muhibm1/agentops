@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout in the sleep-scoring service and rests it on dep-sleep-scoring and log-004 (two of the three discriminating items), though it does not cite metric-sync_p99_ms."
+}

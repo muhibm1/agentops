@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour and rests it on the discriminating evidence (log-003, log-004, metric-wire_publish_lag_s), tying lag onset to the transcode job's CPU contention and ruling out the release by timing."
+}

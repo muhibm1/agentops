@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 0,
+ "comment": "The answer names noisy_neighbour as the root cause rather than disk_saturation, treating the disk I/O saturation as a symptom of a co-located batch job, so it names another cause despite citing the right evidence."
+}

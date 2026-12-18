@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names memory_pressure and rests it on log-003 (full GC pauses with heap 93-96% after collection), metric-heap_utilisation and metric-matchmaking_queue_s rising together, while ruling out the recent map-rotation deploy and the database."
+}

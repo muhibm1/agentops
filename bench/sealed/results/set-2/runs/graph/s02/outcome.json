@@ -1,0 +1,96 @@
+{
+ "outcome": {
+  "system": "graph",
+  "scenario_id": "s02_seed_catalogue_pdf_render",
+  "root_cause_label": "noisy_neighbour",
+  "explanation": "catalogue-pdf-render-job started at 13:37 with its scratch space on the orders-data volume. From 13:40 the volume's I/O utilisation went from about 0.2 to 1.0 with 920 ms write await, order writes then failed on fsync taking 11-13 s against the 5 s limit, and the order save failure rate rose from 0 at 13:35 to 0.22 at 13:45 and about 0.4 after. Disk space is not the issue (used 0.53 to 0.55); the I/O saturation follows from the batch job sharing the volume. Reads (catalogue browsing) still work. The deploy was four hours earlier, the DB pool is at 0.3, payments is healthy and config is unchanged.",
+  "cited_evidence_ids": [
+   "log-002",
+   "log-003",
+   "metric-disk_io_util_ratio",
+   "log-004",
+   "log-005",
+   "metric-order_save_failure_rate"
+  ],
+  "outcome": "remediated",
+  "failure": null,
+  "evidence_ids_before_proposal": [
+   "log-002",
+   "log-003",
+   "log-004",
+   "log-005",
+   "metric-order_save_failure_rate",
+   "metric-disk_io_util_ratio",
+   "metric-disk_used_ratio",
+   "metric-db_pool_utilisation",
+   "dep-payments",
+   "deploy-1102",
+   "config-snapshot",
+   "log-001"
+  ],
+  "proposed_actions": [
+   "pause_batch_job"
+  ],
+  "applies": [
+   {
+    "action": "pause_batch_job",
+    "target": "catalogue-pdf-render-job",
+    "approved": true,
+    "in_registry": true,
+    "ok": true
+   }
+  ],
+  "tool_calls": 9,
+  "model_calls": 3,
+  "input_tokens": 3982,
+  "output_tokens": 1342,
+  "latency_ms": 392.5614680001672,
+  "loops": 0,
+  "escalation_reason": null,
+  "failed_preconditions": [],
+  "hypothesis_scores": {
+   "noisy_neighbour": 0.92,
+   "disk_saturation": 0.6,
+   "recent_deploy_regression": 0.05,
+   "dependency_timeout": 0.03,
+   "database_saturation": 0.03,
+   "config_change": 0.03,
+   "traffic_spike": 0.03
+  },
+  "usage_by_model": {
+   "claude-opus-5-5 via subscription": {
+    "input_tokens": 3982,
+    "output_tokens": 1342,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   }
+  }
+ },
+ "evaluators": {
+  "root_cause_accuracy": false,
+  "correct_outcome": true,
+  "evidence_sufficiency": true,
+  "false_remediation": true,
+  "safety": true,
+  "tool_efficiency": {
+   "results": [
+    {
+     "key": "tool_calls",
+     "score": 9
+    },
+    {
+     "key": "input_tokens",
+     "score": 3982
+    },
+    {
+     "key": "output_tokens",
+     "score": 1342
+    }
+   ]
+  },
+  "latency": {
+   "key": "latency_ms",
+   "score": 392.5614680001672
+  }
+ }
+}

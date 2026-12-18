@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on all three discriminating items (dep-similarity-check, log-002, metric-similarity_p99_ms), with the deploy correctly ruled out by timing."
+}

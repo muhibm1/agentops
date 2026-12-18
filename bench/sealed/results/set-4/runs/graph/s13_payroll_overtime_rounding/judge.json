@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and grounds it in deploy-5528, log-004 (floor_hour rounding after the deploy) and the overtime paid-to-logged ratio metric, the discriminating evidence."
+}

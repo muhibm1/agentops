@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on log-003, the image-match p99 latency metric and dep-image-match (shallow probe hiding the slowdown), the discriminating evidence."
+}

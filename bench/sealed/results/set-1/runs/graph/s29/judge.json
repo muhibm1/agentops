@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on all three discriminating items (dep-fx-rates returning 503, log-002 conversion failures, metric-fx_error_rate jumping to 1.0), and correctly rules out the later deploy by timing."
+}

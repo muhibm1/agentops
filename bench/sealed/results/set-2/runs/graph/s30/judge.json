@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names certificate_expiry and rests it on the certificate_expired handshake log and the archive request failure rate jumping to 1.0 at the expiry time, while ruling out the deploy and an archive outage."
+}

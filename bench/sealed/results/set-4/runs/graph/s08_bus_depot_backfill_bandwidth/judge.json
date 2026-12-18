@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour and rests it on log-003, log-004 and metric-charge_command_timeout_rate, tying the backfill job's NIC saturation to the charge command timeouts."
+}

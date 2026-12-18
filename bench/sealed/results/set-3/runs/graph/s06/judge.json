@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-31907, log-003 (TypeError in slot_length for species missing from the new table) and metric-booking_failure_rate jumping right after the deploy, ruling out the sms dependency and the DB pool."
+}
