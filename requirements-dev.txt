@@ -1,5 +1,5 @@
 # Development and CI tools. Exact pins only, each with its licence.
-pytest==9.1.1  # MIT
+pytest==9.2.0  # MIT
 ruff==0.16.9  # MIT
 pyright==1.1.414  # MIT
 pip-audit==2.10.1  # Apache-2.0
