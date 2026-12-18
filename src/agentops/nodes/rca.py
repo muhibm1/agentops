@@ -132,6 +132,7 @@ def rca(
 
     check_citations(result, state["evidence"])
     check_consistent_with_triage(result, state)
+    result = name_the_failed_job(result, state["evidence"])
     if result.remediation is not None:
         audit.append(
             state["incident_id"],
@@ -145,6 +146,53 @@ def rca(
             result, state["unreachable_sources"], registry, causes_acted_on(state["evidence"])
         ),
     }
+
+
+def name_the_failed_job(result: RcaOutput, evidence: Sequence[Evidence]) -> RcaOutput:
+    """Relabel a dependency fault that is over as the job failure it left behind.
+
+    `dependency_timeout` means a dependency that is slow or failing now. When every dependency
+    read back healthy, no dependency fault was acted on earlier in the run, and the proposed fix
+    is a rerun of a job, the dependency has recovered and the fault left to fix is the job that
+    failed while it was down: `ingestion_job_failure`. The two hypotheses swap scores, so the
+    label stays the highest-scored name. Decided here in code, so the prompt is unchanged.
+    """
+    if result.root_cause is None or result.remediation is None:
+        return result
+    if result.root_cause.label != "dependency_timeout":
+        return result
+    if result.remediation.action != "rerun_partition":
+        return result
+    statuses = [item.payload.get("status") for item in evidence if item.kind == "dependency"]
+    if not statuses or any(status != "healthy" for status in statuses):
+        return result
+    if "dependency_timeout" in causes_acted_on(evidence):
+        return result
+    top = max(item.score for item in result.hypotheses)
+    job = next((h for h in result.hypotheses if h.name == "ingestion_job_failure"), None)
+    demoted = min(job.score if job is not None else 0.6, 0.6)
+    hypotheses = [
+        item.model_copy(update={"score": demoted})
+        if item.name == "dependency_timeout"
+        else item.model_copy(update={"score": top})
+        if item.name == "ingestion_job_failure"
+        else item
+        for item in result.hypotheses
+    ]
+    if job is None:
+        hypotheses.append(
+            Hypothesis(
+                name="ingestion_job_failure",
+                score=top,
+                supporting_evidence=list(result.root_cause.evidence_ids),
+            )
+        )
+    return result.model_copy(
+        update={
+            "hypotheses": hypotheses,
+            "root_cause": result.root_cause.model_copy(update={"label": "ingestion_job_failure"}),
+        }
+    )
 
 
 def outcome_fields(
