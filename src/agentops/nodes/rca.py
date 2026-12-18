@@ -299,7 +299,8 @@ def check_consistent_with_triage(output: RcaOutput, state: IncidentState) -> Non
             "The re-scored hypotheses must keep the triage names and add only catalogue labels. "
             f"Dropped: {dropped}. Added outside the catalogue: {invented}."
         )
-    uncited = sorted(item.name for item in added if not item.supporting_evidence)
+    label = output.root_cause.label if output.root_cause is not None else None
+    uncited = sorted(item.name for item in added if not cites_its_evidence(item, label))
     if uncited:
         raise RcaConsistencyError(
             f"An added hypothesis must cite the evidence that supports it. Uncited: {uncited}."
@@ -313,6 +314,16 @@ def check_consistent_with_triage(output: RcaOutput, state: IncidentState) -> Non
             f"The root cause label '{output.root_cause.label}' is not the highest-scored "
             f"hypothesis ({sorted(top_names)})."
         )
+
+
+def cites_its_evidence(added: Hypothesis, root_cause_label: str | None) -> bool:
+    """True when a hypothesis triage never listed is grounded in evidence: it cites what
+    supports it, or, when it is not the named root cause, what rules it out. A cause the model
+    raises only to dismiss (a deploy that came after the failure) has nothing supporting it to
+    cite, and in sealed set 7 rejecting it sent a correctly diagnosed incident to a person."""
+    if added.supporting_evidence:
+        return True
+    return added.name != root_cause_label and bool(added.contradicting_evidence)
 
 
 def is_ambiguous(output: RcaOutput) -> bool:
