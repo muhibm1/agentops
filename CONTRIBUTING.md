@@ -34,7 +34,10 @@ six exit 0.
 | Format check | `python -m ruff format --check .` (CI runs this; fix locally with `python -m ruff format .`) |
 | Typecheck | `python -m pyright` |
 | Test | `python -m pytest -q` |
-| Dependency audit | `python -m pip_audit -r requirements.txt` |
+| Dependency audit | `python -m pip_audit -r requirements.txt`, plus one `--ignore-vuln <id>` for each row under Accepted advisories in [docs/ci.md](docs/ci.md) |
+
+`scripts/check.sh` runs the last five in one go, with the accepted advisory ids filled in. It
+expects `.venv/bin/python`; on Windows use `sh scripts/ci-local.sh` from Git Bash instead.
 
 Tests need no API key and make no network call: they use a scripted chat model.
 

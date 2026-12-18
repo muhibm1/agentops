@@ -28,8 +28,8 @@ and `edit --remediation-file` are the other two decisions, and `--operator` reco
 (`operator`, `on-call` or `reviewer`).
 
 `--model scripted` replays answers written into each scenario file and needs no key. For a real
-model, export `ANTHROPIC_API_KEY` in the shell and use `--model anthropic` (add `--dev` for the
-cheaper model); see "The live model" in the [README](../README.md#the-live-model).
+model, export `ANTHROPIC_API_KEY` and a dollar cap, `AGENTOPS_API_CAP`, in the shell and use
+`--model anthropic` (add `--dev` for the cheaper model). Without the cap nothing is sent. See "The live model" in the [README](../README.md#the-live-model).
 
 If a process dies mid-thread, `agentops resume <thread>` continues from the last checkpoint and
 never applies an action twice. `agentops history <thread>` lists the checkpoints, and

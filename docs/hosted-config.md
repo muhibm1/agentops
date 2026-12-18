@@ -21,5 +21,8 @@ To use the key locally or in a cloud session, pass it to the one command that ne
 to the whole shell:
 
 ```
-ANTHROPIC_API_KEY="$AGENTOPS_TEST_ANTHROPIC_API_KEY" agentops eval --model anthropic --dev
+ANTHROPIC_API_KEY="$AGENTOPS_TEST_ANTHROPIC_API_KEY" AGENTOPS_API_CAP=2 agentops eval --model anthropic --dev
 ```
+
+`AGENTOPS_API_CAP` is the dollar cap from the README's live-model section. Without it nothing
+is sent.
