@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Although the root_cause field says undetermined, the explanation names ingestion_job_failure and rests it on log-001 (input existed), log-004 and metric-rows_written (export failed with 0 rows), ruling out late upstream partition and the deploy."
+}

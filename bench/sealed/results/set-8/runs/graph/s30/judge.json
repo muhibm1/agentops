@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names late_upstream_partition and cites all the discriminating evidence (log-003, log-004, metric-rows_written), explaining the empty partition, the late arrival and the 0 rows written."
+}

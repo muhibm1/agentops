@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure and cites the discriminating evidence log-004, log-005 and metric-rows_written, with an explanation consistent with a failed export run writing zero rows."
+}

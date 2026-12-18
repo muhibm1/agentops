@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names certificate_expiry and rests it on all three discriminating items (log-004 TLS handshake failures, cert days-to-expiry reaching 0, scan failure ratio jumping to 1.0)."
+}

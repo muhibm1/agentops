@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on all three discriminating items: deploy-41200, log-003 and the weekly hire failure ratio metric jumping right after the deploy."
+}

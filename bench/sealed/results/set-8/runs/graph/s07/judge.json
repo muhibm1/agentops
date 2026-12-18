@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names ingestion_job_failure and rests it on the discriminating evidence (log-004, metric-rows_written showing 0 rows, dep-registry-internal maintenance outage), ruling out the later deploy."
+}

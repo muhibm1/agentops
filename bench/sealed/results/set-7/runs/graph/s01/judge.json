@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names late_upstream_partition and rests it on the discriminating evidence (log-003, log-005, metric-rows_written): the upload landed at 06:55 after the 05:00 rollup ran with no wait and wrote 0 rows, while ruling out the later dashboard deploy."
+}

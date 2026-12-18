@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on the discriminating evidence: the gatekeeper-lock-cloud vendor slowdown, lock API p99 exceeding the 10000 ms timeout, and the timeout log, while ruling out the deploy and database."
+}

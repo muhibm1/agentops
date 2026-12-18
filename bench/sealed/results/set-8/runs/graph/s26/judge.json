@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and cites all discriminating evidence (deploy-3900, log-003, metric-signin_error_ratio), tying the deploy to the sign-in failures and export crash."
+}

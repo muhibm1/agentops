@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on the discriminating evidence dep-postcode-geocoder, log-003 and metric-geocoder_p99_ms, with the geocoder p99 approaching the 8000 ms timeout explaining the routing failures."
+}

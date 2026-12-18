@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-82000, the log-003 tenth-frame rejection, and the game_save_error_ratio jump timed after the deploy, which are the discriminating evidence."
+}
