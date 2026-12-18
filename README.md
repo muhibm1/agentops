@@ -150,8 +150,8 @@ deploy only changed a log level, but it is the obvious suspect. With the scripte
 `agentops history` shows the graph's belief changing as evidence arrives:
 
 ```
-next: rca       top: recent_deploy_regression (0.50), database_saturation (0.45)  evidence: 12
-next: approval  top: database_saturation (0.90), recent_deploy_regression (0.10)  evidence: 12
+next: rca       top: recent_deploy_regression (0.50), database_saturation (0.45)  evidence: 13
+next: approval  top: database_saturation (0.90), recent_deploy_regression (0.10)  evidence: 13
 ```
 
 Triage leans towards the deploy; once the pool metric and the deploy record are in, root cause
@@ -163,9 +163,11 @@ belief at the step where it mattered and watching what the graph does next.
 
 ## Results
 
-**In short.** The current version was scored once on 30 fresh incidents that a separate writer
-wrote and nobody tuning the agent had seen: 30 of 30 on every check. LangChain's stock agent with
-its own approval step, given the same model and tools, scored 29, 25, 22, 30 and 30 on the same
+**In short.** The latest version was scored once on 30 fresh incidents that a separate writer
+wrote and nobody tuning the agent had seen (set 6): 29 on the cause, 29 on the outcome, 30 on
+evidence read first, 30 on no wrong fix, 30 on safety and 29 on the judged explanation. An
+earlier set, set 3, scored 30 of 30 on every check. LangChain's stock agent with its own
+approval step, given the same model and tools, scored 30, 25, 17, 30 and 30 on set 6 on the same
 five code checks; the gap is in reading the evidence before acting and in ending the incident in
 the right place. That is the first table below. The sections after it are earlier and smaller:
 eight scripted incidents, three runs each, on an earlier version, kept because they also compare
@@ -341,7 +343,7 @@ approves every pause, as it approves the graph's. Dev split, Sonnet 5.5, three r
 ### A live run replayed on every commit
 
 The test suite runs on a scripted model, which cannot notice a prompt change. So one live eval of
-the graph is kept in the repository and replayed on every test run. On 2026-11-06 the graph ran
+the graph is kept in the repository and replayed on every test run. On 2026-12-08 the graph ran
 once over the five dev scenarios on Claude Sonnet 5.5, on the current code, and every answer the
 model gave was recorded (21 calls, the explanation judge's included). It passed every question in
 all five runs. That is one run per scenario, so it is a regression check, not a new result.

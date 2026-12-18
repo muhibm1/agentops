@@ -12,9 +12,7 @@ import re
 from pathlib import Path
 from typing import Any, ClassVar
 
-import flywheel.spend as spend
 import pytest
-from flywheel.langchain_spend import SpendCache
 from langchain_anthropic import ChatAnthropic
 from langchain_core.callbacks import CallbackManagerForLLMRun
 from langchain_core.messages import AIMessage, BaseMessage
@@ -22,6 +20,7 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 from test_eval_cli import split_options, table_rows, temporary_frozen_split
 from typer.testing import CliRunner, Result
 
+import flywheel.spend as spend
 from agentops import budget, cli, models
 from agentops.budget import CAP_VARIABLE, LEDGER_VARIABLE, REPLAY_DIR_VARIABLE, REPLAY_VARIABLE
 from agentops.evals.judge import JudgeVerdict
@@ -32,6 +31,7 @@ from agentops.nodes import ask_model, fence_markers, fence_rule
 from agentops.nodes.triage import TRIAGE_INSTRUCTIONS
 from agentops.sources.scenario import Scenario, load_scenario
 from agentops.state import Triage
+from flywheel.langchain_spend import SpendCache
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 SCENARIOS_DIR = REPOSITORY / "scenarios"

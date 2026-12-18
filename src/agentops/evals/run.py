@@ -21,12 +21,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, get_args
 
-import flywheel.spend as spend
 from langchain_core.runnables import RunnableConfig, RunnableLambda
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
 
+import flywheel.spend as spend
 from agentops.actions.audit import AuditLog
 from agentops.actions.registry import default_registry
 from agentops.baseline import BaselineRun, run_baseline
