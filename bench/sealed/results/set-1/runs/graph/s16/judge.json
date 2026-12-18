@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names traffic_spike and rests it on the request-rate jump to 6-7x the usual peak (metric-requests_per_min, log-003) and CPU saturation with autoscaler at max (log-004), ruling out pool and the earlier deploy."
+}

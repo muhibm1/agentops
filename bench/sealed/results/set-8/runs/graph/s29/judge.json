@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on discriminating evidence (metric-db_pool_utilisation and log-003), though it does not cite log-006."
+}

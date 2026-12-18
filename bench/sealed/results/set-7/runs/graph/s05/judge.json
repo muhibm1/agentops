@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and rests it on deploy-3700, log-002 and metric-stall_map_error_rate, the discriminating evidence, while treating the CPU contention as a separate second fault."
+}

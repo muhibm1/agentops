@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout (the postcode-lookup outage) and rests it on dep-postcode-lookup, log-002 and metric-postcode_lookup_failure_rate, while ruling out the later deploy by timing."
+}

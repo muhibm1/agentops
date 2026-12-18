@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour and rests it on the discriminating evidence: the backup job saturating the shared NAT (log-001, log-002) and NAT egress utilisation at 0.98, contrasted with healthy providers and fast internal calls."
+}

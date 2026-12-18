@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 0,
+ "comment": "The answer names the correct cause (ingestion_job_failure) but cites only one of the three discriminating items (metric-rows_written), omits log-003 and log-004 entirely while claiming no log names the export target, and rests mainly on the config snapshot and warehouse dependency timing, which do not discriminate."
+}

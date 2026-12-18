@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on pool utilisation hitting 1.0 (metric-db_pool_utilisation, log-002) and on request volume rising only about 6%, which rules out a traffic spike, though it does not formally cite metric-requests_per_min."
+}

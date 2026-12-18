@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and rests it on deploy-6000, log-003 showing the per-half-hour floor zeroing credits, and the drop in mean_export_credit_pence, which is the discriminating evidence."
+}

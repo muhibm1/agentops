@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names network_partition and rests it on log-002 (link down to hall-b-agg), log-003 (Hall B lookup timeouts) and the Hall B manual-encode rate jump, contrasting with healthy Hall A."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on the pool utilisation metric and the pool-exhausted timeout logs (log-002, log-003), ruling out the feed-lag alternative."
+}

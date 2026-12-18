@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names upstream_volume_drop and rests it on log-001, log-002 and metric-mills_reporting (vendor firmware cut uploads, drop declared complete with only 2 of 9 mills), the discriminating evidence."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names late_upstream_partition and rests it on log-003 (zero-row success), log-004 (vendor files arriving after the run) and metric-rows_written, the discriminating evidence."
+}

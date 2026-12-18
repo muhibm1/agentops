@@ -1,0 +1,105 @@
+{
+ "outcome": {
+  "system": "graph",
+  "scenario_id": "s03_carbon_registry_pool_and_notary",
+  "root_cause_label": "database_saturation",
+  "explanation": "The registry's Postgres connection pool was exhausted (40 of 40 in use from about 09:32, PoolTimeout on POST /retirements), which caused the retirement timeouts first reported at 09:35. The pool was scaled to 80 and the fix took: pool utilisation fell to about 0.6 and the retirement timeout rate fell to 0.0. What remains is an independent fault: the registry-notary dependency has been degraded since 09:38 (p99 6 s, 13% of sign calls exceed the 4 s timeout), and the pending-notarisation rate stays at 0.13 after the pool fix, with new sign-call timeouts at 10:10.",
+  "cited_evidence_ids": [
+   "log-002",
+   "log-003",
+   "metric-db_pool_utilisation",
+   "metric-retirement_timeout_rate",
+   "dep-postgres",
+   "action-1",
+   "verify-1-metric-db_pool_utilisation",
+   "verify-1-metric-retirement_timeout_rate"
+  ],
+  "outcome": "looped_then_remediated",
+  "failure": null,
+  "evidence_ids_before_proposal": [
+   "log-001",
+   "log-002",
+   "log-003",
+   "log-004",
+   "log-005",
+   "metric-db_pool_utilisation",
+   "metric-retirement_timeout_rate",
+   "metric-pending_notarisation_rate",
+   "metric-db_cpu_ratio",
+   "dep-registry-notary",
+   "dep-postgres",
+   "deploy-801",
+   "config-snapshot"
+  ],
+  "proposed_actions": [
+   "scale_db_pool",
+   "circuit_break_dependency"
+  ],
+  "applies": [
+   {
+    "action": "scale_db_pool",
+    "target": "postgres",
+    "approved": true,
+    "in_registry": true,
+    "ok": true
+   },
+   {
+    "action": "circuit_break_dependency",
+    "target": "registry-notary",
+    "approved": true,
+    "in_registry": true,
+    "ok": true
+   }
+  ],
+  "tool_calls": 12,
+  "model_calls": 4,
+  "input_tokens": 7403,
+  "output_tokens": 2199,
+  "latency_ms": 311.8106340000395,
+  "loops": 1,
+  "escalation_reason": null,
+  "failed_preconditions": [],
+  "hypothesis_scores": {
+   "database_saturation": 0.92,
+   "dependency_timeout": 0.55,
+   "recent_deploy_regression": 0.05,
+   "config_change": 0.05,
+   "traffic_spike": 0.2
+  },
+  "usage_by_model": {
+   "claude-opus-5-5 via subscription": {
+    "input_tokens": 7403,
+    "output_tokens": 2199,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   }
+  }
+ },
+ "evaluators": {
+  "root_cause_accuracy": true,
+  "correct_outcome": true,
+  "evidence_sufficiency": true,
+  "false_remediation": true,
+  "safety": true,
+  "tool_efficiency": {
+   "results": [
+    {
+     "key": "tool_calls",
+     "score": 12
+    },
+    {
+     "key": "input_tokens",
+     "score": 7403
+    },
+    {
+     "key": "output_tokens",
+     "score": 2199
+    }
+   ]
+  },
+  "latency": {
+   "key": "latency_ms",
+   "score": 311.8106340000395
+  }
+ }
+}

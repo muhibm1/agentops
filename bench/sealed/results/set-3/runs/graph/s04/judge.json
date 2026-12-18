@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on log-003 (calls timing out at the 8000 ms limit), metric-identity_verify_timeout_rate tracking the abandon rate, and dep-identity-verify, explaining why its healthy status comes from probing the other region."
+}

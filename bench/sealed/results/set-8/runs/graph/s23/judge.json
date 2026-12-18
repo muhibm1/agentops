@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names traffic_spike and rests it on the discriminating evidence log-003, metric-requests_per_min and metric-cpu_ratio, showing requests jumping to 41,000+ per minute with CPU at 100% at the replica ceiling."
+}

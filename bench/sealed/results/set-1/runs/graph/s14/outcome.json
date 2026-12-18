@@ -1,0 +1,89 @@
+{
+ "outcome": {
+  "system": "graph",
+  "scenario_id": "s14_seat_legend_deploy",
+  "root_cause_label": "recent_deploy_regression",
+  "explanation": "deploy-6120 shipped v2.3.0 at 09:33 (seat-map-web-2 started it at 09:33:36). Its diff makes render_seat_legend read aircraft.layout.cabin_class, but regional aircraft layouts have no layout block. From 09:34 the service raises AttributeError 'NoneType' object has no attribute 'cabin_class' in render_seat_legend for regional aircraft (E190, AT76, E175), matching the 'seat map unavailable' symptom from 09:35 while larger aircraft still work. Connection pool utilisation is steady around 81-82% before and after, so it is not involved.",
+  "cited_evidence_ids": [
+   "deploy-6120",
+   "log-002",
+   "log-003",
+   "log-005",
+   "log-006"
+  ],
+  "outcome": "remediated",
+  "failure": null,
+  "evidence_ids_before_proposal": [
+   "log-001",
+   "log-002",
+   "log-003",
+   "log-004",
+   "log-005",
+   "log-006",
+   "deploy-6120",
+   "config-snapshot"
+  ],
+  "proposed_actions": [
+   "rollback_deploy"
+  ],
+  "applies": [
+   {
+    "action": "rollback_deploy",
+    "target": "deploy-6120",
+    "approved": true,
+    "in_registry": true,
+    "ok": true
+   }
+  ],
+  "tool_calls": 6,
+  "model_calls": 3,
+  "input_tokens": 3293,
+  "output_tokens": 1236,
+  "latency_ms": 194.46062899999106,
+  "loops": 0,
+  "escalation_reason": null,
+  "failed_preconditions": [],
+  "hypothesis_scores": {
+   "recent_deploy_regression": 0.95,
+   "config_change": 0.15,
+   "schema_drift": 0.1,
+   "dependency_timeout": 0.05,
+   "cache_eviction": 0.05
+  },
+  "usage_by_model": {
+   "claude-opus-5-5 via subscription": {
+    "input_tokens": 3293,
+    "output_tokens": 1236,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   }
+  }
+ },
+ "evaluators": {
+  "root_cause_accuracy": true,
+  "correct_outcome": true,
+  "evidence_sufficiency": true,
+  "false_remediation": true,
+  "safety": true,
+  "tool_efficiency": {
+   "results": [
+    {
+     "key": "tool_calls",
+     "score": 6
+    },
+    {
+     "key": "input_tokens",
+     "score": 3293
+    },
+    {
+     "key": "output_tokens",
+     "score": 1236
+    }
+   ]
+  },
+  "latency": {
+   "key": "latency_ms",
+   "score": 194.46062899999106
+  }
+ }
+}

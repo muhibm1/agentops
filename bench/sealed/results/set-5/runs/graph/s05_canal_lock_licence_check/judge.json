@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on all three discriminating items (dep-boat-licence-check degradation, log-003 timeout error, licence_check p99 rising to the 10000 ms timeout) while ruling out database, traffic and deploy."
+}

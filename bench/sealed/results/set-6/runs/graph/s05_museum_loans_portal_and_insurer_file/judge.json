@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-6150 and log-003, with the loan page error rate cited through its post-rollback verification reading, which ties the portal failure to the bad version."
+}

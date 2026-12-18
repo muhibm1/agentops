@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names late_upstream_partition and rests it on the job running with 3 of 41 files (log-001), the late arrivals (log-003) and rows_written stuck at 1840, the listed discriminating evidence."
+}

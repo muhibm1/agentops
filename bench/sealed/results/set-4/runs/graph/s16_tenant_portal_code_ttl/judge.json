@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names config_change (OTP TTL cut from 600 s to 6 s) and rests it on log-003, log-004 and the sign-in failure rate jump, which is all of the discriminating evidence."
+}

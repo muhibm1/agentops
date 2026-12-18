@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names database_saturation and rests it on the discriminating evidence (pool utilisation climbing to 1.0, log-003, and flat requests per minute ruling out a traffic surge), though it frames the bottleneck as the connection pool rather than the database server."
+}

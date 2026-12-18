@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names dependency_timeout as the root cause and rests it on all three discriminating items (dep-council-pay-hub, log-003, metric-pay_hub_p99_ms); it also reports a separate noisy-neighbour fault, but that is not offered as the cause of this failure."
+}

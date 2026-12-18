@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression from deploy-9120 and rests it on that deploy, the firmware rejection in log-002 and the app unlock failure-rate jump, the listed discriminating evidence, while ruling out the shadowing deploy-9127."
+}

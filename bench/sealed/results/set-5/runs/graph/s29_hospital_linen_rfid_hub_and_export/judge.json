@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout from the degraded rfid-reader-hub and cites all three discriminating items (dep-rfid-reader-hub, log-005, metric-rfid_hub_p99_ms)."
+}

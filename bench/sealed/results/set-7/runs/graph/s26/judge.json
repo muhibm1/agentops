@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation as the root cause and cites all the discriminating evidence (metric-db_pool_utilisation, log-002, metric-sync_failure_rate), with an explanation consistent with it."
+}

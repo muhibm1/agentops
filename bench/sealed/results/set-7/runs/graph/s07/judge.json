@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names cache_eviction and rests it on log-002 (the FLUSHALL), metric-cache_hit_ratio and metric-db_pool_utilisation, with a causal chain that also rules out the deploy and Postgres capacity."
+}

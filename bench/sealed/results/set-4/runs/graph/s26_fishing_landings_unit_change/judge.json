@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names schema_drift (feed format 4 switched weight unit to tonnes while the ledger assumes kg) and rests it on discriminating evidence log-005, with the 40.2 t recorded as 40.2 kg mechanism, though it does not cite log-001 or the mean landed kg metric."
+}

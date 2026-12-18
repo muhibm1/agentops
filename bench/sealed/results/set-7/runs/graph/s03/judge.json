@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-4200 and log-003 plus the programme_reject_rate metric (via its post-rollback verification reading), which is the discriminating evidence."
+}

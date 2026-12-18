@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names memory_pressure as the root cause and rests it on the discriminating evidence (heap-after-GC ratio climbing to 0.98, log-004 and log-005 OutOfMemoryError in GlyphOutlineCache), with the deploy treated as context rather than the cause."
+}

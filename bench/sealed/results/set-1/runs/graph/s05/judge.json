@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 0,
+ "comment": "Names noisy_neighbour as the root cause instead of recent_deploy_regression, demoting deploy-4108 to a secondary fault and citing neither deploy-4108 nor log-004."
+}

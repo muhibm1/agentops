@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names disk_saturation and rests it on the discriminating evidence log-001, log-003 and metric-disk_used_ratio (volume at 100%, Errno 28 on writes)."
+}

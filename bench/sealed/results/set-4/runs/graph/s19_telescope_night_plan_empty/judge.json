@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names late_upstream_partition and grounds it in the discriminating evidence (log-003/004/005 showing the export ran before the seeing-forecast partition was published, and metric-rows_written at 0), while ruling out the weather-station decoy."
+}

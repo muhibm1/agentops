@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names cache_eviction and rests it on the cache reboot with 0 keys and the hit-ratio collapse (log-003, log-004, metric-cache_hit_ratio), while ruling out the deploy."
+}

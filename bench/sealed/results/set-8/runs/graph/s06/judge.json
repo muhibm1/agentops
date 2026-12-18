@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names cache_eviction and rests it on log-003, metric-cache_hit_ratio and metric-db_pool_utilisation, tying the cache emptying to pool saturation while ruling out Postgres as an independent cause."
+}

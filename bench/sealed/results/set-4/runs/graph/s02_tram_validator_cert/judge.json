@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names certificate_expiry and rests it on all three discriminating items (log-003 x509 failures, the qr_reject_rate jump at 06:00, and the ticket-keys dependency's expired certificate), while ruling out the 05:30 deploy."
+}

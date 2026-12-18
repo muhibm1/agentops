@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation (connection pool exhaustion) and rests it on the pool utilisation metric, the pool-timeout log and the claim error rate, while ruling out the deploy with evidence."
+}

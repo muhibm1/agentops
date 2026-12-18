@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-6001, log-004 and the slot_full_rejections_per_min metric, tying the capacity-source change to the rejection spike."
+}

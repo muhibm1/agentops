@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names config_change as the root cause and supports it with all of the discriminating evidence: log-002 and log-003 for the hold-time change and the expiries it caused, and the expired-per-hour metric, which shows expiries starting only after the config change."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout on the degraded ad-insertion service and rests it on dep-ad-insertion, log-003 and metric-download_failure_rate; the separate backfill fault it also describes does not displace that cause."
+}

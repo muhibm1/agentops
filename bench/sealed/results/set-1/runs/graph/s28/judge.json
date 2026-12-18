@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names memory_pressure and rests it on all three discriminating items (heap utilisation climbing to 0.97 before the deploy, log-003 and log-004 on GC pauses and the OOM), while correctly dismissing the deploy and treating pool exhaustion as downstream."
+}

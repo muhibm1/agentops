@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-2750, the NEO-ALL parser error in log-002 and the failure-rate jump after the deploy, the listed discriminating evidence."
+}

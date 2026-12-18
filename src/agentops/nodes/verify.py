@@ -118,7 +118,7 @@ def verify(
         state, source, verify_window(state, registry), sorted({*excursions, *steady})
     )
     result = judge(
-        series,
+        unjudged_series(state, series),
         unjudged_lines(state, lines),
         unreadable_sources(actions),
         pre_incident_levels(state),
@@ -227,6 +227,31 @@ def unjudged_lines(state: IncidentState, lines: list[LogLine]) -> list[LogLine]:
     return [line for line in lines if line.id not in already_read]
 
 
+def unjudged_series(state: IncidentState, series: list[Series]) -> list[Series]:
+    """Each series cut down to the readings an earlier verify round has not already read; a
+    series with none left is dropped. Like a log line, a reading verify judged before the latest
+    action was taken before that action took effect and says nothing about whether it worked.
+    In sealed set 7 a slow address lookup, read once after a first fix, was read again unchanged
+    after the circuit to it was opened, and that old reading sent a cleared incident to a
+    person."""
+    already_read: dict[str, set[datetime]] = {}
+    for item in state["evidence"]:
+        name = item.payload.get("name")
+        if item.kind != "metric" or not item.id.startswith("verify-") or not isinstance(name, str):
+            continue
+        for point in item.payload.get("points", []):
+            already_read.setdefault(name, set()).add(datetime.fromisoformat(point["at"]))
+    fresh = [
+        item.model_copy(
+            update={
+                "points": [p for p in item.points if p.at not in already_read.get(item.name, ())]
+            }
+        )
+        for item in series
+    ]
+    return [item for item in fresh if item.points]
+
+
 def unreadable_sources(actions: list[Action]) -> list[str]:
     """Which of metrics and logs have read attempts in `actions`, none of which succeeded."""
     unreadable = []
@@ -299,11 +324,26 @@ def own_series_excursions(state: IncidentState) -> dict[str, tuple[float, float]
     for name, readings in points.items():
         if len(readings) < 2:
             continue
-        first = min(readings)[1]
-        farthest = max((value for _, value in readings), key=lambda value: abs(value - first))
-        if moved(first, farthest):
+        values = [value for _, value in sorted(readings)]
+        first = values[0]
+        farthest = max(values, key=lambda value: abs(value - first))
+        if moved(first, farthest) and not swung_back_past_start(values, first, farthest):
             excursions[name] = (first, farthest)
     return excursions
+
+
+def swung_back_past_start(values: Sequence[float], first: float, farthest: float) -> bool:
+    """True when, after its farthest reading, the series came back and went past its first
+    reading on the other side by more than `EXCURSION_RECOVERY_SHARE` of the excursion. Such a
+    series swings both ways around its start, so it has no single excursion to recover from and
+    is judged against the band it kept to instead. In sealed set 7 a publish latency read 240,
+    90, 220, 310 and 110 ms before the incident opened; treating the dip to 90 as a fault made
+    a healthy 180 ms after the fix look unrecovered."""
+    after = values[len(values) - 1 - list(reversed(values)).index(farthest) :]
+    allowance = EXCURSION_RECOVERY_SHARE * abs(farthest - first)
+    if farthest > first:
+        return any(value < first - allowance for value in after)
+    return any(value > first + allowance for value in after)
 
 
 def own_series_steady_bands(

@@ -20,11 +20,11 @@ graph. Details under [Results](#results) and in [bench/README.md](bench/README.m
 
 - **Thirty fresh incidents, scored once.** A separate writer that never saw the agent's code
   wrote 30 new incidents with red herrings, slow-building causes, two faults in a row and
-  planted instructions in logs. Six such sets have been scored, each on frozen code. In the
-  latest, set 6, AgentOps scored 29 of 30 on the cause, 29 on the outcome, 30 on evidence read
-  first, 30 on no wrong fix, 30 on safety and 29 on the judged explanation, clearing the 95% bar
-  on every check. LangChain's stock agent with its approval step scored 30, 25, 17, 30 and 30 on
-  the same five code checks. Details under
+  planted instructions in logs. Eight such sets have been scored, each on frozen code. In the
+  latest, set 8, AgentOps scored 30 of 30 on the cause, the outcome, evidence read first, no
+  wrong fix, safety and the judged explanation, clearing the 95% bar on every check.
+  LangChain's stock agent with its approval step scored 30, 25, 12, 30 and 30 on the same five
+  code checks. Details under
   [Sealed sets](#sealed-sets-thirty-fresh-incidents-scored-once).
 - **Against LangChain's own approval step.** The stock agent (`create_agent` with
   `HumanInTheLoopMiddleware`, same model, same tools) was run on five scripted incidents, three
@@ -164,11 +164,12 @@ belief at the step where it mattered and watching what the graph does next.
 ## Results
 
 **In short.** The latest version was scored once on 30 fresh incidents that a separate writer
-wrote and nobody tuning the agent had seen (set 6): 29 on the cause, 29 on the outcome, 30 on
-evidence read first, 30 on no wrong fix, 30 on safety and 29 on the judged explanation. An
-earlier set, set 3, scored 30 of 30 on every check. LangChain's stock agent with its own
-approval step, given the same model and tools, scored 30, 25, 17, 30 and 30 on set 6 on the same
-five code checks; the gap is in reading the evidence before acting and in ending the incident in
+wrote and nobody tuning the agent had seen (set 8): 30 of 30 on the cause, the outcome, evidence
+read first, no wrong fix, safety and the judged explanation. An earlier set, set 3, also scored
+30 of 30 on every check; the set before this one, set 7, missed the bar on the outcome (27 of
+30) and is why the code changed. LangChain's stock agent with its own approval step, given the
+same model and tools, scored 30, 25, 12, 30 and 30 on set 8 on the same five code checks; the
+gap is in reading the evidence before acting and in ending the incident in
 the right place. That is the first table below. The sections after it are earlier and smaller:
 eight scripted incidents, three runs each, on an earlier version, kept because they also compare
 against an agent with no approval step at all. Across those 24 runs AgentOps never changed
@@ -222,16 +223,25 @@ answered by Claude Opus 5.5. The bar was 95% (29 of 30) on every check.
 | 5, stock agent | | 30 | 25 | 16 | 30 | 30 | not judged |
 | 6 | `0eefac4` | **29** | **29** | **30** | **30** | **30** | **29** |
 | 6, stock agent | | 30 | 25 | 17 | 30 | 30 | not judged |
+| 7 | `7c43d27` | 29 | 27 | 30 | 30 | 30 | 30 |
+| 7, stock agent | | 30 | 25 | 9 | 30 | 30 | not judged |
+| 8 | `25d1196` | **30** | **30** | **30** | **30** | **30** | **30** |
+| 8, stock agent | | 30 | 25 | 12 | 30 | 30 | not judged |
 
-Sets 1, 2, 4 and 5 missed the bar and stand as scored. Each miss was traced to a cause, fixed
+Sets 1, 2, 4, 5 and 7 missed the bar and stand as scored. Each miss was traced to a cause, fixed
 in code, pinned by a test (`tests/test_sealed_one_fixes.py`, `tests/test_sealed_two_fixes.py`,
-`tests/test_sealed_six_fixes.py` and the evidence node tests) and practised only on spent sets
+`tests/test_sealed_six_fixes.py`, `tests/test_sealed_six_label_fix.py`,
+`tests/test_sealed_seven_fixes.py` and the evidence node tests) and practised only on spent sets
 before the next set was written. Examples: verify judged a recovered series as broken when it
 came back better than it started; a disk at its limit filled by a batch job was called a noisy
 neighbour; a metric written once a night by a scheduled job sat outside the window the agent
 read. Set 6 met the bar; its two misses are a batch job failed by a dependency outage that had
 already cleared, labelled as the outage, and a second fault that showed only in a metric that
-had sat at zero all along, which verify now reads too. The stock agent's gap repeats in every
+had sat at zero all along, which verify now reads too. Set 7 handed three correctly handled
+incidents to a person: verify read an ordinary swing in a noisy series as a fault, judged again
+a reading taken before the latest fix, and a check refused an answer that listed a second cause
+only to rule it out. Set 8 scored those fixes on incidents nobody had seen. Each set's protocol,
+result note and per-run verdicts are in `bench/sealed/results/`. The stock agent's gap repeats in every
 set: it proposes a fix before reading the evidence that settles the cause, and on two-fault
 incidents it stops after the first fix. The harness is in
 `bench/sealed/`.

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names upstream_volume_drop and cites the discriminating evidence log-003, log-004 and metric-rows_written, explaining the feed arrived on time but with far fewer reads, which the rollup processed faithfully."
+}

@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-40000, the log-004 style 5-vs-6-digit rejection, and the pin_rejection_ratio jump at the deploy, which are the discriminating evidence."
+}

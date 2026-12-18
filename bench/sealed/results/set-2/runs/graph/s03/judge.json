@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names database_saturation and rests it on pool utilisation at 40 of 40, the PoolTimeout log and the retirement timeout rate, which fell to zero once the pool was scaled, while keeping the notary fault separate."
+}

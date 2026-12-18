@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout and rests it on all three discriminating items (dep-inksign-api, log-004, metric-inksign_p99_ms), explaining the p99 rise to the 12 s timeout and ruling out the request-volume alternative."
+}

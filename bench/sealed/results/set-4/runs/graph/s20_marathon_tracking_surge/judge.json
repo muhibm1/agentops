@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names traffic_spike and rests it on the discriminating evidence: the requests_per_min jump, the 503 rate rise and log-003, while ruling out the database, the feed and the deploy."
+}

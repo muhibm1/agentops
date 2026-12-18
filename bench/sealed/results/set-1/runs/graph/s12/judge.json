@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names network_partition and rests it on discriminating evidence log-002 (no route to host from zone b) and log-003 (zone b BGP session down), ruling out the deploy because zone a runs the same version, though it does not cite log-004."
+}

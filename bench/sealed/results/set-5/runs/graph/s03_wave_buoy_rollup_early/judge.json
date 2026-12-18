@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names late_upstream_partition and rests it on the discriminating evidence (log-003, log-004, log-006, metric-rows_written): rollup ran at 04:00 before the partition's _SUCCESS marker, wrote 0 rows, and the partition landed at 04:36."
+}

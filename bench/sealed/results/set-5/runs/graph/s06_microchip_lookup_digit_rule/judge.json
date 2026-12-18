@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and rests it on all three discriminating items (deploy-32020 tightening validation, log-003 rejections of older chip formats, and the lookup_invalid_rate jump), while ruling out the replica lag."
+}

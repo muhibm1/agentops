@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names late_upstream_partition and rests it on the job running on 0 input files (log-001), the full delivery arriving afterwards at 06:20 (log-003), and rows_written staying at 0."
+}

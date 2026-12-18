@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and cites all three discriminating items (deploy-8400, log-002, metric-shift_time_mismatch_ratio), tying the deploy timing to the mismatch jump and the naive-datetime log evidence."
+}

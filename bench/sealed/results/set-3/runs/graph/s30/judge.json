@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression (deploy-7782 decoder rejecting extension tags) and rests it on deploy-7782, log-003 and metric-position_updates_per_min, ruling out the broker and database."
+}

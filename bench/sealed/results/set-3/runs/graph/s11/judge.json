@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names dependency_timeout on store-stock and rests it on dep-store-stock, log-003 and metric-substitution_suggest_p99_ms, while ruling out pool saturation and the cosmetic deploy."
+}

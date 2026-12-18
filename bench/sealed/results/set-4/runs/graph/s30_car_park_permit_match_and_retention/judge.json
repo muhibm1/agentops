@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "The answer names recent_deploy_regression and cites the discriminating evidence deploy-50318, log-004 and metric-permit_entry_reject_rate, explaining that the deploy's exact plate comparison rejected valid permits."
+}

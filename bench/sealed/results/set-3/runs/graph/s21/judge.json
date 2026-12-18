@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names the noisy neighbour cause and rests it on log-002, the CPU throttling ratio and the timetable load p99 metrics, the discriminating evidence."
+}

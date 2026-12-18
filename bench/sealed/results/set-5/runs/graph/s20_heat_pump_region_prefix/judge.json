@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names the true cause (recent_deploy_regression) and rests it on deploy-7600 and log-003 with the concrete first-letter mis-assignment chain, though it does not cite the out_of_region_assignment_ratio metric."
+}

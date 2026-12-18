@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 0,
+ "comment": "Names database_saturation as the root cause rather than the true dependency_timeout, and does not rest its answer on dep-carrier-status-api or metric-carrier_timeout_rate."
+}

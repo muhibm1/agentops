@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names noisy_neighbour and rests it on all three discriminating items: the uncapped transcode job landing on the shared pool (log-001), the CPU steal jump (metric-cpu_steal_ratio) and the timeout fallback (log-003)."
+}

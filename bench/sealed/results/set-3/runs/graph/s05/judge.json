@@ -1,0 +1,5 @@
+{
+ "key": "explanation_quality",
+ "score": 1,
+ "comment": "Names recent_deploy_regression and rests it on deploy-7409, log-004 (PriceFormatError from the new Money type) and metric-price_render_failure_rate jumping right after the deploy, keeping the map-search slowness as a separate fault."
+}
