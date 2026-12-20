@@ -86,6 +86,11 @@ only. The three held-out scenarios (`evals/held_out/manifest.json`, pinned by
 them to steer a change turns them into dev scores. How to read the results is in
 [eval-methodology.md](eval-methodology.md).
 
+The headline numbers come from sealed sets: 30 fresh incidents written by someone who never saw
+the agent's logic, scored once on a frozen commit. Sets 1 to 8 and their per-run verdicts are in
+`bench/sealed/results/`; the steps, the writer's brief and the answering instructions for the
+next set are in [bench/sealed/kit/README.md](../bench/sealed/kit/README.md).
+
 ## What to watch in production
 
 - **Escalation rate.** Escalating on ambiguous evidence is a success, but a rate that climbs
