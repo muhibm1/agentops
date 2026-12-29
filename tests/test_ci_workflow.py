@@ -14,7 +14,10 @@ WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 DEPENDABOT_PATH = REPO_ROOT / ".github" / "dependabot.yml"
 CI_DOCUMENT_PATH = REPO_ROOT / "docs" / "ci.md"
 LANGGRAPH_JSON_PATH = REPO_ROOT / "langgraph.json"
-PRE_PUSH_HOOK = ".githooks/pre-push"
+PRE_PUSH_HOOK = ".pipeline/hooks/pre-push"
+OLD_PRE_PUSH_HOOK = ".githooks/pre-push"
+PIPELINE_SETTINGS_PATH = REPO_ROOT / "pipeline.json"
+PIPELINE_WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "pipeline.yml"
 LOWEST_ALLOWED_FLOOR = 240
 INCREMENT_4_LOWEST_FLOOR = 450
 STEP_NAMES = [
@@ -88,7 +91,7 @@ def test_workflow_runs_the_gates_in_order_with_a_read_only_token() -> None:
         step for step in steps if step.get("uses", "").startswith("actions/checkout@")
     ]
 
-    # CI runs locally before each push (.githooks/pre-push); the hosted run is weekly.
+    # Every pull request runs the shared pipeline (pipeline.yml); this run is weekly.
     assert set(workflow_triggers(workflow)) == {"schedule", "workflow_dispatch"}
     triggers = workflow["on"] if "on" in workflow else workflow[True]
     assert triggers["schedule"] == [{"cron": "0 9 * * 1"}]
@@ -173,7 +176,6 @@ def test_pre_push_hook_is_executable_and_dependabot_covers_both_ecosystems() -> 
         text=True,
         check=True,
     ).stdout
-    hook_text = (REPO_ROOT / PRE_PUSH_HOOK).read_text(encoding="utf-8")
     dependabot = yaml.safe_load(DEPENDABOT_PATH.read_text(encoding="utf-8"))
     schedule_by_ecosystem = {
         update["package-ecosystem"]: update["schedule"]["interval"]
@@ -181,10 +183,26 @@ def test_pre_push_hook_is_executable_and_dependabot_covers_both_ecosystems() -> 
     }
 
     assert index_entry.startswith("100755 "), f"hook index entry: {index_entry!r}"
-    local_ci_text = (REPO_ROOT / "scripts" / "ci-local.sh").read_text(encoding="utf-8")
-    assert "scripts/ci-local.sh" in hook_text
-    assert "ruff check" in local_ci_text
-    assert "pytest" in local_ci_text
-    assert local_ci_text.index("ruff check") < local_ci_text.index("pytest")
+    # A clone that still points at the old hook gets the same gate.
+    assert PRE_PUSH_HOOK in (REPO_ROOT / OLD_PRE_PUSH_HOOK).read_text(encoding="utf-8")
     assert schedule_by_ecosystem["pip"] == "weekly"
     assert schedule_by_ecosystem["github-actions"] == "weekly"
+
+
+def test_every_pull_request_runs_lint_types_tests_and_the_audit() -> None:
+    workflow = yaml.safe_load(PIPELINE_WORKFLOW_PATH.read_text(encoding="utf-8"))
+    settings = json.loads(PIPELINE_SETTINGS_PATH.read_text(encoding="utf-8"))
+    checks_text = (REPO_ROOT / "scripts" / "check.sh").read_text(encoding="utf-8")
+
+    run_text = "\n".join(step.get("run", "") for step in the_only_job(workflow)["steps"])
+    commands = settings["commands"]
+    own_checks = [check["run"] for check in settings["ownChecks"]]
+
+    assert "pull_request" in workflow_triggers(workflow)
+    assert "node .pipeline/gate.mjs" in run_text
+    assert commands["lint"] == "scripts/check.sh lint"
+    assert commands["types"] == "scripts/check.sh types"
+    assert commands["test"] == "scripts/check.sh tests"
+    assert own_checks == ["scripts/check.sh audit"]
+    for gate in ("ruff check", "ruff format --check", "pyright", "check_test_count", "pip_audit"):
+        assert gate in checks_text

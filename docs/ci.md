@@ -2,9 +2,11 @@
 
 ## What CI runs
 
-The same checks run on the developer's machine before every push: `scripts/ci-local.sh`, from the
-pre-push hook in `.githooks`. `.github/workflows/ci.yml` runs them once a week (Monday 09:00 UTC)
-and on demand, as a second opinion on a clean machine. It runs one job with a read-only token
+Every pull request runs the shared pipeline (`.github/workflows/pipeline.yml`, settings in
+`pipeline.json`, code in `.pipeline/`): leaked secrets, package holes, code mistakes and workflow
+safety, then the checks below through `scripts/check.sh`. The pre-push hook in `.pipeline/hooks` runs
+the same on the developer's machine. `.github/workflows/ci.yml` runs the checks below once a week
+(Monday 09:00 UTC) and on demand, on a clean machine. It runs one job with a read-only token
 (`permissions: contents: read`) and no secrets. It creates a venv and runs, in order:
 
 1. Install: `python -m pip install -r requirements.txt -r requirements-dev.txt`

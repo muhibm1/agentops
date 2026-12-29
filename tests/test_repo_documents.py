@@ -80,7 +80,7 @@ def test_licence_contributing_readme_and_ci_doc_match_the_built_repo() -> None:
 
     assert licence.startswith("MIT License")
     assert OWNER_NAME in licence
-    assert "git config core.hooksPath .githooks" in contributing
+    assert "git config core.hooksPath .pipeline/hooks" in contributing
     assert "pip install -r requirements.txt -r requirements-dev.txt" in contributing
     assert "ruff check ." in contributing
     assert "pyright" in contributing

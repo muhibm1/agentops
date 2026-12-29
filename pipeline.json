@@ -1,0 +1,56 @@
+{
+  "about": "How the pipeline checks this project. Its README explains every setting.",
+  "level": "showcase",
+  "public": true,
+  "main": "main",
+  "author": "90530587+muhibm1@users.noreply.github.com",
+  "commands": {
+    "install": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-dev.txt",
+    "types": "scripts/check.sh types",
+    "lint": "scripts/check.sh lint",
+    "test": "scripts/check.sh tests"
+  },
+  "ownChecks": [
+    {
+      "name": "The dependency audit",
+      "run": "scripts/check.sh audit"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "bench/live/results/**",
+      "why": "Recorded results: hashes that name a request, and keys that make a retried action safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/recordings/**",
+      "why": "Recorded results: hashes that name a request, and keys that make a retried action safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S301",
+      "where": "bench/openrca/run.py",
+      "why": "Reads the cache that this script wrote itself on the same machine.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S301",
+      "where": "bench/rcaeval/run.py",
+      "why": "Reads the evidence that this script wrote itself on the same machine.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S314",
+      "where": "scripts/check_test_count.py",
+      "why": "Reads the report that pytest wrote a moment earlier in the same run.",
+      "until": "2027-12-20"
+    }
+  ]
+}

@@ -89,7 +89,7 @@ def test_the_flywheel_gate_runs_the_local_action() -> None:
     workflow = (REPO_ROOT / ".github" / "workflows" / "flywheel.yml").read_text(encoding="utf-8")
     action = REPO_ROOT / ".github" / "actions" / "flywheel" / "action.yml"
 
-    assert "uses: ./.github/actions/flywheel\n" in workflow
+    assert "uses: $/.github/actions/flywheel\n" in workflow
     assert "muhibm1/flywheel" not in workflow
     assert "muhibm1/flywheel" not in action.read_text(encoding="utf-8")
 

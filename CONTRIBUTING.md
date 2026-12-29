@@ -13,13 +13,13 @@ python -m pip install -r requirements.txt -r requirements-dev.txt
 Elsewhere, activate with `source .venv/bin/activate` instead. The dev requirements end with
 `-e .`, so the `agentops` package is installed from your working tree.
 
-Turn on the shared git hooks once per clone. CI runs on your machine: the pre-push hook runs
-`scripts/ci-local.sh` (every check in `.github/workflows/ci.yml`, the dependency audit included)
-before anything leaves your machine, once per tree. GitHub runs the same checks once a week, on
-Monday, as a second opinion on a clean machine:
+Turn on the shared git hooks once per clone. The pre-push hook runs the shared
+pipeline (`scripts/ci-local.sh`, needs Node 22) before anything leaves your machine: leaked secrets,
+package holes, code mistakes and workflow safety, then every check below. GitHub runs the same on
+every pull request, and the checks below once more every Monday:
 
 ```
-git config core.hooksPath .githooks
+git config core.hooksPath .pipeline/hooks
 ```
 
 ## The six commands
@@ -37,7 +37,8 @@ six exit 0.
 | Dependency audit | `python -m pip_audit -r requirements.txt`, plus one `--ignore-vuln <id>` for each row under Accepted advisories in [docs/ci.md](docs/ci.md) |
 
 `scripts/check.sh` runs the last five in one go, with the accepted advisory ids filled in. It
-expects `.venv/bin/python`; on Windows use `sh scripts/ci-local.sh` from Git Bash instead.
+expects `.venv/bin/python`, and so does the pre-push hook, so both need macOS, Linux or WSL. On plain
+Windows leave the hook off and run the commands by hand; GitHub checks the pull request either way.
 
 Tests need no API key and make no network call: they use a scripted chat model.
 

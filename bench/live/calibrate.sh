@@ -4,7 +4,7 @@
 # as if a change had been applied at T (verify's settle and observe windows). No flag is on.
 # Usage: live/calibrate.sh OUT CYCLES
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 PY=../.venv/bin/python
 for c in $(seq 1 "$2"); do
   $PY -m live.inject reset

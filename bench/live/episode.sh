@@ -4,7 +4,7 @@
 # sealed page delay, then open the incident and drive it to its first model call.
 # Usage: live/episode.sh WORK SCHEDULE I [REST_S]
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 PY=../.venv/bin/python
 $PY -m live.inject reset
 docker restart -t 20 ad cart checkout currency email frontend image-provider payment \

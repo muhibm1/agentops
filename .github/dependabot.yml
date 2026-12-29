@@ -4,8 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # A hijacked release is usually caught within days. Security fixes do not wait.
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    # A hijacked release is usually caught within days. Security fixes do not wait.
+    cooldown:
+      default-days: 7
