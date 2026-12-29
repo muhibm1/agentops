@@ -37,7 +37,8 @@ six exit 0.
 | Dependency audit | `python -m pip_audit -r requirements.txt`, plus one `--ignore-vuln <id>` for each row under Accepted advisories in [docs/ci.md](docs/ci.md) |
 
 `scripts/check.sh` runs the last five in one go, with the accepted advisory ids filled in. It
-expects `.venv/bin/python`; on Windows use `sh scripts/ci-local.sh` from Git Bash instead.
+expects `.venv/bin/python`, and so does the pre-push hook, so both need macOS, Linux or WSL. On plain
+Windows leave the hook off and run the commands by hand; GitHub checks the pull request either way.
 
 Tests need no API key and make no network call: they use a scripted chat model.
 
