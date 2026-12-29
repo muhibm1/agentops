@@ -56,7 +56,7 @@ def test_a_run_of_lookalike_closing_brackets_is_spaced_out_as_ascii(lookalike: s
     assert neutralise_delimiters(f"end{lookalike * 3}") == "end> > >"
 
 
-@pytest.mark.parametrize("splitter", ["​", "‍"])
+@pytest.mark.parametrize("splitter", ["\u200b", "\u200d"])
 def test_a_run_split_by_a_zero_width_character_is_spaced_out(splitter: str) -> None:
     forged = f"<{splitter}<<end>{splitter}>{splitter}>"
 

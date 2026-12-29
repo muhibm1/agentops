@@ -139,8 +139,9 @@ runs:
         BACKEND: ${{ inputs.backend }}
         REPETITIONS: ${{ inputs.repetitions }}
         FLYWHEEL_GIT_SHA: ${{ steps.plan.outputs.base_sha }}
+        BASE_DIR: ${{ steps.base.outputs.dir }}
       run: |
-        (cd "${{ steps.base.outputs.dir }}" && eval "$INSTALL")
+        (cd "$BASE_DIR" && eval "$INSTALL")
         cd "$(dirname "$CONFIG")"
         flywheel --config "$CONFIG" run --label base --backend "$BACKEND" \
           ${REPETITIONS:+--repetitions "$REPETITIONS"} --out "$RUNNER_TEMP/flywheel-base.json"
@@ -174,6 +175,7 @@ runs:
       if: steps.plan.outputs.mode == 'gate'
       shell: bash
       env:
+        BASE_DIR: ${{ steps.base.outputs.dir }}
         INSTALL: ${{ inputs.install }}
         CONFIG: ${{ github.workspace }}/${{ inputs.config }}
         BACKEND: ${{ inputs.backend }}
@@ -196,7 +198,7 @@ runs:
           FLYWHEEL_GIT_SHA="$HEAD_SHA" flywheel --config "$CONFIG" run --label head-extra \
             --backend "$BACKEND" --only "$ids" --repetitions "$reps" --first-repetition "$first" \
             --out "$RUNNER_TEMP/flywheel-head-extra.json"
-          (cd "${{ steps.base.outputs.dir }}" && eval "$INSTALL")
+          (cd "$BASE_DIR" && eval "$INSTALL")
           FLYWHEEL_GIT_SHA="$BASE_SHA" flywheel --config "$CONFIG" run --label base-extra \
             --backend "$BACKEND" --only "$ids" --repetitions "$reps" --first-repetition "$first" \
             --out "$RUNNER_TEMP/flywheel-base-extra.json"
@@ -249,8 +251,10 @@ runs:
     - name: Decide
       if: steps.plan.outputs.mode == 'gate'
       shell: bash
+      env:
+        PASSED: ${{ steps.gate.outputs.passed }}
       run: |
-        if [ "${{ steps.gate.outputs.passed }}" != "true" ]; then
+        if [ "$PASSED" != "true" ]; then
           echo "Flywheel blocked this change; the report is in the job summary." >&2
           exit 1
         fi
