@@ -1,5 +1,5 @@
 # Runtime dependencies. Exact PyPI pins only, each with its licence. Dependabot proposes upgrades.
-langgraph==1.2.12  # MIT
+langgraph==1.2.14  # MIT
 langchain-core==1.6.6  # MIT
 # create_agent, the ReAct loop the measured baseline runs on (src/agentops/baseline.py).
 langchain==1.4.3  # MIT
@@ -9,7 +9,7 @@ anthropic==1.12.1  # MIT
 pydantic==2.13.5  # MIT
 typer==0.27.2  # MIT
 # The SQLite checkpointer and the two packages it pulls in, pinned so the resolver cannot drift.
-langgraph-checkpoint-sqlite==3.1.1  # MIT
+langgraph-checkpoint-sqlite==3.1.2  # MIT
 aiosqlite==0.22.1  # MIT
 sqlite-vec==0.1.9  # MIT or Apache-2.0
 # Parses the runbook at startup (yaml.safe_load only).

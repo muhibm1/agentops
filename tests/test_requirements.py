@@ -103,7 +103,7 @@ def test_dev_requirements_install_the_package_itself() -> None:
 @pytest.mark.parametrize(
     "pin",
     [
-        "langgraph-checkpoint-sqlite==3.1.1  # MIT",
+        "langgraph-checkpoint-sqlite==3.1.2  # MIT",
         "aiosqlite==0.22.1  # MIT",
         "sqlite-vec==0.1.9  # MIT or Apache-2.0",
         "pyyaml==6.0.5  # MIT",

@@ -5,7 +5,7 @@
   "main": "main",
   "author": "90530587+muhibm1@users.noreply.github.com",
   "commands": {
-    "install": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-dev.txt",
+    "install": "[ -d .venv ] || $(command -v python3.12 || echo python3) -m venv .venv; .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-dev.txt",
     "types": "scripts/check.sh types",
     "lint": "scripts/check.sh lint",
     "test": "scripts/check.sh tests"
